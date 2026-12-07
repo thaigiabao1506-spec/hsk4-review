@@ -1,21 +1,21 @@
-lesson,book,title_zh,title_en,topic_en,title_vi,topic_vi
-1,上,我们来中国学习了,We've Come to China to Study,"Enrollment, scholarships, choosing a major, future plans",Chúng tôi đến Trung Quốc học rồi,"Nhập học, học bổng, chọn chuyên ngành, định hướng tương lai"
-2,上,租到了合适的房子,Renting the Right Apartment,"House hunting, viewing rooms, leases, landlords",Thuê được căn nhà ưng ý,"Tìm nhà, xem phòng, hợp đồng thuê, chủ nhà"
-3,上,手机扫一下,Just Scan with Your Phone,"Digital life: apps, QR payments, online shopping, security",Quét điện thoại một cái,"Đời sống số: app, thanh toán quét mã, mua sắm online, bảo mật"
-4,上,很高兴能帮到你,Glad I Could Help,"Helping others, public transport, city services",Rất vui vì giúp được bạn,"Giúp đỡ nhau, giao thông công cộng, tiện ích đô thị"
-5,上,“不怕辣”和“怕不辣”,"""Not Afraid of Spicy"" vs ""Afraid It's Not Spicy""","Chinese food, regional tastes, table manners","""Không sợ cay"" và ""sợ không cay""","Ẩm thực Trung Hoa, khẩu vị vùng miền, phép lịch sự trên bàn ăn"
-6,上,我陪你去看病,I'll Go to the Doctor with You,"Health, symptoms, seeing a doctor",Mình đi khám bệnh cùng bạn,"Sức khỏe, triệu chứng, quy trình khám bệnh"
-7,上,在工作中学习,Learning on the Job,"Market research, planning, clients, workplace skills",Học hỏi trong công việc,"Khảo sát thị trường, kế hoạch, khách hàng, kỹ năng công sở"
-8,上,该放松时就放松,Relax When It's Time to Relax,"Work–life balance, suburban trips, stress relief",Lúc cần thư giãn thì thư giãn,"Cân bằng công việc – cuộc sống, du lịch ngoại ô, giảm áp lực"
-9,上,遇见你，刚刚好,Meeting You Was Just Right,"Love, friendship, understanding","Gặp được bạn, vừa đúng lúc","Tình yêu, tình bạn, sự thấu hiểu"
-10,上,南方不懂北方的冷,The South Doesn't Know the North's Cold,"North–south climate, the environment, environmental protection",Phương Nam không hiểu cái lạnh phương Bắc,"Khí hậu Bắc – Nam, môi trường, bảo vệ môi trường"
-11,下,活到老学到老,Never Too Old to Learn,"Lifelong learning, online classes, self-study, raising children","Học, học nữa, học mãi","Học suốt đời, học trực tuyến, tự học, giáo dục con cái"
-12,下,幸福的家庭,A Happy Family,"Family bonds, understanding between generations",Gia đình hạnh phúc,"Tình cảm gia đình, thấu hiểu giữa các thế hệ"
-13,下,美好的日子,Good Days,"Traditional festivals, Mid-Autumn, Spring Festival, reunion",Những ngày tươi đẹp,"Lễ tết truyền thống, Trung thu, Tết, đoàn viên"
-14,下,合适才买,Buy Only What Suits You,"Smart shopping, promotions, real needs",Hợp mới mua,"Mua sắm lý trí, khuyến mãi, nhu cầu thật"
-15,下,我去应聘了,I Went for a Job Interview,"Job hunting, internships, CVs, interviews",Tôi đi ứng tuyển,"Tìm việc, thực tập, CV, phỏng vấn"
-16,下,计划赶不上变化,Plans Can't Keep Up with Changes,"Plans and change, flexibility",Kế hoạch không theo kịp thay đổi,"Kế hoạch và thay đổi, linh hoạt ứng phó"
-17,下,运动让我更健康,Exercise Makes Me Healthier,"Sports, gym, table tennis, training",Vận động giúp tôi khỏe hơn,"Thể thao, gym, bóng bàn, tập luyện khoa học"
-18,下,科技改变生活,Technology Changes Life,"Shared bikes, short videos, home services, AI",Công nghệ thay đổi cuộc sống,"Xe đạp công cộng, video ngắn, dịch vụ tận nhà, AI"
-19,下,他们都很棒,They Are All Amazing,"Literature and the arts, drama, singers, works",Họ đều rất tuyệt,"Văn học nghệ thuật, kịch nói, ca sĩ, tác phẩm"
-20,下,看不完也读不完,"Too Much to See, Too Much to Read","Read ten thousand books, travel ten thousand miles: reading and travel","Xem không hết, đọc không xuể","Đọc vạn quyển sách, đi vạn dặm đường: đọc sách và du lịch"
+lesson,book,title_zh,title_en,topic_en,title_vi,topic_vi,pdf,page_from,page_to
+1,上,我们来中国学习了,We've Come to China to Study,"Enrollment, scholarships, choosing a major, future plans",Chúng tôi đến Trung Quốc học rồi,"Nhập học, học bổng, chọn chuyên ngành, định hướng tương lai",A,11,21
+2,上,租到了合适的房子,Renting the Right Apartment,"House hunting, viewing rooms, leases, landlords",Thuê được căn nhà ưng ý,"Tìm nhà, xem phòng, hợp đồng thuê, chủ nhà",A,22,32
+3,上,手机扫一下,Just Scan with Your Phone,"Digital life: apps, QR payments, online shopping, security",Quét điện thoại một cái,"Đời sống số: app, thanh toán quét mã, mua sắm online, bảo mật",A,33,44
+4,上,很高兴能帮到你,Glad I Could Help,"Helping others, public transport, city services",Rất vui vì giúp được bạn,"Giúp đỡ nhau, giao thông công cộng, tiện ích đô thị",A,45,56
+5,上,“不怕辣”和“怕不辣”,"""Not Afraid of Spicy"" vs ""Afraid It's Not Spicy""","Chinese food, regional tastes, table manners","""Không sợ cay"" và ""sợ không cay""","Ẩm thực Trung Hoa, khẩu vị vùng miền, phép lịch sự trên bàn ăn",A,57,68
+6,上,我陪你去看病,I'll Go to the Doctor with You,"Health, symptoms, seeing a doctor",Mình đi khám bệnh cùng bạn,"Sức khỏe, triệu chứng, quy trình khám bệnh",A,69,80
+7,上,在工作中学习,Learning on the Job,"Market research, planning, clients, workplace skills",Học hỏi trong công việc,"Khảo sát thị trường, kế hoạch, khách hàng, kỹ năng công sở",A,81,92
+8,上,该放松时就放松,Relax When It's Time to Relax,"Work–life balance, suburban trips, stress relief",Lúc cần thư giãn thì thư giãn,"Cân bằng công việc – cuộc sống, du lịch ngoại ô, giảm áp lực",A,93,104
+9,上,遇见你，刚刚好,Meeting You Was Just Right,"Love, friendship, understanding","Gặp được bạn, vừa đúng lúc","Tình yêu, tình bạn, sự thấu hiểu",A,105,116
+10,上,南方不懂北方的冷,The South Doesn't Know the North's Cold,"North–south climate, the environment, environmental protection",Phương Nam không hiểu cái lạnh phương Bắc,"Khí hậu Bắc – Nam, môi trường, bảo vệ môi trường",A,117,129
+11,下,活到老学到老,Never Too Old to Learn,"Lifelong learning, online classes, self-study, raising children","Học, học nữa, học mãi","Học suốt đời, học trực tuyến, tự học, giáo dục con cái",B,5,16
+12,下,幸福的家庭,A Happy Family,"Family bonds, understanding between generations",Gia đình hạnh phúc,"Tình cảm gia đình, thấu hiểu giữa các thế hệ",B,17,28
+13,下,美好的日子,Good Days,"Traditional festivals, Mid-Autumn, Spring Festival, reunion",Những ngày tươi đẹp,"Lễ tết truyền thống, Trung thu, Tết, đoàn viên",B,29,41
+14,下,合适才买,Buy Only What Suits You,"Smart shopping, promotions, real needs",Hợp mới mua,"Mua sắm lý trí, khuyến mãi, nhu cầu thật",B,42,53
+15,下,我去应聘了,I Went for a Job Interview,"Job hunting, internships, CVs, interviews",Tôi đi ứng tuyển,"Tìm việc, thực tập, CV, phỏng vấn",B,54,65
+16,下,计划赶不上变化,Plans Can't Keep Up with Changes,"Plans and change, flexibility",Kế hoạch không theo kịp thay đổi,"Kế hoạch và thay đổi, linh hoạt ứng phó",B,66,77
+17,下,运动让我更健康,Exercise Makes Me Healthier,"Sports, gym, table tennis, training",Vận động giúp tôi khỏe hơn,"Thể thao, gym, bóng bàn, tập luyện khoa học",B,78,89
+18,下,科技改变生活,Technology Changes Life,"Shared bikes, short videos, home services, AI",Công nghệ thay đổi cuộc sống,"Xe đạp công cộng, video ngắn, dịch vụ tận nhà, AI",B,90,102
+19,下,他们都很棒,They Are All Amazing,"Literature and the arts, drama, singers, works",Họ đều rất tuyệt,"Văn học nghệ thuật, kịch nói, ca sĩ, tác phẩm",B,103,114
+20,下,看不完也读不完,"Too Much to See, Too Much to Read","Read ten thousand books, travel ten thousand miles: reading and travel","Xem không hết, đọc không xuể","Đọc vạn quyển sách, đi vạn dặm đường: đọc sách và du lịch",B,115,127

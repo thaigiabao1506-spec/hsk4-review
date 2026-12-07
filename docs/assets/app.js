@@ -103,7 +103,7 @@ function decoratePage(v) {
 }   // mỗi tệp trong views/ đăng ký một màn hình: VIEWS.<tên> = () => {...}
 
 const ROUTES = [
-  ['home', '首', 'Tổng quan'], ['flash', '卡', 'Flashcard'], ['quiz', '测', 'Trắc nghiệm'], ['write', '写', 'Luyện viết'],
+  ['home', '首', 'Tổng quan'], ['lesson', '讲', 'Bài giảng'], ['book', '书', 'Sách gốc'], ['flash', '卡', 'Flashcard'], ['quiz', '测', 'Trắc nghiệm'], ['write', '写', 'Luyện viết'],
   ['read', '读', 'Luyện đọc'], ['grammar', '法', 'Ngữ pháp'], ['mistakes', '错', 'Sổ lỗi'], ['settings', '设', 'Cài đặt']
 ];
 function renderNav() {
@@ -111,7 +111,7 @@ function renderNav() {
   const dueN = D.vocab.filter(w => isDue(w.id)).length;
   const misN = Object.keys(S.mistakes.words).length + Object.keys(S.mistakes.sentences).length;
   $('#nav').innerHTML = ROUTES.map(([k, ic, t]) => `<a href="#${k}" class="${k === r ? 'active' : ''}"><span class="ic">${ic}</span>${t}${k === 'flash' && dueN ? `<span class="badge">${dueN}</span>` : ''}${k === 'mistakes' && misN ? `<span class="badge" style="background:var(--red)">${misN}</span>` : ''}</a>`).join('');
-  $('#mobNav').innerHTML = ROUTES.filter(x => ['home', 'flash', 'write', 'read', 'mistakes'].includes(x[0])).map(([k, ic, t]) => `<a href="#${k}" class="${k === r ? 'active' : ''}"><span class="ic">${ic}</span>${t}</a>`).join('');
+  $('#mobNav').innerHTML = ROUTES.filter(x => ['home', 'lesson', 'flash', 'write', 'read'].includes(x[0])).map(([k, ic, t]) => `<a href="#${k}" class="${k === r ? 'active' : ''}"><span class="ic">${ic}</span>${t}</a>`).join('');
   const v = selVocab();
   $('#selSummary').innerHTML = `<span class="lbl">Đang ôn:</span><span class="pill">${selLabel()}</span><span class="pill green">${v.length} từ</span><button class="pill" id="langBtn" title="Đổi ngôn ngữ nghĩa" style="border:0;cursor:pointer;background:var(--green-100);color:var(--green-700)">Nghĩa: ${S.opt.lang === 'both' ? 'EN+VI' : S.opt.lang.toUpperCase()}</button>`;
   $('#langBtn').onclick = () => { S.opt.lang = { en: 'both', both: 'vi', vi: 'en' }[S.opt.lang] || 'en'; save(); refresh(); toast('Nghĩa: ' + LANG_LABEL[S.opt.lang]); };
@@ -688,6 +688,168 @@ function readOne(id) {
   });
 }
 /* =============================================================
+ * views/lecture.js — Bài giảng: bài khoá, từ vựng, ngữ pháp, bài tập,
+ * mở rộng & ghi chú của từng bài, học liền mạch trên một trang.
+ * Nội dung lấy từ data/lectures/lessonNN.json (Claude tự soạn theo
+ * chủ đề, từ vựng và ngữ pháp của giáo trình; không chép từ sách).
+ * ============================================================= */
+const LECT = Object.fromEntries((D.lectures || []).map(x => [x.lesson, x]));
+const SECTIONS = [['muc-tieu', '目标', 'Mục tiêu'], ['bai-khoa', '课文', 'Bài khoá'], ['tu-vung', '生词', 'Từ vựng'], ['ngu-phap', '语法', 'Ngữ pháp'], ['bai-tap', '练习', 'Bài tập'], ['mo-rong', '拓展', 'Mở rộng & ghi chú']];
+
+function speakSeq(lines, onLine) {
+  if (!window.speechSynthesis || !S.opt.tts) return toast('Hãy bật phát âm trong Cài đặt');
+  speechSynthesis.cancel();
+  lines.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'zh-CN'; u.rate = .85; u.onstart = () => onLine && onLine(i); u.onend = () => i === lines.length - 1 && onLine && onLine(-1); speechSynthesis.speak(u); });
+}
+
+VIEWS.lesson = (arg) => {
+  const L = +(arg || S.sel[0] || 1), les = LESSON[L], X = LECT[L];
+  const done = (S.done.lecture = S.done.lecture || {})[L] = S.done.lecture[L] || {};
+  const chips = `<div class="book-lessons">${D.lessons.map(l => `<a href="#lesson/${l.lesson}" class="bl ${l.lesson === L ? 'on' : ''} ${LECT[l.lesson] ? '' : 'soon'}" title="${esc(l.title_zh)}${LECT[l.lesson] ? '' : ' (sắp có)'}">${l.lesson}</a>`).join('')}</div>`;
+  if (!X) {
+    $('#view').innerHTML = `<h1>Bài giảng 讲义</h1><p class="sub">Bài ${L}: <span class="zh">${esc(les.title_zh)}</span></p>${chips}
+      <div class="card empty"><h2>Bài giảng bài ${L} đang được soạn</h2><p>Trong lúc chờ, bạn có thể đọc trang sách gốc hoặc ôn từ vựng của bài.</p>
+      <div class="row" style="justify-content:center"><a class="btn primary" href="#book/${L}">Mở sách gốc bài ${L}</a><a class="btn" href="#flash" id="lfFlash">Flashcard bài ${L}</a></div></div>`;
+    $('#lfFlash').onclick = e => { e.preventDefault(); S.sel = [L]; save(); location.hash = '#flash'; };
+    return;
+  }
+  const words = D.vocab.filter(w => w.lessons.includes(L));
+  const gram = D.grammar.filter(g => g.lesson === L);
+  const segWords = D.vocab.filter(w => w.lessons.includes(L) || w.lessons.some(x => x < L));
+  const nDone = SECTIONS.filter(s => done[s[0]]).length;
+  const doneBox = id => `<label class="chk sec-done"><input type="checkbox" data-done="${id}" ${done[id] ? 'checked' : ''}> Đã học xong</label>`;
+  const inText = w => X.texts.map((t, i) => t.lines.some(l => l.zh.includes(w.hanzi)) ? i + 1 : 0).filter(Boolean);
+
+  $('#view').innerHTML = `<h1>Bài giảng 讲义</h1><p class="sub">Bài ${L}: <span class="zh">${esc(les.title_zh)}</span><br>${esc(tr(les, 'title'))}</p>
+  ${chips}
+  <div class="lect">
+    <nav class="lect-toc card" aria-label="Mục lục bài giảng">
+      <div class="muted" style="font-size:12px;margin-bottom:6px">Tiến độ ${nDone}/${SECTIONS.length}</div>
+      <div class="bar" style="margin-bottom:10px"><i style="width:${Math.round(100 * nDone / SECTIONS.length)}%"></i></div>
+      ${SECTIONS.map(([id, zh, vi]) => `<a href="#lesson/${L}" data-jump="${id}" class="${done[id] ? 'ok' : ''}"><span class="zh">${zh}</span> ${vi}</a>`).join('')}
+      <a href="#book/${L}" class="toc-book">书 Sách gốc bài ${L}</a>
+    </nav>
+    <div class="lect-body">
+
+    <section class="card lsec" id="muc-tieu"><div class="row"><h2 style="margin:0"><span class="zh">目标</span> · Mục tiêu</h2><span class="spacer"></span>${doneBox('muc-tieu')}</div>
+      <ol class="obj">${X.objectives.map(o => `<li>${esc(tr(o, ''))}</li>`).join('')}</ol>
+      <p class="muted" style="font-size:12px;margin:8px 0 0">${esc(les.topic_en || '')}</p></section>
+
+    <section class="lsec" id="bai-khoa"><div class="row" style="margin-bottom:10px"><h2 style="margin:0"><span class="zh">课文</span> · Bài khoá</h2><span class="spacer"></span>
+      <label class="chk"><input type="checkbox" id="lTr"> Hiện bản dịch</label><label class="chk"><input type="checkbox" id="lHl" checked> Gạch chân từ mới</label>${doneBox('bai-khoa')}</div>
+      ${X.texts.map((t, ti) => `<article class="card ltext ${t.type}" data-ti="${ti}">
+        <div class="row"><h3 style="margin:0"><span class="zh">${esc(t.title)}</span></h3><span class="muted" style="font-size:13px">${esc(t.title_en || '')}</span><span class="spacer"></span><button class="btn sm" data-play="${ti}">▶ Nghe cả bài</button></div>
+        <div class="llines">${t.lines.map((l, li) => `<div class="lline" data-li="${li}">${l.sp ? `<span class="lsp zh">${esc(l.sp)}</span>` : ''}<div class="lz"><div class="reader lzh">${segment(l.zh, segWords)}</div><div class="ltr">${esc(tr(l, ''))}</div></div><button class="icon-btn lsay" aria-label="Nghe câu này">🔊</button></div>`).join('')}</div>
+      </article>`).join('')}
+      ${X.questions && X.questions.length ? `<div class="card"><h3>课文问答 · Hiểu bài khoá</h3><div id="lQs">${X.questions.map((q, k) => `<div class="lq" data-k="${k}"><div class="zh" style="font-weight:600;margin:10px 0 6px">${k + 1}. ${esc(q.q)} <span class="tag" style="font-weight:500">课文${q.text + 1}</span></div><div class="opts" style="margin-top:0">${q.options.map((o, j) => `<button class="opt zh" data-j="${j}">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('')}</div></div>` : ''}
+    </section>
+
+    <section class="card lsec" id="tu-vung"><div class="row"><h2 style="margin:0"><span class="zh">生词</span> · Từ vựng (${words.length})</h2><span class="spacer"></span><button class="btn sm green" id="lFlash">Ôn flashcard bài này</button>${doneBox('tu-vung')}</div>
+      <div class="vtable">${words.map(w => { const t = inText(w); return `<button class="vrow" data-h="${esc(w.hanzi)}"><b class="zh">${esc(w.hanzi)}</b><span class="py">${esc(w.pinyin)}</span><span class="mn">${esc(tr(w, 'meaning'))}</span><span class="where">${t.length ? t.map(n => `课文${n}`).join(' ') : ''}${w.beyond ? ' <span class="tag a">*</span>' : ''}</span></button>`; }).join('')}</div></section>
+
+    <section class="lsec" id="ngu-phap"><div class="row" style="margin-bottom:10px"><h2 style="margin:0"><span class="zh">语法</span> · Ngữ pháp</h2><span class="spacer"></span>${doneBox('ngu-phap')}</div>
+      <div class="grid g2">${gram.map(g => { const more = (X.grammar_more || {})[g.no] || []; const note = (X.grammar_notes || {})[g.no]; return `<div class="card gcard"><span class="tag">${g.no}</span>
+        <div class="pat" style="margin:8px 0 4px">${esc(g.pattern)}</div><div style="font-size:14px;color:var(--ink-2)">${esc(tr(g, 'explain'))}</div>
+        ${note ? `<div class="gnote">${esc(tr(note, ''))}</div>` : ''}
+        <ul class="gex">${[g.example_zh, ...more].map(e => `<li class="zh" data-say="${esc(e)}">${esc(e)}</li>`).join('')}</ul></div>`; }).join('')}</div></section>
+
+    <section class="lsec" id="bai-tap"><div class="row" style="margin-bottom:10px"><h2 style="margin:0"><span class="zh">练习</span> · Bài tập</h2><span class="spacer"></span>${doneBox('bai-tap')}</div>
+      ${X.exercises.map((ex, ei) => `<div class="card lex" data-ei="${ei}"><h3>${ei + 1}. ${esc(ex.title)}</h3><div class="lex-body"></div></div>`).join('')}
+    </section>
+
+    <section class="lsec" id="mo-rong"><div class="row" style="margin-bottom:10px"><h2 style="margin:0"><span class="zh">拓展</span> · Mở rộng & ghi chú</h2><span class="spacer"></span>${doneBox('mo-rong')}</div>
+      <div class="grid g2">${(X.notes || []).map(n => `<div class="card lnote"><h3 class="zh">${esc(n.title)}</h3><p style="margin:0">${esc(tr(n, ''))}</p></div>`).join('')}</div>
+      <p class="muted" style="font-size:12px;margin-top:12px">${esc(X.note || '')}</p>
+    </section>
+    </div>
+  </div>`;
+
+  /* mục lục & tiến độ */
+  $$('[data-jump]').forEach(a => a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $$('[data-done]').forEach(c => c.onchange = () => { done[c.dataset.done] = c.checked; save(); if (c.checked) fxStamp(c.closest('.row') || c, true); setTimeout(refreshKeepScroll, 500); });
+  /* bài khoá */
+  $('#lTr').onchange = e => $$('.ltext').forEach(x => x.classList.toggle('show-tr', e.target.checked));
+  $('#lHl').onchange = e => $$('.lzh').forEach(x => x.classList.toggle('nohl', !e.target.checked));
+  $$('.lsay').forEach(b => b.onclick = () => speak(b.closest('.lline').querySelector('.lzh').textContent));
+  $$('.lline .ltr').forEach(t => t.closest('.lline').addEventListener('dblclick', () => t.closest('.lline').classList.toggle('open')));
+  $$('[data-play]').forEach(b => b.onclick = () => {
+    const art = b.closest('.ltext'), ls = $$('.lline', art);
+    speakSeq(ls.map(l => l.querySelector('.lzh').textContent), i => ls.forEach((l, k) => l.classList.toggle('speaking', k === i)));
+  });
+  let pop;
+  $$('.lzh').forEach(r => r.onclick = e => {
+    const w = e.target.closest('.w'); if (pop) { pop.remove(); pop = null; } if (!w) return;
+    const v = VOCAB_BY_ID[w.dataset.id];
+    pop = document.createElement('div'); pop.className = 'pop'; pop.innerHTML = `<b>${esc(v.hanzi)}</b>${esc(v.pinyin)}<br>${esc(tr(v, 'meaning'))}<br><span style="opacity:.7">Bài ${v.lessons.join(', ')}</span>`;
+    document.body.appendChild(pop); const bb = w.getBoundingClientRect(); pop.style.left = Math.min(innerWidth - 270, bb.left + scrollX) + 'px'; pop.style.top = (bb.bottom + scrollY + 6) + 'px'; speak(v.hanzi);
+  });
+  $$('#lQs .lq').forEach(box => {
+    const q = X.questions[+box.dataset.k];
+    $$('.opt', box).forEach(b => b.onclick = () => {
+      if (box.dataset.done) return; box.dataset.done = 1;
+      const ok = 'ABCD'[+b.dataset.j] === q.answer;
+      $$('.opt', box).forEach((x, k) => { if ('ABCD'[k] === q.answer) x.classList.add('ok'); }); if (!ok) b.classList.add('bad');
+      fxStamp(b, ok); if (!ok) addSentMistake(`lq:${L}:${box.dataset.k}`, { kind: 'Bài giảng – hiểu bài', zh: q.q, mean: q.explain, user: 'ABCD'[+b.dataset.j] });
+      $('.fb', box).innerHTML = `<div class="result ${ok ? 'ok' : 'bad'}">${esc(q.explain)}</div>`;
+    });
+  });
+  /* từ vựng & ngữ pháp */
+  $$('.vrow').forEach(b => b.onclick = () => speak(b.dataset.h));
+  $('#lFlash').onclick = () => { S.sel = [L]; save(); location.hash = '#flash'; };
+  $$('.gex li').forEach(li => li.onclick = () => speak(li.dataset.say));
+  /* bài tập */
+  $$('.lex').forEach(card => renderExercise(card, X.exercises[+card.dataset.ei], L));
+};
+
+function refreshKeepScroll() { const y = scrollY; refresh(); setTimeout(() => scrollTo(0, y), 30); }
+
+function renderExercise(card, ex, L) {
+  const body = $('.lex-body', card);
+  if (ex.type === 'fill') {
+    body.innerHTML = `<div class="wordbank" style="margin-bottom:10px">${ex.bank.map(w => `<span class="wb">${esc(w)}</span>`).join('')}</div>
+      ${ex.items.map((it, i) => `<div class="fill-row"><span class="muted">${i + 1}.</span> <span class="zh">${esc(it.zh).replace('____', `<select data-i="${i}"><option value="">——</option>${ex.bank.map(w => `<option>${esc(w)}</option>`).join('')}</select>`)}</span> <span class="fmark"></span></div>`).join('')}
+      <button class="btn primary" style="margin-top:10px">Kiểm tra</button>`;
+    $('button', body).onclick = () => {
+      let right = 0;
+      $$('select', body).forEach(s => { const it = ex.items[+s.dataset.i], ok = s.value === it.ans; if (ok) right++; else addSentMistake(`lf:${L}:${s.dataset.i}`, { kind: 'Bài giảng – điền từ', zh: it.zh.replace('____', it.ans), mean: '', user: s.value }); s.classList.toggle('ok', ok); s.classList.toggle('bad', !ok); s.parentElement.nextElementSibling.textContent = ok ? '✓' : '→ ' + it.ans; });
+      fxStamp($('button', body), right === ex.items.length); toast(`Đúng ${right}/${ex.items.length}`);
+    };
+  } else if (ex.type === 'mc') {
+    body.innerHTML = ex.items.map((q, k) => `<div class="lq"><div class="zh" style="font-weight:600;margin:8px 0 6px">${k + 1}. ${esc(q.q)}</div><div class="seg-opts">${q.options.map((o, j) => `<button class="opt zh" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`).join('');
+    $$('.lq', body).forEach((box, k) => { const q = ex.items[k]; $$('.opt', box).forEach(b => b.onclick = () => {
+      if (box.dataset.done) return; box.dataset.done = 1; const ok = 'ABCD'[+b.dataset.j] === q.answer;
+      $$('.opt', box).forEach((x, j) => { if ('ABCD'[j] === q.answer) x.classList.add('ok'); }); if (!ok) b.classList.add('bad');
+      fxStamp(b, ok); $('.fb', box).innerHTML = `<div class="result ${ok ? 'ok' : 'bad'}">${esc(q.explain)}</div>`;
+    }); });
+  } else if (ex.type === 'order') {
+    let i = 0;
+    const draw = () => {
+      const chunks = ex.items[i].split('/'); let bank = shuffle(chunks.map((c, k) => ({ c, k }))), ans = [];
+      const r = () => {
+        body.innerHTML = `<div class="muted" style="font-size:13px">Câu ${i + 1}/${ex.items.length}</div><div class="chips ans">${ans.map((a, k) => `<span class="chip" data-a="${k}">${esc(a.c)}</span>`).join('') || '<span class="muted" style="padding:8px">Bấm các cụm theo thứ tự…</span>'}</div>
+          <div class="chips">${bank.map((b, k) => `<span class="chip" data-b="${k}">${esc(b.c)}</span>`).join('')}</div><div class="row"><button class="btn primary" ${bank.length ? 'disabled' : ''} id="oc">Kiểm tra</button><button class="btn" id="on">Câu tiếp</button></div><div class="fb"></div>`;
+        $$('[data-b]', body).forEach(c => c.onclick = () => { ans.push(bank.splice(+c.dataset.b, 1)[0]); r(); });
+        $$('[data-a]', body).forEach(c => c.onclick = () => { bank.push(ans.splice(+c.dataset.a, 1)[0]); r(); });
+        $('#oc', body).onclick = () => { const ok = ans.map(a => a.c).join('') === chunks.join(''); fxStamp($('.chips.ans', body), ok); $('.fb', body).innerHTML = `<div class="result ${ok ? 'ok' : 'bad'}">${ok ? '✓ ' : '✗ '}<span class="big-zh">${esc(chunks.join(''))}</span></div>`; };
+        $('#on', body).onclick = () => { i = (i + 1) % ex.items.length; draw(); };
+      };
+      r();
+    };
+    draw();
+  } else if (ex.type === 'translate') {
+    body.innerHTML = ex.items.map((it, k) => `<div class="tr-item"><div style="font-weight:600">${k + 1}. ${esc(tr(it, ''))}</div><input type="text" class="zh" placeholder="Gõ câu tiếng Trung…" style="margin:6px 0;font-size:17px"><div class="row"><button class="btn sm">Xem đáp án</button></div><div class="fb"></div></div>`).join('');
+    $$('.tr-item', body).forEach((box, k) => { $('button', box).onclick = () => { const it = ex.items[k]; $('.fb', box).innerHTML = `<div class="result" style="background:var(--blue-50)"><span class="big-zh">${esc(it.zh)}</span></div>`; speak(it.zh); }; });
+  } else if (ex.type === 'write') {
+    const key = `lect:${L}:write`;
+    body.innerHTML = `<p class="zh" style="margin:0 0 4px;font-size:17px">${esc(ex.prompt_zh)}</p><p class="muted" style="margin:0 0 8px">${esc(ex.prompt_en)}</p>
+      <div class="wordbank">${ex.words.map(w => `<span class="wb" data-w="${esc(w)}">${esc(w)}</span>`).join('')}</div>
+      <textarea style="margin-top:10px">${esc(S.drafts[key] || '')}</textarea><div class="row" style="margin-top:6px"><span class="counter"></span><span class="spacer"></span><button class="btn primary">Nhờ Claude chấm</button></div>`;
+    const ta = $('textarea', body), upd = () => { S.drafts[key] = ta.value; save(); const n = hanCount(ta.value); const c = $('.counter', body); c.textContent = `${n}/${ex.min_chars} chữ`; c.classList.toggle('ok', n >= ex.min_chars); $$('.wb', body).forEach(s => s.classList.toggle('used', ta.value.includes(s.dataset.w))); };
+    ta.oninput = upd; upd();
+    $('button', body).onclick = () => { if (!ta.value.trim()) return toast('Hãy viết bài trước'); promptModal('Nhờ Claude chấm bài viết', 'Dán prompt vào Claude.', promptGrade(`${ex.prompt_zh}（${ex.prompt_en}）`, ta.value.trim(), ex.words)); };
+  }
+}
+/* =============================================================
  * views/grammar.js — Ngữ pháp 小语讲堂
  * ============================================================= */
 VIEWS.grammar = () => {
@@ -727,14 +889,252 @@ VIEWS.settings = () => {
     <button class="btn primary" id="sSave" style="margin-top:16px">Lưu</button></div>
   <div class="card"><h2>Sao lưu tiến độ</h2><p class="muted" style="font-size:14px">Xuất ra tệp JSON, mở website trên thiết bị khác và nhập lại.</p>
     <div class="row"><button class="btn" id="sExp">Xuất tiến độ</button><label class="btn">Nhập tiến độ<input type="file" id="sImp" accept=".json" hidden></label></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><button class="btn" id="sReset" style="color:var(--red)">Xoá toàn bộ tiến độ</button></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="row"><button class="btn" id="sBooks">Xoá sách PDF đã lưu</button><button class="btn" id="sReset" style="color:var(--red)">Xoá toàn bộ tiến độ</button></div></div>
   <div class="card"><h2>Nội dung</h2><p style="font-size:14px">Dữ liệu cập nhật: <b>${esc(D.meta.built)}</b> · phiên bản ${esc(D.meta.version)}<br>${D.vocab.length} từ · ${D.grammar.length} điểm ngữ pháp · ${D.sentences.length} câu · ${D.readings.length} bài đọc · ${D.writing.length} đề viết · ${S.custom.readings.length} bài đọc tự thêm</p>${D.meta.repo ? `<p style="font-size:14px">Địa chỉ web: <a href="${esc(D.meta.repo)}">${esc(D.meta.repo)}</a></p>` : ''}<button class="btn sm" id="sCheck">Kiểm tra bản mới</button></div></div>`;
   $('#sCheck').onclick = () => { checkForUpdate(); setTimeout(() => { if (!$('#updateBar')) toast('Bạn đang dùng bản mới nhất'); }, 1200); };
   $('#sSave').onclick = () => { S.opt.newPerDay = Math.max(1, parseInt($('#sNew').value) || 20); S.opt.tts = $('#sTts').checked; S.opt.beyond = $('#sBeyond').checked; S.opt.hanviet = $('#sHv').checked; S.opt.lang = $('#sLang').value; save(); toast('Đã lưu'); renderNav(); };
   $('#sExp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'hsk4-tien-do-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); };
   $('#sImp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { S = Object.assign({}, DEFAULT, JSON.parse(t)); save(); toast('Đã nhập tiến độ'); refresh(); } catch (er) { toast('Tệp không hợp lệ'); } }); };
+  $('#sBooks').onclick = () => { if (confirm('Xoá 2 tệp sách PDF đã lưu trong trình duyệt này?')) { indexedDB.deleteDatabase(BOOK_DB); BK.docs = {}; toast('Đã xoá sách khỏi trình duyệt'); } };
   $('#sReset').onclick = () => { if (confirm('Xoá toàn bộ tiến độ, sổ lỗi và bài đọc tự thêm?')) { localStorage.removeItem(KEY); location.reload(); } };
 };
+/* =============================================================
+ * views/book.js — Sách gốc: đọc trang sách 新HSK教程4 ngay trên web
+ *  • Mục lục: nhảy tới 目标/热身, 课文 1–4, 小语讲堂, 综合练习, 任务活动, 学习小结…
+ *  • Lật trang liền mạch qua các bài (cả 2 quyển), chế độ 1 trang / 2 trang
+ *  • Cột học bên cạnh: từ vựng, bài làm (nhờ Claude chấm), lối tắt luyện tập
+ * Sách KHÔNG nằm trên website/GitHub: bạn chọn tệp PDF trên máy một lần,
+ * tệp được lưu trong IndexedDB của trình duyệt này.
+ * Trang mỗi bài: data/lessons.csv (pdf, page_from, page_to);
+ * trang từng phần: data/book_sections.csv.
+ * ============================================================= */
+const BOOK_DB = 'hsk4-books', BOOK_STORE = 'pdf';
+const BOOK_NAME = { A: 'Quyển 上 (bài 1–10)', B: 'Quyển 下 (bài 11–20)' };
+const BK = { docs: {}, zoom: 1, cache: new Map(), spread: false };
+const SEC_ICON = { open: '目', t1: '一', t2: '二', t3: '三', t4: '四', gram: '讲', ex: '练', task: '任', bonus: '彩', sum: '结' };
+
+function bookDB() {
+  return new Promise((ok, bad) => {
+    const r = indexedDB.open(BOOK_DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(BOOK_STORE);
+    r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error);
+  });
+}
+async function bookGet(key) {
+  const db = await bookDB();
+  return new Promise(ok => { const q = db.transaction(BOOK_STORE).objectStore(BOOK_STORE).get(key); q.onsuccess = () => ok(q.result || null); q.onerror = () => ok(null); });
+}
+async function bookPut(key, blob) {
+  const db = await bookDB();
+  return new Promise((ok, bad) => { const t = db.transaction(BOOK_STORE, 'readwrite'); t.objectStore(BOOK_STORE).put(blob, key); t.oncomplete = ok; t.onerror = () => bad(t.error); });
+}
+function loadPdfJs() {
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise((ok, bad) => {
+    const s = document.createElement('script'); s.src = 'assets/vendor/pdfjs/pdf.min.js';
+    s.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/vendor/pdfjs/pdf.worker.min.js'; ok(pdfjsLib); };
+    s.onerror = () => bad(new Error('Không tải được trình đọc PDF')); document.head.appendChild(s);
+  });
+}
+async function openBook(key, blob) {
+  if (BK.docs[key]) return BK.docs[key];
+  const lib = await loadPdfJs();
+  const data = blob || await bookGet(key); if (!data) return null;
+  const doc = await lib.getDocument({ data: new Uint8Array(await data.arrayBuffer()) }).promise;
+  BK.docs[key] = doc; return doc;
+}
+
+/* ---- dòng trang liền mạch: mỗi phần tử {L, book, p} ---- */
+const BOOK_SEQ = D.lessons.flatMap(l => { const a = []; for (let p = +l.page_from; p <= +l.page_to; p++) a.push({ L: l.lesson, book: l.pdf, p }); return a; });
+const seqIndex = (book, p) => BOOK_SEQ.findIndex(x => x.book === book && x.p === p);
+const sectionsOf = L => {
+  const les = LESSON[L];
+  const list = (D.bookSections || []).filter(s => s.lesson === L).map(s => ({ key: s.section, zh: s.label_zh, vi: s.label_vi, p: +s.page }));
+  if (!list.some(s => s.key === 'open')) list.unshift({ key: 'open', zh: '目标·热身', vi: 'Mở bài', p: +les.page_from });
+  return list.sort((a, b) => a.p - b.p);
+};
+const currentSection = (L, p) => { let cur = null; sectionsOf(L).forEach(s => { if (s.p <= p) cur = s; }); return cur; };
+
+VIEWS.book = (arg) => {
+  /* arg: "5" (bài 5) hoặc "5-62" (bài 5, trang 62) */
+  const [la, pa] = String(arg || '').split('-');
+  const L = +(la || BK.L || S.sel[0] || 1), les = LESSON[L];
+  S.bookPos = S.bookPos || {};
+  let p = +(pa || (BK.L === L && BK.p) || S.bookPos[L] || les.page_from);
+  if (p < +les.page_from || p > +les.page_to) p = +les.page_from;
+  BK.L = L; BK.p = p; BK.book = les.pdf;
+  const words = D.vocab.filter(w => w.lessons.includes(L));
+  const secs = sectionsOf(L);
+
+  $('#view').innerHTML = `
+  <h1>Sách gốc 课本</h1><p class="sub">Bài ${L}: <span class="zh">${esc(les.title_zh)}</span><br>${esc(tr(les, 'title'))} · ${esc(BOOK_NAME[les.pdf])}</p>
+  <div class="row" style="margin:-6px 0 12px">
+    <div class="book-lessons" style="margin:0;flex:1">${D.lessons.map(l => `<a href="#book/${l.lesson}" class="bl ${l.lesson === L ? 'on' : ''}" title="${esc(l.title_zh)}">${l.lesson}</a>`).join('')}</div>
+    <button class="btn sm" id="bToc">☰ Mục lục toàn bộ</button>
+    ${LECT && LECT[L] ? `<a class="btn sm" href="#lesson/${L}">讲 Bài giảng</a>` : ''}
+  </div>
+  <nav class="sec-bar" aria-label="Các phần của bài ${L}">${secs.map(s => `<button class="sec" data-p="${s.p}" data-k="${s.key}"><span class="si">${SEC_ICON[s.key] || '·'}</span><span class="zh">${esc(s.zh)}</span><small>${esc(s.vi)}</small></button>`).join('')}</nav>
+  <div class="grid split book-wrap">
+    <div class="card book-stage">
+      <div class="row book-tools">
+        <button class="icon-btn" id="bPrev" aria-label="Trang trước (←)">‹</button>
+        <span id="bPos" class="muted"></span>
+        <button class="icon-btn" id="bNext" aria-label="Trang sau (→)">›</button>
+        <span class="spacer"></span>
+        <div class="seg"><button id="bOne" class="${BK.spread ? '' : 'on'}">1 trang</button><button id="bTwo" class="${BK.spread ? 'on' : ''}">2 trang</button></div>
+        <button class="btn sm" id="bZoomOut" aria-label="Thu nhỏ">−</button><button class="btn sm" id="bZoomIn" aria-label="Phóng to">+</button>
+        <button class="btn sm" id="bShot" title="Lưu ảnh trang để gửi Claude">Lưu ảnh</button>
+      </div>
+      <div class="book-page" id="bPage"><div class="empty">Đang mở sách…</div></div>
+      <div class="row book-foot"><button class="btn sm" id="bPrevSec">⟨ Phần trước</button><span class="spacer"></span><span class="muted" style="font-size:12px">← → lật trang · [ ] chuyển phần</span><span class="spacer"></span><button class="btn sm" id="bNextSec">Phần sau ⟩</button></div>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <div class="tabs" style="margin-bottom:12px"><button class="on" data-t="words">Từ vựng (${words.length})</button><button data-t="notes">Bài làm</button><button data-t="study">Luyện</button></div>
+        <div id="bSide"></div>
+      </div>
+    </div>
+  </div>`;
+
+  /* ---- cột bên ---- */
+  const side = t => {
+    $$('.tabs button', $('#bSide').parentElement).forEach(b => b.classList.toggle('on', b.dataset.t === t));
+    BK.tab = t;
+    if (t === 'words') {
+      $('#bSide').innerHTML = `<div class="book-words">${words.map(w => `<button class="bw" data-h="${esc(w.hanzi)}"><b class="zh">${esc(w.hanzi)}</b><span class="py">${esc(w.pinyin)}</span><span class="mn">${esc(tr(w, 'meaning'))}</span></button>`).join('')}</div>`;
+      $$('.bw').forEach(b => b.onclick = () => speak(b.dataset.h));
+    } else if (t === 'notes') {
+      const key = `book:${L}:${BK.p}`;
+      $('#bSide').innerHTML = `<p class="muted" style="font-size:13px;margin:0 0 8px">Ghi đáp án / ghi chú cho <b>trang ${BK.p}</b>. Tự lưu trong trình duyệt.</p>
+        <textarea id="bNote" style="min-height:220px" placeholder="Ví dụ: Bài 3 — (1) 由于 (2) 不过 …">${esc(S.drafts[key] || '')}</textarea>
+        <div class="row" style="margin-top:8px"><button class="btn primary" id="bGrade">Nhờ Claude chấm</button><span class="muted" style="font-size:12px">Kèm ảnh trang (nút "Lưu ảnh").</span></div>
+        ${(() => { const ks = Object.keys(S.drafts).filter(k => k.startsWith(`book:${L}:`) && S.drafts[k].trim()); return ks.length ? `<div class="muted" style="font-size:12px;margin-top:12px">Đã ghi ở trang: ${ks.map(k => { const pp = k.split(':')[2]; return `<a href="#book/${L}-${pp}">${pp}</a>`; }).join(', ')}</div>` : ''; })()}`;
+      $('#bNote').oninput = e => { S.drafts[key] = e.target.value; save(); };
+      $('#bGrade').onclick = () => {
+        const tx = $('#bNote').value.trim(); if (!tx) return toast('Hãy ghi bài làm trước');
+        promptModal('Nhờ Claude chấm bài tập', 'Dán prompt vào Claude và đính kèm ảnh trang sách bạn vừa lưu.',
+          `Đây là bài tập trang ${BK.p}, bài ${L} 《${les.title_zh}》 giáo trình 新HSK教程4 (tôi đính kèm ảnh trang). Bài làm của tôi:\n"""\n${tx}\n"""\nHãy chấm từng câu: đúng/sai, đáp án đúng, giải thích ngắn bằng ${langName()} (mã lỗi [TV]/[NP]/[TT]/[ĐN]/[TN]/[BN]/[LT]), rồi liệt kê lỗi cần đưa vào sổ lỗi của tôi.`);
+      };
+    } else {
+      $('#bSide').innerHTML = `<div class="grid" style="gap:10px">
+        <a class="btn green" href="#flash" data-go="flash">Flashcard từ vựng bài ${L}</a>
+        ${LECT && LECT[L] ? `<a class="btn" href="#lesson/${L}">Bài giảng bài ${L}</a>` : ''}
+        <a class="btn" href="#grammar" data-go="grammar">Ngữ pháp bài ${L}</a>
+        <a class="btn" href="#write/order" data-go="write/order">Sắp xếp câu bài ${L}</a>
+        <a class="btn" href="#read" data-go="read">Bài đọc bài ${L}</a></div>`;
+      $$('[data-go]', $('#bSide')).forEach(a => a.onclick = e => { e.preventDefault(); S.sel = [L]; save(); location.hash = '#' + a.dataset.go; });
+    }
+  };
+  $$('.tabs button', $('#bSide').parentElement).forEach(b => b.onclick = () => side(b.dataset.t));
+  side(BK.tab || 'words');
+
+  /* ---- điều hướng ---- */
+  const goSeq = i => {
+    if (i < 0 || i >= BOOK_SEQ.length) return;
+    const x = BOOK_SEQ[i];
+    if (x.L !== L) { S.bookPos[x.L] = x.p; save(); location.hash = `#book/${x.L}-${x.p}`; return; }
+    show(x.p);
+  };
+  const step = d => { const i = seqIndex(les.pdf, BK.p); goSeq(i + d * (BK.spread ? 2 : 1)); };
+  const jumpSec = d => {
+    const cur = currentSection(L, BK.p), i = cur ? secs.findIndex(x => x.key === cur.key && x.p === cur.p) : -1;
+    if (d > 0) { if (i < secs.length - 1) show(secs[i + 1].p); else goSeq(seqIndex(les.pdf, +les.page_to) + 1); }
+    else { if (cur && BK.p > cur.p) show(cur.p); else if (i > 0) show(secs[i - 1].p); else goSeq(seqIndex(les.pdf, +les.page_from) - 1); }
+  };
+  const show = pp => {
+    BK.p = pp; S.bookPos[L] = pp; save();
+    history.replaceState(null, '', `#book/${L}-${pp}`);
+    const cur = currentSection(L, pp);
+    $$('.sec').forEach(b => b.classList.toggle('on', cur && b.dataset.k === cur.key && +b.dataset.p === cur.p));
+    if (BK.tab === 'notes') side('notes');
+    renderBookPage(les.pdf, pp);
+  };
+  $('#bPrev').onclick = () => step(-1);
+  $('#bNext').onclick = () => step(1);
+  $('#bPrevSec').onclick = () => jumpSec(-1);
+  $('#bNextSec').onclick = () => jumpSec(1);
+  $$('.sec').forEach(b => b.onclick = () => show(+b.dataset.p));
+  $('#bOne').onclick = () => { BK.spread = false; refresh(); };
+  $('#bTwo').onclick = () => { BK.spread = true; refresh(); };
+  $('#bZoomIn').onclick = () => { BK.zoom = Math.min(2.5, BK.zoom + .25); BK.cache.clear(); renderBookPage(les.pdf, BK.p); };
+  $('#bZoomOut').onclick = () => { BK.zoom = Math.max(.5, BK.zoom - .25); BK.cache.clear(); renderBookPage(les.pdf, BK.p); };
+  $('#bShot').onclick = () => { const c = $('#bPage canvas'); if (!c) return; const a = document.createElement('a'); a.href = c.toDataURL('image/jpeg', .9); a.download = `hsk4-bai${L}-trang${BK.p}.jpg`; a.click(); };
+  $('#bToc').onclick = () => openBookToc(L);
+  /* phím tắt + vuốt trên điện thoại */
+  document.removeEventListener('keydown', window.__bookKeys || (() => {}));
+  window.__bookKeys = e => {
+    if (!location.hash.startsWith('#book') || ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === ']') jumpSec(1); else if (e.key === '[') jumpSec(-1);
+  };
+  document.addEventListener('keydown', window.__bookKeys);
+  let x0 = null;
+  $('#bPage').addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  $('#bPage').addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1); x0 = null; });
+  show(p);
+};
+
+/* ---- vẽ trang (có bộ nhớ đệm + vẽ trước trang kế) ---- */
+async function pageCanvas(doc, key, p, width) {
+  const ck = `${key}${p}@${Math.round(width)}`;
+  if (BK.cache.has(ck)) return BK.cache.get(ck);
+  const job = (async () => {
+    const page = await doc.getPage(p);
+    const vp0 = page.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const vp = page.getViewport({ scale: width / vp0.width * dpr });
+    const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.style.width = (vp.width / dpr) + 'px';
+    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    return c;
+  })();
+  BK.cache.set(ck, job);
+  if (BK.cache.size > 14) BK.cache.delete(BK.cache.keys().next().value);
+  return job;
+}
+async function renderBookPage(key, p) {
+  const box = $('#bPage'); if (!box) return;
+  const i = seqIndex(key, p), L = BOOK_SEQ[i].L, les = LESSON[L];
+  const sec = currentSection(L, p);
+  $('#bPos').textContent = `Trang ${p}${BK.spread && BOOK_SEQ[i + 1] && BOOK_SEQ[i + 1].book === key ? '–' + (p + 1) : ''} · ${sec ? sec.zh : ''} · ${p - les.page_from + 1}/${les.page_to - les.page_from + 1}`;
+  let doc;
+  try { doc = await openBook(key); } catch (e) { box.innerHTML = `<div class="empty">${esc(e.message)}</div>`; return; }
+  if (!doc) return askForBook(key, box);
+  const avail = (box.clientWidth || 800) - 24;
+  const pagesToShow = BK.spread ? [p, p + 1].filter(x => x <= doc.numPages) : [p];
+  const w = Math.min(BK.spread ? avail / 2 - 6 : avail, 980) * BK.zoom;
+  const token = (BK.token = (BK.token || 0) + 1);
+  const canvases = await Promise.all(pagesToShow.map(x => pageCanvas(doc, key, x, w)));
+  if (token !== BK.token || !$('#bPage')) return;
+  box.innerHTML = ''; box.classList.toggle('spread', BK.spread);
+  canvases.forEach(c => box.appendChild(c));
+  /* vẽ trước trang kế tiếp để lật nhanh */
+  [p + pagesToShow.length, p + pagesToShow.length + 1].forEach(x => { if (x <= doc.numPages) pageCanvas(doc, key, x, w); });
+}
+
+/* ---- mục lục toàn bộ 2 quyển ---- */
+function openBookToc(curL) {
+  modal(`<div class="row"><h2 style="margin:0">Mục lục 目录</h2><span class="spacer"></span><button class="icon-btn" data-close>✕</button></div>
+    <div class="toc-all">${['上', '下'].map(b => `<h3 style="margin:16px 0 8px">Quyển ${b}</h3>${D.lessons.filter(l => l.book === b).map(l => `
+      <details ${l.lesson === curL ? 'open' : ''}><summary><b>Bài ${l.lesson}</b> <span class="zh">${esc(l.title_zh)}</span> <span class="muted">· tr. ${l.page_from}–${l.page_to}</span></summary>
+      <div class="toc-secs">${sectionsOf(l.lesson).map(s => `<a href="#book/${l.lesson}-${s.p}" data-close><span class="zh">${esc(s.zh)}</span> <span class="muted">${esc(s.vi)} · tr. ${s.p}</span></a>`).join('')}</div></details>`).join('')}`).join('')}</div>`);
+}
+
+function askForBook(key, box) {
+  box.innerHTML = `<div class="book-ask">
+    <h2 style="margin:0 0 6px">Mở ${esc(BOOK_NAME[key])}</h2>
+    <p class="muted" style="margin:0 0 14px">Chọn tệp PDF giáo trình 新HSK教程4${key === 'A' ? '上' : '下'} trên máy bạn. Tệp chỉ được lưu trong trình duyệt này (không tải lên mạng, không nằm trên GitHub). Mỗi thiết bị chỉ cần chọn một lần.</p>
+    <label class="btn primary">Chọn tệp PDF<input type="file" accept="application/pdf" id="bFile" hidden></label>
+    <div id="bMsg" class="muted" style="margin-top:10px;font-size:13px"></div></div>`;
+  $('#bFile').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    $('#bMsg').textContent = 'Đang mở sách…';
+    try {
+      const doc = await openBook(key, f);
+      if (doc.numPages < 120) { delete BK.docs[key]; $('#bMsg').textContent = `Tệp chỉ có ${doc.numPages} trang — có vẻ không phải giáo trình ${key === 'A' ? '上' : '下'}.`; return; }
+      try { await bookPut(key, f); toast('Đã lưu sách vào trình duyệt'); } catch (er) { toast('Không lưu được (bộ nhớ trình duyệt đầy) — vẫn xem được trong phiên này'); }
+      refresh();
+    } catch (er) { $('#bMsg').textContent = 'Không mở được tệp: ' + er.message; }
+  };
+}
 /* =============================================================
  * core/99-main.js — khởi động + tự phát hiện phiên bản mới
  * Khi bạn chạy run.R, R ghi assets/version.json. Trang đang mở sẽ

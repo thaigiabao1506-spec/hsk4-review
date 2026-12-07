@@ -6,7 +6,7 @@
 JS_ORDER <- c(
   "core/00-utils.js", "core/01-state.js", "core/02-srs.js", "core/03-shell.js", "core/04-prompts.js", "core/05-fx.js",
   "views/home.js", "views/flashcard.js", "views/quiz.js", "views/writing.js",
-  "views/reading.js", "views/grammar.js", "views/mistakes.js", "views/settings.js",
+  "views/reading.js", "views/lecture.js", "views/grammar.js", "views/mistakes.js", "views/settings.js", "views/book.js",
   "core/99-main.js"
 )
 
@@ -31,7 +31,9 @@ read_data <- function() {
     sentences = read_csv_utf8("sentences.csv"),
     readings  = read_csv_utf8("readings.csv"),
     questions = read_csv_utf8("reading_questions.csv"),
-    writing   = read_csv_utf8("writing_prompts.csv")
+    writing   = read_csv_utf8("writing_prompts.csv"),
+    # tuỳ chọn: trang bắt đầu của từng phần trong sách gốc (mục Sách gốc)
+    sections  = if (file.exists(p("data", "book_sections.csv"))) read_csv_utf8("book_sections.csv") else data.frame()
   )
 }
 
@@ -72,7 +74,7 @@ validate_data <- function(d) {
 }
 
 #' Cột tuỳ chọn: thêm cột rỗng nếu thiếu để website không lỗi
-OPTIONAL <- list(lessons = c("title_vi","topic_vi"), vocab = c("meaning_vi","hanviet"),
+OPTIONAL <- list(lessons = c("title_vi","topic_vi","pdf","page_from","page_to"), vocab = c("meaning_vi","hanviet"),
                  grammar = c("explain_vi","example_vi"), sentences = "vi",
                  readings = c("title_en","text_en"), writing = "prompt_vi")
 
@@ -94,7 +96,7 @@ shape_data <- function(d, meta) {
       answer = toupper(x$answer[i]), explain = x$explain[i]))
   })
   list(meta = meta, lessons = d$lessons, vocab = d$vocab, grammar = d$grammar,
-       sentences = d$sentences, readings = d$readings, writing = d$writing)
+       sentences = d$sentences, readings = d$readings, writing = d$writing, bookSections = d$sections)
 }
 
 write_utf8 <- function(text, file) { con <- file(file, "w", encoding = "UTF-8"); on.exit(close(con)); writeLines(text, con) }
@@ -109,7 +111,18 @@ build_site <- function(repo_url = NULL) {
 
   out <- p("docs", "assets"); dir.create(out, recursive = TRUE, showWarnings = FALSE)
   json <- jsonlite::toJSON(shape_data(d, meta), auto_unbox = TRUE, dataframe = "rows", na = "null")
-  write_utf8(paste0("window.HSK_DATA = ", json, ";"), file.path(out, "data.js"))
+  # bài giảng: mỗi bài một tệp data/lectures/lessonNN.json (giữ nguyên cấu trúc JSON)
+  lect_files <- sort(list.files(p("data", "lectures"), "\\.json$", full.names = TRUE))
+  lect_raw <- vapply(lect_files, function(f) {
+    txt <- paste(readLines(f, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+    x <- tryCatch(jsonlite::fromJSON(txt, simplifyVector = FALSE), error = function(e) die("Lỗi JSON trong ", basename(f), ": ", conditionMessage(e)))
+    if (is.null(x$lesson) || !(x$lesson %in% d$lessons$lesson)) die(basename(f), ": thiếu hoặc sai số bài (\"lesson\")")
+    for (k in c("objectives", "texts", "exercises")) if (is.null(x[[k]])) die(basename(f), ": thiếu mục \"", k, "\"")
+    txt
+  }, character(1))
+  write_utf8(c(paste0("window.HSK_DATA = ", json, ";"),
+               paste0("window.HSK_DATA.lectures = [", paste(lect_raw, collapse = ",\n"), "];")),
+             file.path(out, "data.js"))
 
   js_files <- p("template", "js", JS_ORDER)
   miss <- js_files[!file.exists(js_files)]
@@ -122,6 +135,8 @@ build_site <- function(repo_url = NULL) {
   dir.create(file.path(out, "img"), showWarnings = FALSE)
   imgs <- list.files(p("template", "img"), full.names = TRUE)
   file.copy(imgs, file.path(out, "img"), overwrite = TRUE)
+  # thư viện đọc PDF (pdf.js, giấy phép Apache-2.0) cho mục Giáo trình
+  file.copy(p("template", "vendor"), out, recursive = TRUE, overwrite = TRUE)
 
   html <- readLines(p("template", "index.html"), encoding = "UTF-8", warn = FALSE)
   write_utf8(gsub("{{VERSION}}", version, html, fixed = TRUE), p("docs", "index.html"))
@@ -130,8 +145,8 @@ build_site <- function(repo_url = NULL) {
 
   per <- table(unlist(lapply(strsplit(d$vocab$lessons, "[;,]"), as.integer)))
   ok("Đã build website (phiên bản ", version, ")")
-  say(sprintf("%d bài · %d từ · %d ngữ pháp · %d câu · %d bài đọc · %d đề viết",
-              nrow(d$lessons), nrow(d$vocab), nrow(d$grammar), nrow(d$sentences), nrow(d$readings), nrow(d$writing)))
+  say(sprintf("%d bài · %d từ · %d ngữ pháp · %d câu · %d bài đọc · %d đề viết · %d bài giảng",
+              nrow(d$lessons), nrow(d$vocab), nrow(d$grammar), nrow(d$sentences), nrow(d$readings), nrow(d$writing), length(lect_files)))
   say("Số từ mỗi bài: ", paste(names(per), per, sep = ":", collapse = " "))
   invisible(version)
 }

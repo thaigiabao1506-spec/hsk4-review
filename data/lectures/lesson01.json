@@ -1,0 +1,107 @@
+{
+  "lesson": 1,
+  "note": "Nội dung bài giảng do Claude tự soạn theo chủ đề, từ vựng và ngữ pháp Bài 1 (không chép từ sách).",
+  "objectives": [
+    {"en": "Talk about applying to study abroad: documents, scholarships, visas.", "vi": "Nói về việc xin đi du học: hồ sơ, học bổng, thị thực."},
+    {"en": "Explain why you chose your major and your plans for the future.", "vi": "Giải thích lý do chọn chuyên ngành và kế hoạch tương lai."},
+    {"en": "Use 任何, 要是……就……, 随着 and 一方面……另一方面…… correctly.", "vi": "Dùng đúng 任何, 要是……就……, 随着 và 一方面……另一方面……."}
+  ],
+  "texts": [
+    {
+      "title": "课文一 · 在国际学生办公室", "title_en": "Text 1 · At the International Student Office", "type": "dialogue",
+      "lines": [
+        {"sp": "阮明", "zh": "老师，您好！我想申请明年的奖学金，需要准备哪些材料？", "en": "Hello, teacher! I'd like to apply for next year's scholarship. What documents do I need to prepare?", "vi": "Chào cô! Em muốn xin học bổng năm sau, cần chuẩn bị những hồ sơ gì ạ?"},
+        {"sp": "王老师", "zh": "你要准备护照、成绩单和HSK证书，另外还要写一份学习计划。", "en": "You'll need your passport, transcript and HSK certificate, and you also have to write a study plan.", "vi": "Em cần chuẩn bị hộ chiếu, bảng điểm và chứng chỉ HSK, ngoài ra còn phải viết một bản kế hoạch học tập."},
+        {"sp": "阮明", "zh": "要是我的HSK成绩还没出来，可以先交别的材料吗？", "en": "If my HSK result hasn't come out yet, can I hand in the other documents first?", "vi": "Nếu kết quả HSK của em chưa có thì em nộp các hồ sơ khác trước được không ạ?"},
+        {"sp": "王老师", "zh": "可以。要是成绩出来了，你就马上发邮件给我。", "en": "Yes. If the result comes out, email it to me right away.", "vi": "Được. Nếu có kết quả thì em gửi email cho cô ngay nhé."},
+        {"sp": "阮明", "zh": "申请本科奖学金和硕士奖学金的要求一样吗？", "en": "Are the requirements the same for undergraduate and master's scholarships?", "vi": "Yêu cầu xin học bổng đại học và học bổng thạc sĩ có giống nhau không ạ?"},
+        {"sp": "王老师", "zh": "不太一样。读硕士的话，还需要两位教师的推荐信。", "en": "Not quite. For a master's, you also need recommendation letters from two teachers.", "vi": "Không hẳn. Nếu học thạc sĩ thì còn cần thư giới thiệu của hai giảng viên."},
+        {"sp": "阮明", "zh": "明白了。我还有一个问题：拿到通知以后，怎么办签证？", "en": "I see. One more question: after I get the admission notice, how do I apply for the visa?", "vi": "Em hiểu rồi. Em còn một câu hỏi: nhận được giấy báo rồi thì làm visa thế nào ạ?"},
+        {"sp": "王老师", "zh": "学校会寄给你入学通知书，你带着它和护照去大使馆就行。任何问题都可以来办公室问我。", "en": "The school will send you an admission letter; just take it and your passport to the embassy. You can come to the office and ask me about anything.", "vi": "Trường sẽ gửi giấy báo nhập học cho em, em mang nó cùng hộ chiếu đến đại sứ quán là được. Có bất kỳ vấn đề gì cũng có thể đến văn phòng hỏi cô."}
+      ]
+    },
+    {
+      "title": "课文二 · 为什么选这个专业", "title_en": "Text 2 · Why This Major?", "type": "dialogue",
+      "lines": [
+        {"sp": "李娜", "zh": "阮明，你为什么选国际贸易专业？", "en": "Nguyen Minh, why did you choose international trade as your major?", "vi": "Minh ơi, sao cậu chọn chuyên ngành thương mại quốc tế?"},
+        {"sp": "阮明", "zh": "一方面，我对经济很感兴趣；另一方面，越南和中国的贸易越来越多，将来好找工作。", "en": "On the one hand, I'm very interested in economics; on the other hand, trade between Vietnam and China keeps growing, so it'll be easier to find a job in the future.", "vi": "Một mặt mình rất thích kinh tế; mặt khác thương mại Việt–Trung ngày càng nhiều, sau này dễ tìm việc."},
+        {"sp": "李娜", "zh": "那你毕业以后想做什么？", "en": "So what do you want to do after you graduate?", "vi": "Thế ra trường cậu muốn làm gì?"},
+        {"sp": "阮明", "zh": "我想先读研究生，再去国际公司工作。你呢？", "en": "I want to do a postgraduate degree first, then work for an international company. And you?", "vi": "Mình muốn học cao học trước, rồi vào làm ở công ty quốc tế. Còn cậu?"},
+        {"sp": "李娜", "zh": "我学的是教育。我希望成为一名好教师，让更多孩子获得学习的机会。", "en": "I study education. I hope to become a good teacher and help more children get the chance to learn.", "vi": "Mình học sư phạm. Mình mong trở thành một giáo viên giỏi, giúp nhiều trẻ em có cơ hội đi học hơn."},
+        {"sp": "阮明", "zh": "真好！不过我们的课程都不轻松，压力不小啊。", "en": "That's great! But neither of our programs is easy — the pressure is quite high.", "vi": "Hay quá! Nhưng chương trình học của cả hai đều không nhẹ, áp lực không nhỏ đâu."},
+        {"sp": "李娜", "zh": "多参加学校的活动，交流一下，就能减轻压力。加油！", "en": "Take part in more school activities and talk with people, and the pressure will ease. Keep it up!", "vi": "Tham gia nhiều hoạt động của trường, giao lưu một chút là giảm áp lực thôi. Cố lên!"}
+      ]
+    },
+    {
+      "title": "课文三 · 越来越多的留学生", "title_en": "Text 3 · More and More International Students", "type": "passage",
+      "lines": [
+        {"zh": "随着中国经济的发展和国际交流的增加，来中国留学的外国学生越来越多。", "en": "With China's economic development and growing international exchange, more and more foreign students are coming to study in China.", "vi": "Cùng với sự phát triển kinh tế của Trung Quốc và giao lưu quốc tế ngày càng tăng, sinh viên nước ngoài sang Trung Quốc du học ngày càng nhiều."},
+        {"zh": "他们有的读本科，有的读硕士或者博士，有的只学一两年汉语。", "en": "Some do bachelor's degrees, some master's or PhDs, and some only study Chinese for a year or two.", "vi": "Có người học đại học, có người học thạc sĩ hoặc tiến sĩ, có người chỉ học tiếng Hán một hai năm."},
+        {"zh": "很多大学为留学生提供奖学金，表现好的学生还能获得更多的帮助。", "en": "Many universities offer scholarships to international students, and those who perform well can get even more support.", "vi": "Nhiều trường đại học cấp học bổng cho du học sinh, sinh viên có thành tích tốt còn được hỗ trợ nhiều hơn."},
+        {"zh": "随着在中国生活的时间越来越长，留学生们不仅学到了知识，也更了解中国的社会和文化。", "en": "As they spend more and more time living in China, international students not only gain knowledge but also understand Chinese society and culture better.", "vi": "Thời gian sống ở Trung Quốc càng dài, du học sinh không chỉ học được kiến thức mà còn hiểu xã hội và văn hoá Trung Quốc hơn."}
+      ]
+    },
+    {
+      "title": "课文四 · 第一个学期", "title_en": "Text 4 · My First Semester", "type": "passage",
+      "lines": [
+        {"zh": "我叫阮明，来中国学习已经一个学期了。", "en": "My name is Nguyen Minh. I've been studying in China for a semester now.", "vi": "Tôi là Nguyễn Minh, sang Trung Quốc học đã được một học kỳ."},
+        {"zh": "刚入学的时候，我很担心自己不能适应：食堂的菜太辣，老师说话太快，作业也很多。", "en": "When I first enrolled, I was worried I couldn't adapt: the canteen food was too spicy, the teachers spoke too fast, and there was a lot of homework.", "vi": "Lúc mới nhập học, tôi rất lo mình không thích nghi được: đồ ăn nhà ăn quá cay, thầy cô nói quá nhanh, bài tập cũng nhiều."},
+        {"zh": "一方面，我每天花两个小时复习课文；另一方面，我常常和中国同学一起吃饭、聊天儿。", "en": "On the one hand, I spent two hours every day reviewing the texts; on the other, I often ate and chatted with Chinese classmates.", "vi": "Một mặt, mỗi ngày tôi dành hai tiếng ôn bài khoá; mặt khác, tôi thường ăn cơm, trò chuyện cùng bạn Trung Quốc."},
+        {"zh": "慢慢地，我听得懂了，也交到了好朋友。", "en": "Little by little, I began to understand, and I made good friends too.", "vi": "Dần dần tôi nghe hiểu được, lại kết thêm bạn tốt."},
+        {"zh": "这个学期我通过了HSK四级。要是下学期也能这么顺利，我就申请读研究生。", "en": "This semester I passed HSK 4. If next semester goes this smoothly too, I'll apply for postgraduate study.", "vi": "Học kỳ này tôi đã thi đỗ HSK 4. Nếu học kỳ sau cũng thuận lợi như vậy, tôi sẽ xin học cao học."}
+      ]
+    }
+  ],
+  "questions": [
+    {"text": 0, "q": "申请奖学金不需要准备什么？", "options": ["护照", "成绩单", "学习计划", "签证"], "answer": "D", "explain": "王老师 mentions passport, transcript, HSK certificate and a study plan — the visa comes later."},
+    {"text": 0, "q": "读硕士还需要什么？", "options": ["两位教师的推荐信", "大使馆的通知", "更多的钱", "工作经验"], "answer": "A", "explain": "读硕士的话，还需要两位教师的推荐信。"},
+    {"text": 1, "q": "阮明选国际贸易专业的原因是：", "options": ["父母让他选", "对经济感兴趣，将来好找工作", "这个专业不难", "有奖学金"], "answer": "B", "explain": "一方面……对经济很感兴趣；另一方面……将来好找工作。"},
+    {"text": 1, "q": "李娜认为怎样能减轻压力？", "options": ["少上课", "多参加活动、多交流", "换专业", "回国休息"], "answer": "B", "explain": "多参加学校的活动，交流一下，就能减轻压力。"},
+    {"text": 3, "q": "刚入学时，阮明担心什么？", "options": ["钱不够", "不能适应", "找不到朋友", "考试不及格"], "answer": "B", "explain": "我很担心自己不能适应。"}
+  ],
+  "grammar_more": {
+    "1": ["任何人都可以参加这个活动。", "我对他说的任何话都不相信。", "这件事你不要告诉任何人。"],
+    "2": ["要是明天下雨，我们就在家看电影。", "要是你有时间，就来帮帮我吧。", "要是没有奖学金，我就得一边学习一边工作。"],
+    "3": ["随着年龄的增长，他越来越懂事了。", "随着手机的普及，人们的生活方式改变了很多。", "随着天气变冷，来公园的人少了。"],
+    "4": ["我学中文，一方面是为了工作，另一方面是因为喜欢中国文化。", "这个办法一方面节约了时间，另一方面也减轻了大家的压力。", "一方面要努力学习，另一方面也要注意身体。"]
+  },
+  "grammar_notes": {
+    "1": {"en": "任何 + noun is usually followed by 都/也 in the predicate. In negative sentences it means \"(not) any\": 我没有任何问题.", "vi": "Sau 任何 + danh từ thường có 都/也. Trong câu phủ định nghĩa là \"không… nào cả\": 我没有任何问题."},
+    "2": {"en": "要是 is more colloquial than 如果; 就 goes after the subject of the second clause: 要是你去，我就去 (not ×就我去).", "vi": "要是 khẩu ngữ hơn 如果; 就 đứng sau chủ ngữ vế sau: 要是你去，我就去 (không nói ×就我去)."},
+    "3": {"en": "随着 introduces a changing condition; the main clause usually contains words of change: 越来越, 了, 变, 增加.", "vi": "随着 nêu điều kiện đang thay đổi; vế chính thường có từ chỉ sự biến đổi: 越来越, 了, 变, 增加."},
+    "4": {"en": "Both parts should be parallel in structure and about the same topic; avoid \"一方面……另一方面……\" for opposite ideas — use 虽然……但是…… instead.", "vi": "Hai vế nên song song về cấu trúc và cùng một chủ đề; ý trái ngược nhau thì dùng 虽然……但是…… thay vì 一方面……另一方面……."}
+  },
+  "exercises": [
+    {"type": "fill", "title": "选词填空 · Choose the right word", "bank": ["申请", "适应", "获得", "减轻", "将来", "交流"],
+     "items": [
+       {"zh": "我想____明年的奖学金。", "ans": "申请"},
+       {"zh": "刚来的时候，我不太____这里的天气。", "ans": "适应"},
+       {"zh": "多运动可以____学习压力。", "ans": "减轻"},
+       {"zh": "他这次考试____了第一名。", "ans": "获得"},
+       {"zh": "你____想做什么工作？", "ans": "将来"},
+       {"zh": "我们常常用中文____。", "ans": "交流"}
+     ]},
+    {"type": "mc", "title": "语法选择 · Grammar choice",
+     "items": [
+       {"q": "____有问题，你就给我打电话。", "options": ["随着", "要是", "任何", "另"], "answer": "B", "explain": "要是……就…… = if… then…"},
+       {"q": "____技术的发展，网上学习越来越方便了。", "options": ["随着", "要是", "一方面", "通过"], "answer": "A", "explain": "随着 + changing condition → 越来越 in the main clause."},
+       {"q": "这里的____东西都可以免费使用。", "options": ["任何", "每", "各", "另"], "answer": "A", "explain": "任何 + noun + 都: any … at all."},
+       {"q": "他学汉语，一方面是为了工作，____是因为喜欢中国菜。", "options": ["另外", "另一方面", "而且", "所以"], "answer": "B", "explain": "一方面……另一方面…… must be used as a pair."}
+     ]},
+    {"type": "order", "title": "连词成句 · Put the words in order",
+     "items": ["要是/你/通过了/HSK四级，/就/可以/申请/奖学金。", "随着/经济的发展，/来中国/留学的/人/越来越多。", "任何/问题/都/可以/问/老师。"]},
+    {"type": "translate", "title": "翻译 · Translate into Chinese",
+     "items": [
+       {"en": "If you have time tomorrow, come to the office.", "vi": "Nếu mai bạn có thời gian thì đến văn phòng nhé.", "zh": "要是你明天有时间，就来办公室吧。"},
+       {"en": "As the semester goes on, I'm getting used to life here.", "vi": "Theo thời gian của học kỳ, tôi dần quen với cuộc sống ở đây.", "zh": "随着学期的进行，我越来越适应这里的生活了。"},
+       {"en": "I chose this major partly out of interest and partly for my future job.", "vi": "Tôi chọn chuyên ngành này một phần vì thích, một phần vì công việc sau này.", "zh": "我选这个专业，一方面是因为兴趣，另一方面是为了将来的工作。"}
+     ]},
+    {"type": "write", "title": "小作文 · Short writing", "prompt_zh": "用本课的两个语法点，写一段话（80字左右）介绍你的学习计划。", "prompt_en": "Using two grammar points from this lesson, write about 80 characters introducing your study plan.", "min_chars": 80, "words": ["申请", "专业", "将来", "要是", "一方面"]}
+  ],
+  "notes": [
+    {"title": "学历 · Degree ladder", "en": "本科 (bachelor's, usually 4 years) → 硕士 (master's) → 博士 (PhD). A student in a master's or PhD program is a 研究生; 读研 = to do postgraduate study.", "vi": "本科 (cử nhân, thường 4 năm) → 硕士 (thạc sĩ) → 博士 (tiến sĩ). Người đang học thạc sĩ/tiến sĩ gọi là 研究生; 读研 = học sau đại học."},
+    {"title": "易混词 · 申请 vs 请求", "en": "申请 = formally apply for something (scholarship, visa, job). 请求 = request/ask someone to do something: 他请求老师帮忙.", "vi": "申请 = nộp đơn xin một cách chính thức (học bổng, visa, việc làm). 请求 = thỉnh cầu, nhờ ai làm gì: 他请求老师帮忙."},
+    {"title": "易混词 · 专业 vs 课程", "en": "专业 is your major (国际贸易专业). 课程 is a course or curriculum (这学期有六门课程).", "vi": "专业 là chuyên ngành (国际贸易专业). 课程 là môn học / chương trình học (这学期有六门课程)."},
+    {"title": "量词 · 份 / 名 / 位", "en": "一份材料 / 一份学习计划 (a copy/document); 一名教师 (formal count for people by role); 两位老师 (polite).", "vi": "一份材料 / 一份学习计划 (một bản); 一名教师 (đếm người theo vai trò, trang trọng); 两位老师 (lịch sự)."}
+  ]
+}

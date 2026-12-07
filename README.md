@@ -57,18 +57,34 @@ hsk-review/
 │   ├── sentences.csv        câu luyện: zh_chunks chia cụm bằng "/", en, vi
 │   ├── readings.csv         bài đọc + bản dịch (title_en, text_en)
 │   ├── reading_questions.csv câu hỏi (answer = A/B/C/D)
-│   └── writing_prompts.csv  đề viết: prompt_en, prompt_vi (words cách nhau bằng ;)
+│   ├── writing_prompts.csv  đề viết: prompt_en, prompt_vi (words cách nhau bằng ;)
+│   └── lectures/            bài giảng từng bài (lesson01.json …)
 ├── template/                ← GIAO DIỆN
 │   ├── index.html           trình nạp: luôn lấy phiên bản mới nhất
 │   ├── style.css            giao diện 千里江山图 + thuỷ mặc
 │   ├── img/                 đồ hoạ SVG: núi nhiều lớp, sông, mây, nét bút
 │   └── js/
 │       ├── core/            00-utils · 01-state · 02-srs · 03-shell · 04-prompts · 05-fx · 99-main
-│       └── views/           home · flashcard · quiz · writing · reading · grammar · mistakes · settings
+│       └── views/           home · lecture · book · flashcard · quiz · writing · reading · grammar · mistakes · settings
 └── docs/                    website đã sinh (đừng sửa tay)
 ```
 
 `R/build.R` nối các tệp trong `template/js` theo thứ tự `JS_ORDER` thành `docs/assets/app.js`. Thêm màn hình mới = thêm tệp vào `views/`, đăng ký `VIEWS.<tên>`, thêm vào `ROUTES` (core/03-shell.js) và `JS_ORDER`.
+
+## Bài giảng (học trọn một bài trên web)
+
+Mục **Bài giảng** gom mỗi bài vào một trang: mục tiêu → 4 bài khoá (hội thoại/đoạn văn, nghe từng câu hoặc cả bài, bật bản dịch, chạm từ để xem nghĩa) → câu hỏi hiểu bài → từ vựng (ghi rõ xuất hiện ở bài khoá nào) → ngữ pháp (giải thích, lưu ý, ví dụ) → bài tập chấm tự động (điền từ, chọn đáp án, sắp xếp câu, dịch, viết ngắn) → mở rộng & ghi chú. Có mục lục bám theo và đánh dấu tiến độ từng phần.
+
+- Nội dung nằm ở `data/lectures/lessonNN.json`, do Claude **tự soạn** theo chủ đề, từ vựng và ngữ pháp của giáo trình (không chép từ sách, nên đưa lên web công khai được).
+- Thêm bài mới: nhờ Claude soạn tệp `lessonNN.json` theo cùng cấu trúc, chép vào `data/lectures/`, chạy `source("run.R")`.
+
+## Giáo trình (xem sách theo từng bài)
+
+Mục **Giáo trình** hiển thị đúng các trang sách 新HSK教程4 của từng bài, kèm từ vựng bài đó, ô ghi bài làm (nhờ Claude chấm) và lối tắt sang flashcard/ngữ pháp/bài đọc của bài.
+
+- Sách **không** nằm trong dự án hay trên GitHub. Lần đầu mở mục này trên mỗi thiết bị, bạn chọn tệp PDF quyển 上 và 下; tệp được lưu trong trình duyệt của thiết bị đó (IndexedDB). Xoá trong **Cài đặt → Xoá sách PDF đã lưu**.
+- Trang của mỗi bài khai báo ở `data/lessons.csv` (cột `pdf` = A/B, `page_from`, `page_to`, theo số trang của tệp PDF).
+- Trình đọc PDF: pdf.js (Mozilla, giấy phép Apache-2.0) trong `template/vendor/pdfjs`.
 
 ## Ngôn ngữ
 

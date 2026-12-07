@@ -13,11 +13,12 @@ VIEWS.settings = () => {
     <button class="btn primary" id="sSave" style="margin-top:16px">Lưu</button></div>
   <div class="card"><h2>Sao lưu tiến độ</h2><p class="muted" style="font-size:14px">Xuất ra tệp JSON, mở website trên thiết bị khác và nhập lại.</p>
     <div class="row"><button class="btn" id="sExp">Xuất tiến độ</button><label class="btn">Nhập tiến độ<input type="file" id="sImp" accept=".json" hidden></label></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><button class="btn" id="sReset" style="color:var(--red)">Xoá toàn bộ tiến độ</button></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="row"><button class="btn" id="sBooks">Xoá sách PDF đã lưu</button><button class="btn" id="sReset" style="color:var(--red)">Xoá toàn bộ tiến độ</button></div></div>
   <div class="card"><h2>Nội dung</h2><p style="font-size:14px">Dữ liệu cập nhật: <b>${esc(D.meta.built)}</b> · phiên bản ${esc(D.meta.version)}<br>${D.vocab.length} từ · ${D.grammar.length} điểm ngữ pháp · ${D.sentences.length} câu · ${D.readings.length} bài đọc · ${D.writing.length} đề viết · ${S.custom.readings.length} bài đọc tự thêm</p>${D.meta.repo ? `<p style="font-size:14px">Địa chỉ web: <a href="${esc(D.meta.repo)}">${esc(D.meta.repo)}</a></p>` : ''}<button class="btn sm" id="sCheck">Kiểm tra bản mới</button></div></div>`;
   $('#sCheck').onclick = () => { checkForUpdate(); setTimeout(() => { if (!$('#updateBar')) toast('Bạn đang dùng bản mới nhất'); }, 1200); };
   $('#sSave').onclick = () => { S.opt.newPerDay = Math.max(1, parseInt($('#sNew').value) || 20); S.opt.tts = $('#sTts').checked; S.opt.beyond = $('#sBeyond').checked; S.opt.hanviet = $('#sHv').checked; S.opt.lang = $('#sLang').value; save(); toast('Đã lưu'); renderNav(); };
   $('#sExp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'hsk4-tien-do-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); };
   $('#sImp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { S = Object.assign({}, DEFAULT, JSON.parse(t)); save(); toast('Đã nhập tiến độ'); refresh(); } catch (er) { toast('Tệp không hợp lệ'); } }); };
+  $('#sBooks').onclick = () => { if (confirm('Xoá 2 tệp sách PDF đã lưu trong trình duyệt này?')) { indexedDB.deleteDatabase(BOOK_DB); BK.docs = {}; toast('Đã xoá sách khỏi trình duyệt'); } };
   $('#sReset').onclick = () => { if (confirm('Xoá toàn bộ tiến độ, sổ lỗi và bài đọc tự thêm?')) { localStorage.removeItem(KEY); location.reload(); } };
 };

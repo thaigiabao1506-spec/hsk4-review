@@ -14,7 +14,7 @@ function decoratePage(v) {
 }   // mỗi tệp trong views/ đăng ký một màn hình: VIEWS.<tên> = () => {...}
 
 const ROUTES = [
-  ['home', '首', 'Tổng quan'], ['flash', '卡', 'Flashcard'], ['quiz', '测', 'Trắc nghiệm'], ['write', '写', 'Luyện viết'],
+  ['home', '首', 'Tổng quan'], ['lesson', '讲', 'Bài giảng'], ['book', '书', 'Sách gốc'], ['flash', '卡', 'Flashcard'], ['quiz', '测', 'Trắc nghiệm'], ['write', '写', 'Luyện viết'],
   ['read', '读', 'Luyện đọc'], ['grammar', '法', 'Ngữ pháp'], ['mistakes', '错', 'Sổ lỗi'], ['settings', '设', 'Cài đặt']
 ];
 function renderNav() {
@@ -22,7 +22,7 @@ function renderNav() {
   const dueN = D.vocab.filter(w => isDue(w.id)).length;
   const misN = Object.keys(S.mistakes.words).length + Object.keys(S.mistakes.sentences).length;
   $('#nav').innerHTML = ROUTES.map(([k, ic, t]) => `<a href="#${k}" class="${k === r ? 'active' : ''}"><span class="ic">${ic}</span>${t}${k === 'flash' && dueN ? `<span class="badge">${dueN}</span>` : ''}${k === 'mistakes' && misN ? `<span class="badge" style="background:var(--red)">${misN}</span>` : ''}</a>`).join('');
-  $('#mobNav').innerHTML = ROUTES.filter(x => ['home', 'flash', 'write', 'read', 'mistakes'].includes(x[0])).map(([k, ic, t]) => `<a href="#${k}" class="${k === r ? 'active' : ''}"><span class="ic">${ic}</span>${t}</a>`).join('');
+  $('#mobNav').innerHTML = ROUTES.filter(x => ['home', 'lesson', 'flash', 'write', 'read'].includes(x[0])).map(([k, ic, t]) => `<a href="#${k}" class="${k === r ? 'active' : ''}"><span class="ic">${ic}</span>${t}</a>`).join('');
   const v = selVocab();
   $('#selSummary').innerHTML = `<span class="lbl">Đang ôn:</span><span class="pill">${selLabel()}</span><span class="pill green">${v.length} từ</span><button class="pill" id="langBtn" title="Đổi ngôn ngữ nghĩa" style="border:0;cursor:pointer;background:var(--green-100);color:var(--green-700)">Nghĩa: ${S.opt.lang === 'both' ? 'EN+VI' : S.opt.lang.toUpperCase()}</button>`;
   $('#langBtn').onclick = () => { S.opt.lang = { en: 'both', both: 'vi', vi: 'en' }[S.opt.lang] || 'en'; save(); refresh(); toast('Nghĩa: ' + LANG_LABEL[S.opt.lang]); };
