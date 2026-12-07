@@ -26,7 +26,7 @@ write_config <- function(cfg) {
 
 #' Token GitHub: đọc từ biến môi trường / ~/.Renviron
 get_token <- function() {
-  readRenviron("~/.Renviron")
+  if (file.exists(path.expand("~/.Renviron"))) readRenviron("~/.Renviron")
   t <- Sys.getenv(TOKEN_VAR)
   if (nzchar(t)) t else NULL
 }

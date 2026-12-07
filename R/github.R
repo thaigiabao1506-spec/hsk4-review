@@ -102,7 +102,7 @@ ensure_git <- function(user, repo) {
 
 #' Tham số git để xác thực bằng token mà không lưu token vào cấu hình git
 auth_args <- function(token) {
-  b64 <- jsonlite::base64_enc(paste0("x-access-token:", token))
+  b64 <- gsub("[\r\n]", "", jsonlite::base64_enc(paste0("x-access-token:", token)))  # bỏ xuống dòng base64 chèn vào
   c("-c", "credential.helper=", "-c", paste0("http.https://github.com/.extraheader=AUTHORIZATION: basic ", b64))
 }
 
