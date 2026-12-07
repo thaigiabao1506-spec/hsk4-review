@@ -1,0 +1,601 @@
+/* HSK4 Ôn luyện — tệp sinh tự động từ template/js bởi R/build.R. Đừng sửa trực tiếp. */
+(function () {
+'use strict';
+/* =============================================================
+ * core/00-utils.js — hàm tiện ích dùng chung (DOM, mảng, thời gian, âm thanh)
+ * ============================================================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n) => shuffle(a).slice(0, n);
+const DAY = 86400000;
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const hanCount = s => (s.match(/[\u4e00-\u9fff]/g) || []).length;
+/* =============================================================
+ * core/01-state.js — dữ liệu từ R (window.HSK_DATA) + tiến độ người học (localStorage)
+ * ============================================================= */
+const D = window.HSK_DATA;
+const KEY = 'hsk4-review-v1';
+const VOCAB_BY_ID = Object.fromEntries(D.vocab.map(w => [w.id, w]));
+const LESSON = Object.fromEntries(D.lessons.map(l => [l.lesson, l]));
+
+const DEFAULT = {
+  sel: [1], srs: {}, mistakes: { words: {}, sentences: {} }, done: { reading: {}, grammar: {} },
+  custom: { readings: [] }, drafts: {}, log: {},
+  opt: { newPerDay: 20, dir: 'zh', beyond: true, tts: true, autoSpeak: false }
+};
+let S;
+try { S = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = JSON.parse(JSON.stringify(DEFAULT)); }
+S.opt = Object.assign({}, DEFAULT.opt, S.opt); S.mistakes = Object.assign({ words: {}, sentences: {} }, S.mistakes);
+S.done = Object.assign({ reading: {}, grammar: {} }, S.done); S.custom = Object.assign({ readings: [] }, S.custom);
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const logToday = (k, n = 1) => { const t = new Date().toISOString().slice(0, 10); S.log[t] = S.log[t] || {}; S.log[t][k] = (S.log[t][k] || 0) + n; save(); };
+
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800); };
+const speak = txt => {
+  if (!S.opt.tts || !window.speechSynthesis) return;
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = 'zh-CN'; u.rate = .85; speechSynthesis.speak(u);
+};
+const copy = async txt => { try { await navigator.clipboard.writeText(txt); toast('Đã sao chép'); } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Đã sao chép'); } };
+
+/* --- bài đang chọn --- */
+const inSel = ls => ls.some(l => S.sel.includes(l));
+const selVocab = () => D.vocab.filter(w => inSel(w.lessons) && (S.opt.beyond || !w.beyond));
+const selLabel = () => {
+  const s = S.sel.slice().sort((a, b) => a - b); if (!s.length) return 'chưa chọn bài';
+  const parts = []; let st = s[0], pv = s[0];
+  for (let i = 1; i <= s.length; i++) { if (s[i] === pv + 1) { pv = s[i]; continue; } parts.push(st === pv ? `${st}` : `${st}–${pv}`); st = pv = s[i]; }
+  return 'Bài ' + parts.join(', ');
+};
+/* =============================================================
+ * core/02-srs.js — lặp lại ngắt quãng (SM-2 rút gọn) + sổ lỗi (đúng 3 lần liên tiếp thì gỡ)
+ * ============================================================= */
+const srsOf = id => S.srs[id];
+const isDue = id => { const s = srsOf(id); return s && s.due <= Date.now(); };
+const isMastered = id => { const s = srsOf(id); return s && s.iv >= 21; };
+function grade(id, g) { // g: 1 Quên, 2 Khó, 3 Nhớ, 4 Dễ
+  const s = S.srs[id] || { iv: 0, ef: 2.5, reps: 0, lapses: 0, due: 0 };
+  if (g === 1) { s.iv = 0; s.lapses++; s.ef = Math.max(1.3, s.ef - .2); s.due = Date.now() + 60 * 1000; addWordMistake(id); }
+  else {
+    if (g === 2) { s.iv = Math.max(1, Math.round((s.iv || 1) * 1.2)); s.ef = Math.max(1.3, s.ef - .15); }
+    if (g === 3) { s.iv = s.iv === 0 ? 1 : s.iv === 1 ? 3 : Math.round(s.iv * s.ef); }
+    if (g === 4) { s.iv = s.iv === 0 ? 4 : Math.round(s.iv * s.ef * 1.3); s.ef += .15; }
+    s.due = today() + s.iv * DAY; s.reps++;
+    wordCorrect(id);
+  }
+  s.last = Date.now(); S.srs[id] = s; logToday('cards'); save();
+}
+
+/* --- sổ lỗi --- */
+function addWordMistake(id) { const m = S.mistakes.words[id] || { n: 0, streak: 0 }; m.n++; m.streak = 0; m.t = Date.now(); S.mistakes.words[id] = m; save(); }
+function wordCorrect(id) { const m = S.mistakes.words[id]; if (!m) return; m.streak++; if (m.streak >= 3) { delete S.mistakes.words[id]; toast('Đã gỡ 1 từ khỏi sổ lỗi 🎉'); } save(); }
+function addSentMistake(key, info) { const m = S.mistakes.sentences[key] || Object.assign({ n: 0, streak: 0 }, info); m.n++; m.streak = 0; m.t = Date.now(); m.user = info.user || m.user; S.mistakes.sentences[key] = m; save(); }
+function sentCorrect(key) { const m = S.mistakes.sentences[key]; if (!m) return; m.streak++; if (m.streak >= 3) delete S.mistakes.sentences[key]; save(); }
+/* =============================================================
+ * core/03-shell.js — khung ứng dụng: điều hướng, chọn bài, hộp thoại
+ * ============================================================= */
+const VIEWS = {};   // mỗi tệp trong views/ đăng ký một màn hình: VIEWS.<tên> = () => {...}
+
+const ROUTES = [
+  ['home', '首', 'Tổng quan'], ['flash', '卡', 'Flashcard'], ['quiz', '测', 'Trắc nghiệm'], ['write', '写', 'Luyện viết'],
+  ['read', '读', 'Luyện đọc'], ['grammar', '法', 'Ngữ pháp'], ['mistakes', '错', 'Sổ lỗi'], ['settings', '设', 'Cài đặt']
+];
+function renderNav() {
+  const r = (location.hash.slice(1).split('/')[0]) || 'home';
+  const dueN = D.vocab.filter(w => isDue(w.id)).length;
+  const misN = Object.keys(S.mistakes.words).length + Object.keys(S.mistakes.sentences).length;
+  $('#nav').innerHTML = ROUTES.map(([k, ic, t]) => `<a href="#${k}" class="${k === r ? 'active' : ''}"><span class="ic">${ic}</span>${t}${k === 'flash' && dueN ? `<span class="badge">${dueN}</span>` : ''}${k === 'mistakes' && misN ? `<span class="badge" style="background:var(--red)">${misN}</span>` : ''}</a>`).join('');
+  $('#mobNav').innerHTML = ROUTES.filter(x => ['home', 'flash', 'write', 'read', 'mistakes'].includes(x[0])).map(([k, ic, t]) => `<a href="#${k}" class="${k === r ? 'active' : ''}"><span class="ic">${ic}</span>${t}</a>`).join('');
+  const v = selVocab();
+  $('#selSummary').innerHTML = `<span class="lbl">Đang ôn:</span><span class="pill">${selLabel()}</span><span class="pill green">${v.length} từ</span>`;
+}
+function route() {
+  renderNav();
+  const [r, arg] = location.hash.slice(1).split('/');
+  const fn = VIEWS[r || 'home'] || VIEWS.home;
+  window.scrollTo(0, 0); fn(arg);
+}
+window.addEventListener('hashchange', route);
+const refresh = () => route();
+
+/* ---------- lesson picker ---------- */
+function openPicker() {
+  let tmp = S.sel.slice();
+  const draw = () => {
+    const btn = l => { const n = D.vocab.filter(w => w.lessons.includes(l.lesson)).length; return `<button class="lbtn ${tmp.includes(l.lesson) ? 'on' : ''}" data-l="${l.lesson}" title="${esc(l.title_zh)}"><b>${l.lesson}</b><small>${n} từ</small></button>`; };
+    const book = b => D.lessons.filter(l => l.book === b);
+    const cnt = D.vocab.filter(w => w.lessons.some(l => tmp.includes(l))).length;
+    $('#picker').innerHTML = `
+      <header><div class="row"><h2 style="margin:0">Chọn bài để ôn</h2><span class="spacer"></span><button class="icon-btn" data-x>✕</button></div>
+      <p class="muted" style="margin:6px 0 0;font-size:13px">Chọn một hoặc nhiều bài. Flashcard, bài viết, bài đọc và ngữ pháp đều chỉ lấy nội dung từ các bài được chọn.</p></header>
+      <div class="body">
+        ${['上', '下'].map(b => `<div class="book-h"><h3 style="margin:0">Quyển ${b} · Bài ${b === '上' ? '1–10' : '11–20'}</h3><button class="btn sm ghost" data-book="${b}">Chọn cả quyển</button></div><div class="lgrid">${book(b).map(btn).join('')}</div>`).join('')}
+        <div class="row" style="margin-bottom:16px"><button class="btn sm" data-q="1-5">Bài 1–5</button><button class="btn sm" data-q="6-10">6–10</button><button class="btn sm" data-q="11-15">11–15</button><button class="btn sm" data-q="16-20">16–20</button><button class="btn sm" data-q="clear">Bỏ chọn</button></div>
+        <div class="lesson-list">${D.lessons.filter(l => tmp.includes(l.lesson)).map(l => `<div class="li"><b>Bài ${l.lesson}</b><div><span class="zh">${esc(l.title_zh)}</span><br><span class="muted">${esc(l.topic_vi)}</span></div></div>`).join('')}</div>
+      </div>
+      <footer><span class="muted">${tmp.length} bài · ${cnt} từ</span><span class="spacer"></span><button class="btn" data-x>Huỷ</button><button class="btn primary" data-ok ${tmp.length ? '' : 'disabled'}>Áp dụng</button></footer>`;
+  };
+  draw();
+  $('#picker').onclick = e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.l) { const l = +t.dataset.l; tmp = tmp.includes(l) ? tmp.filter(x => x !== l) : [...tmp, l]; draw(); }
+    else if (t.dataset.book) { const ls = D.lessons.filter(l => l.book === t.dataset.book).map(l => l.lesson); const all = ls.every(l => tmp.includes(l)); tmp = all ? tmp.filter(l => !ls.includes(l)) : [...new Set([...tmp, ...ls])]; draw(); }
+    else if (t.dataset.q) { if (t.dataset.q === 'clear') tmp = []; else { const [a, b] = t.dataset.q.split('-').map(Number); tmp = []; for (let i = a; i <= b; i++) tmp.push(i); } draw(); }
+    else if ('x' in t.dataset) closePicker();
+    else if ('ok' in t.dataset) { S.sel = tmp.sort((a, b) => a - b); save(); closePicker(); refresh(); toast('Đã chọn ' + selLabel()); }
+  };
+  $('#picker').classList.add('open'); $('#pickerBd').classList.add('open');
+}
+function closePicker() { $('#picker').classList.remove('open'); $('#pickerBd').classList.remove('open'); }
+$('#openPicker').onclick = openPicker; $('#pickerBd').onclick = closePicker;
+
+/* ---------- modal ---------- */
+function modal(html) { $('#modal').innerHTML = html; $('#modalBd').classList.add('open'); }
+function closeModal() { $('#modalBd').classList.remove('open'); }
+$('#modalBd').addEventListener('click', e => { if (e.target.id === 'modalBd' || e.target.closest('[data-close]')) closeModal(); });
+function promptModal(title, desc, text) {
+  modal(`<div class="row"><h2 style="margin:0">${title}</h2><span class="spacer"></span><button class="icon-btn" data-close>✕</button></div>
+    <p class="muted">${desc}</p><pre id="pmText">${esc(text)}</pre>
+    <div class="row"><button class="btn primary" id="pmCopy">Sao chép prompt</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Mở Claude</a></div>`);
+  $('#pmCopy').onclick = () => copy(text);
+}
+/* =============================================================
+ * core/04-prompts.js — tạo prompt gửi Claude (soạn bài đọc, chấm bài viết)
+ * ============================================================= */
+const lessonCtx = () => S.sel.map(l => `第${l}课《${LESSON[l].title_zh}》（${LESSON[l].topic_vi}）`).join('；');
+const grammarCtx = () => D.grammar.filter(g => S.sel.includes(g.lesson)).map(g => `${g.pattern}`).join('；');
+function promptReading(len) {
+  const words = pick(selVocab(), 25).map(w => w.hanzi).join('、');
+  return `Bạn là giáo viên tiếng Trung của tôi (trình độ giữa HSK3–HSK4, học giáo trình 新HSK教程4 bản 3.0).
+Hãy soạn MỘT bài đọc mới dựa trên các bài: ${lessonCtx()}.
+Yêu cầu:
+- Độ dài khoảng ${len} chữ Hán, chủ đề kết hợp các bài trên, văn phong tự nhiên, trình độ HSK4.
+- Dùng ít nhất 12 từ trong danh sách: ${words}
+- Dùng ít nhất 2 cấu trúc ngữ pháp: ${grammarCtx()}
+- Sau bài đọc, ra 4 câu hỏi trắc nghiệm 4 lựa chọn bằng tiếng Trung (hỏi ý chính, chi tiết, nghĩa của từ/câu trong ngữ cảnh), kèm đáp án và giải thích ngắn bằng tiếng Việt.
+- TRẢ LỜI ĐÚNG THEO ĐỊNH DẠNG SAU (để tôi dán vào website), không thêm gì khác:
+
+@title: <tiêu đề tiếng Trung>
+@lessons: ${S.sel.join(',')}
+@text:
+<bài đọc>
+@q: <câu hỏi 1>
+A. <...>
+B. <...>
+C. <...>
+D. <...>
+@answer: <A/B/C/D>
+@explain: <giải thích tiếng Việt>
+(lặp lại @q … @explain cho các câu còn lại)`;
+}
+function promptGrade(task, text, words) {
+  return `Bạn là giám khảo HSK4 và là giáo viên tiếng Trung của tôi. Hãy chấm bài viết sau.
+Đề: ${task}
+${words && words.length ? 'Từ bắt buộc dùng: ' + words.join('、') + '\n' : ''}Phạm vi bài học: ${lessonCtx()}
+
+Bài làm của tôi:
+"""
+${text}
+"""
+
+Yêu cầu chấm:
+1. Cho điểm /100 theo tiêu chí HSK: nội dung & bám đề, ngữ pháp, từ vựng, mạch lạc, chữ viết/dấu câu.
+2. Liệt kê TỪNG lỗi theo bảng: câu gốc → câu sửa → mã lỗi ([TV] từ vựng, [NP] ngữ pháp, [TT] trật tự từ, [ĐN]/[TN]/[BN] 的/地/得, [LT] lượng từ, [DC] dấu câu) → giải thích ngắn bằng tiếng Việt.
+3. Viết lại bản hoàn chỉnh tự nhiên ở trình độ HSK4–5 (giữ ý của tôi).
+4. Gợi ý 3 cấu trúc/ từ nâng cao có thể dùng thêm.
+5. Cuối cùng, tóm tắt các lỗi cần đưa vào sổ lỗi của tôi.`;
+}
+/* =============================================================
+ * views/home.js — Tổng quan
+ * ============================================================= */
+VIEWS.home = () => {
+  const v = selVocab();
+  const due = v.filter(w => isDue(w.id)).length;
+  const fresh = v.filter(w => !srsOf(w.id)).length;
+  const learned = D.vocab.filter(w => srsOf(w.id)).length;
+  const mastered = D.vocab.filter(w => isMastered(w.id)).length;
+  const t = new Date().toISOString().slice(0, 10); const tl = S.log[t] || {};
+  let streak = 0; for (let i = 0; ; i++) { const d = new Date(Date.now() - i * DAY).toISOString().slice(0, 10); if (S.log[d]) streak++; else if (i > 0) break; else continue; if (i > 400) break; }
+  const tile = l => { const ws = D.vocab.filter(w => w.lessons.includes(l.lesson)); const p = Math.round(100 * ws.filter(w => srsOf(w.id)).length / ws.length); return `<div class="ltile" style="${S.sel.includes(l.lesson) ? 'border-color:var(--blue-500)' : ''}" title="${esc(l.title_zh)}"><b>${l.lesson}</b>${p}%<div class="bar"><i style="width:${p}%"></i></div></div>`; };
+  $('#view').innerHTML = `
+  <div class="card hero" style="margin-bottom:18px">
+    <h1>你好，Terry！</h1>
+    <p>${selLabel()} · ${v.length} từ — ${due} thẻ đến hạn, ${fresh} từ chưa học.</p>
+    <div class="row"><a class="btn white" href="#flash">Ôn flashcard ngay</a><a class="btn" style="color:#fff" href="#write">Luyện viết</a><a class="btn" style="color:#fff" href="#read">Luyện đọc</a></div>
+  </div>
+  <div class="grid g4" style="margin-bottom:18px">
+    <div class="card stat"><div class="n">${tl.cards || 0}</div><div class="t">thẻ đã ôn hôm nay</div></div>
+    <div class="card stat"><div class="n">${streak}</div><div class="t">ngày học liên tiếp</div></div>
+    <div class="card stat"><div class="n">${learned}<span class="muted" style="font-size:15px">/${D.vocab.length}</span></div><div class="t">từ đã học (${mastered} thuộc chắc)</div></div>
+    <div class="card stat"><div class="n" style="color:var(--red)">${Object.keys(S.mistakes.words).length}</div><div class="t">từ trong sổ lỗi</div></div>
+  </div>
+  <div class="card" style="margin-bottom:18px"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Tiến độ 20 bài</h2><span class="spacer"></span><span class="muted" style="font-size:13px">% từ đã học trong mỗi bài</span></div><div class="lesson-tiles">${D.lessons.map(tile).join('')}</div></div>
+  <div class="grid g3">
+    ${S.sel.slice(0, 6).map(l => `<div class="card"><span class="tag">Bài ${l}</span><h3 class="zh" style="margin-top:8px">${esc(LESSON[l].title_zh)}</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${esc(LESSON[l].title_vi)} — ${esc(LESSON[l].topic_vi)}</p><div style="font-size:13px">${D.grammar.filter(g => g.lesson === l).map(g => `<div class="zh">• ${esc(g.pattern)}</div>`).join('')}</div></div>`).join('')}
+  </div>`;
+};
+/* =============================================================
+ * views/flashcard.js — Flashcard từ vựng
+ * ============================================================= */
+let FC = null;
+VIEWS.flash = () => {
+  const v = selVocab();
+  const due = v.filter(w => isDue(w.id)), fresh = v.filter(w => !srsOf(w.id));
+  const mis = v.filter(w => S.mistakes.words[w.id]);
+  $('#view').innerHTML = `
+  <h1>Flashcard từ vựng</h1><p class="sub">${selLabel()} · ${v.length} từ · ${due.length} đến hạn · ${fresh.length} chưa học</p>
+  <div class="card" style="margin-bottom:18px">
+    <div class="row" style="margin-bottom:14px">
+      <div class="seg" id="fcMode"><button data-m="srs" class="on">Ôn theo lịch (${Math.min(fresh.length, S.opt.newPerDay) + due.length})</button><button data-m="all">Tất cả (${v.length})</button><button data-m="mis">Sổ lỗi (${mis.length})</button></div>
+      <span class="spacer"></span>
+      <div class="seg" id="fcDir"><button data-d="zh" class="${S.opt.dir === 'zh' ? 'on' : ''}">汉 → Nghĩa</button><button data-d="vi" class="${S.opt.dir === 'vi' ? 'on' : ''}">Nghĩa → 汉</button><button data-d="py" class="${S.opt.dir === 'py' ? 'on' : ''}">Pinyin → 汉</button></div>
+    </div>
+    <div class="row"><label class="chk"><input type="checkbox" id="fcBeyond" ${S.opt.beyond ? 'checked' : ''}> Gồm từ vượt cấp (*)</label><label class="chk"><input type="checkbox" id="fcSpeak" ${S.opt.autoSpeak ? 'checked' : ''}> Tự đọc khi lật</label><span class="spacer"></span><button class="btn green" id="fcStart">Bắt đầu</button></div>
+  </div>
+  <div id="fcArea"></div>`;
+  let mode = 'srs';
+  $('#fcMode').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; $$('#fcMode button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#fcDir').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.opt.dir = b.dataset.d; save(); $$('#fcDir button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#fcBeyond').onchange = e => { S.opt.beyond = e.target.checked; save(); refresh(); };
+  $('#fcSpeak').onchange = e => { S.opt.autoSpeak = e.target.checked; save(); };
+  $('#fcStart').onclick = () => {
+    let deck;
+    if (mode === 'srs') deck = [...shuffle(due), ...shuffle(fresh).slice(0, S.opt.newPerDay)];
+    else if (mode === 'all') deck = shuffle(v);
+    else deck = shuffle(mis);
+    if (!deck.length) { toast(mode === 'mis' ? 'Sổ lỗi trống 👍' : 'Hôm nay không còn thẻ đến hạn 👍'); return; }
+    FC = { deck: deck.map(w => w.id), i: 0, flipped: false, stats: { 1: 0, 2: 0, 3: 0, 4: 0 } };
+    drawCard();
+  };
+  if (location.hash.includes('/mis')) { mode = 'mis'; $$('#fcMode button').forEach(x => x.classList.toggle('on', x.dataset.m === 'mis')); $('#fcStart').click(); }
+};
+function drawCard() {
+  const area = $('#fcArea'); if (!area) return;
+  if (FC.i >= FC.deck.length) {
+    const s = FC.stats;
+    area.innerHTML = `<div class="card empty"><h2>Xong phiên ôn! 🎉</h2><p>Quên ${s[1]} · Khó ${s[2]} · Nhớ ${s[3]} · Dễ ${s[4]}</p><button class="btn primary" onclick="location.reload()">Phiên mới</button></div>`;
+    renderNav(); return;
+  }
+  const w = VOCAB_BY_ID[FC.deck[FC.i]]; const dir = S.opt.dir; const st = srsOf(w.id);
+  const front = dir === 'zh' ? `<div class="fc-han ${w.hanzi.length > 3 ? 'long' : ''}">${esc(w.hanzi)}</div>`
+    : dir === 'vi' ? `<div class="fc-mean" style="font-size:26px">${esc(w.meaning_vi)}</div><div class="fc-hv">${esc(w.hanviet)}</div>`
+      : `<div class="fc-py" style="font-size:34px">${esc(w.pinyin)}</div>`;
+  const ex = D.sentences.find(s => s.zh_chunks.replace(/\//g, '').includes(w.hanzi) && s.lessons.some(l => w.lessons.includes(l)));
+  area.innerHTML = `
+  <div class="fc-wrap">
+    <div>
+      <div class="fc-stage"><div class="fc" id="fc">
+        <div class="fc-face front"><div class="corner"><span>Bài ${w.lessons.join(', ')}${w.beyond ? ' · vượt cấp *' : ''}</span><span>${FC.i + 1}/${FC.deck.length}</span></div>${front}<div class="fc-hint">Bấm thẻ hoặc phím <span class="kbd">Space</span> để lật</div></div>
+        <div class="fc-face back"><div class="corner"><span>Bài ${w.lessons.join(', ')}</span><span>${st ? 'khoảng cách ' + st.iv + ' ngày' : 'từ mới'}</span></div>
+          <div class="fc-han ${w.hanzi.length > 3 ? 'long' : ''}">${esc(w.hanzi)}</div><div class="fc-py">${esc(w.pinyin)}</div>
+          <div class="fc-mean">${esc(w.meaning_vi)}</div><div class="fc-hv">Hán Việt: ${esc(w.hanviet)}</div>
+          ${ex ? `<div class="zh" style="margin-top:14px;font-size:15px;color:var(--ink-2)">${esc(ex.zh_chunks.replace(/\//g, ''))}</div>` : ''}
+        </div>
+      </div></div>
+      <div class="grade" id="grade" style="visibility:hidden">
+        <button class="g1" data-g="1">Quên<small>phím 1 · <1 phút</small></button>
+        <button class="g2" data-g="2">Khó<small>phím 2</small></button>
+        <button class="g3" data-g="3">Nhớ<small>phím 3</small></button>
+        <button class="g4" data-g="4">Dễ<small>phím 4</small></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row"><h3 style="margin:0">Phiên hiện tại</h3><span class="spacer"></span><button class="icon-btn" id="fcSay" title="Phát âm (S)">🔊</button></div>
+      <div class="bar" style="margin:12px 0"><i style="width:${Math.round(100 * FC.i / FC.deck.length)}%"></i></div>
+      <div style="font-size:14px;line-height:2">Quên: <b style="color:var(--red)">${FC.stats[1]}</b> · Khó: <b style="color:var(--amber)">${FC.stats[2]}</b><br>Nhớ: <b style="color:var(--blue-600)">${FC.stats[3]}</b> · Dễ: <b style="color:var(--green-600)">${FC.stats[4]}</b></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <div class="muted" style="font-size:13px">Phím tắt: <span class="kbd">Space</span> lật · <span class="kbd">1</span>–<span class="kbd">4</span> chấm · <span class="kbd">S</span> phát âm<br><br>Chọn <b>Quên</b>: thẻ quay lại cuối phiên và vào sổ lỗi. Từ trong sổ lỗi được gỡ khi bạn nhớ đúng 3 lần liên tiếp.</div>
+    </div>
+  </div>`;
+  const flip = () => { if (FC.flipped) return; FC.flipped = true; $('#fc').classList.add('flip'); $('#grade').style.visibility = 'visible'; if (S.opt.autoSpeak) speak(w.hanzi); };
+  $('#fc').onclick = flip;
+  $('#fcSay').onclick = () => speak(w.hanzi);
+  $('#grade').onclick = e => { const b = e.target.closest('button'); if (b) doGrade(+b.dataset.g); };
+  FC.flip = flip; FC.flipped = false; FC.word = w;
+}
+function doGrade(g) {
+  if (!FC || !FC.flipped) return;
+  const id = FC.deck[FC.i]; grade(id, g); FC.stats[g]++;
+  if (g === 1) FC.deck.push(id);
+  FC.i++; drawCard();
+}
+document.addEventListener('keydown', e => {
+  if (!location.hash.startsWith('#flash') || !FC || !$('#fc')) return;
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); FC.flip(); }
+  else if (['1', '2', '3', '4'].includes(e.key)) doGrade(+e.key);
+  else if (e.key === 's' || e.key === 'S') speak(FC.word.hanzi);
+});
+/* =============================================================
+ * views/quiz.js — Trắc nghiệm từ vựng
+ * ============================================================= */
+VIEWS.quiz = () => {
+  const v = selVocab();
+  $('#view').innerHTML = `<h1>Trắc nghiệm từ vựng</h1><p class="sub">Câu hỏi chỉ lấy từ ${selLabel()} (${v.length} từ). Câu sai tự động vào sổ lỗi.</p>
+  <div class="card" style="margin-bottom:18px"><div class="row">
+    <div class="seg" id="qType"><button data-t="mix" class="on">Trộn</button><button data-t="h2m">汉 → Nghĩa</button><button data-t="m2h">Nghĩa → 汉</button><button data-t="py">Chọn pinyin</button></div>
+    <div class="seg" id="qN"><button data-n="10" class="on">10 câu</button><button data-n="20">20</button><button data-n="40">40</button></div>
+    <span class="spacer"></span><button class="btn green" id="qStart" ${v.length < 4 ? 'disabled' : ''}>Bắt đầu</button></div></div><div id="qArea"></div>`;
+  let type = 'mix', n = 10;
+  $('#qType').onclick = e => { const b = e.target.closest('button'); if (!b) return; type = b.dataset.t; $$('#qType button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#qN').onclick = e => { const b = e.target.closest('button'); if (!b) return; n = +b.dataset.n; $$('#qN button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#qStart').onclick = () => {
+    const qs = pick(v, Math.min(n, v.length)).map(w => {
+      const t = type === 'mix' ? ['h2m', 'm2h', 'py'][Math.floor(Math.random() * 3)] : type;
+      const others = pick(v.filter(x => x.id !== w.id && x.meaning_vi !== w.meaning_vi && x.pinyin !== w.pinyin), 3);
+      return { w, t, opts: shuffle([w, ...others]) };
+    });
+    let i = 0, score = 0;
+    const draw = () => {
+      if (i >= qs.length) { $('#qArea').innerHTML = `<div class="card empty"><h2>${score}/${qs.length} câu đúng (${Math.round(100 * score / qs.length)}%)</h2><button class="btn primary" id="qAgain">Làm lại</button> <a class="btn" href="#mistakes">Xem sổ lỗi</a></div>`; $('#qAgain').onclick = () => $('#qStart').click(); logToday('quiz', qs.length); return; }
+      const q = qs[i];
+      const stem = q.t === 'h2m' || q.t === 'py' ? `<div class="q-han">${esc(q.w.hanzi)}</div>` : `<div style="font-size:22px;font-weight:600">${esc(q.w.meaning_vi)}</div>`;
+      const lab = o => q.t === 'h2m' ? esc(o.meaning_vi) : q.t === 'py' ? esc(o.pinyin) : `<span class="zh" style="font-size:20px">${esc(o.hanzi)}</span>`;
+      $('#qArea').innerHTML = `<div class="card" style="max-width:640px;margin:0 auto"><div class="row"><span class="tag">Câu ${i + 1}/${qs.length}</span><span class="tag g">${q.t === 'h2m' ? 'Chọn nghĩa' : q.t === 'py' ? 'Chọn pinyin' : 'Chọn chữ Hán'}</span><span class="spacer"></span><span class="muted">Đúng: ${score}</span></div>
+        <div style="text-align:center;margin:22px 0 6px">${stem}</div><div class="opts">${q.opts.map((o, k) => `<button class="opt" data-k="${k}">${'ABCD'[k]}. ${lab(o)}</button>`).join('')}</div><div id="qFb"></div></div>`;
+      $$('.opt').forEach(b => b.onclick = () => {
+        if ($('.opt.ok')) return;
+        const o = q.opts[+b.dataset.k], ok = o.id === q.w.id;
+        $$('.opt').forEach((x, k) => { if (q.opts[k].id === q.w.id) x.classList.add('ok'); });
+        if (ok) { score++; wordCorrect(q.w.id); } else { b.classList.add('bad'); addWordMistake(q.w.id); }
+        $('#qFb').innerHTML = `<div class="result ${ok ? 'ok' : 'bad'}"><b class="zh">${esc(q.w.hanzi)}</b> ${esc(q.w.pinyin)} — ${esc(q.w.meaning_vi)} · <i>${esc(q.w.hanviet)}</i></div><div style="text-align:right;margin-top:12px"><button class="btn primary" id="qNext">Câu tiếp →</button></div>`;
+        $('#qNext').onclick = () => { i++; draw(); }; speak(q.w.hanzi);
+      });
+    };
+    draw();
+  };
+};
+/* =============================================================
+ * views/writing.js — Luyện viết: sắp xếp câu, dịch, đặt câu, viết đoạn
+ * ============================================================= */
+VIEWS.write = (tab) => {
+  tab = tab || 'order';
+  const tabs = [['order', 'Sắp xếp câu'], ['trans', 'Dịch câu'], ['make', 'Đặt câu với từ'], ['essay', 'Viết đoạn văn']];
+  $('#view').innerHTML = `<h1>Luyện viết</h1><p class="sub">Đề bài xoay quanh chủ đề, từ vựng và ngữ pháp của ${selLabel()}.</p>
+  <div class="tabs">${tabs.map(([k, t]) => `<button class="${k === tab ? 'on' : ''}" onclick="location.hash='#write/${k}'">${t}</button>`).join('')}</div><div id="wArea"></div>`;
+  ({ order: wOrder, trans: wTrans, make: wMake, essay: wEssay })[tab]();
+};
+const selSentences = () => D.sentences.filter(s => inSel(s.lessons));
+function wOrder() {
+  const pool = shuffle(selSentences()); let i = 0, score = 0;
+  if (!pool.length) { $('#wArea').innerHTML = '<div class="card empty">Chưa có câu cho các bài này.</div>'; return; }
+  const draw = () => {
+    if (i >= pool.length) { $('#wArea').innerHTML = `<div class="card empty"><h2>Hoàn thành ${score}/${pool.length}</h2><button class="btn primary" onclick="location.reload()">Làm lại</button></div>`; return; }
+    const s = pool[i]; const chunks = s.zh_chunks.split('/'); let bank = shuffle(chunks.map((c, k) => ({ c, k }))); if (bank.length > 1 && bank.every((b, k) => b.k === k)) bank.reverse(); let ans = [];
+    const render = () => {
+      $('#wArea').innerHTML = `<div class="card"><div class="row"><span class="tag">Câu ${i + 1}/${pool.length}</span><span class="tag g">Bài ${s.lessons.join(', ')}</span><span class="spacer"></span><span class="muted">完成句子 · Đúng ${score}</span></div>
+      <p class="muted" style="margin:14px 0 6px">Bấm các cụm từ theo đúng thứ tự để tạo câu hoàn chỉnh:</p>
+      <div class="chips ans" id="ans">${ans.map((a, k) => `<span class="chip" data-a="${k}">${esc(a.c)}</span>`).join('') || '<span class="muted" style="padding:8px">Câu trả lời của bạn…</span>'}</div>
+      <div class="chips" id="bank">${bank.map((b, k) => `<span class="chip" data-b="${k}">${esc(b.c)}</span>`).join('')}</div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="oHint">Gợi ý nghĩa</button><button class="btn" id="oReset">Làm lại câu</button><span class="spacer"></span><button class="btn primary" id="oCheck" ${bank.length ? 'disabled' : ''}>Kiểm tra</button></div><div id="oFb"></div></div>`;
+      $('#bank').onclick = e => { const c = e.target.closest('[data-b]'); if (!c) return; ans.push(bank.splice(+c.dataset.b, 1)[0]); render(); };
+      $('#ans').onclick = e => { const c = e.target.closest('[data-a]'); if (!c) return; bank.push(ans.splice(+c.dataset.a, 1)[0]); render(); };
+      $('#oReset').onclick = () => { bank = shuffle(chunks.map((c, k) => ({ c, k }))); ans = []; render(); };
+      $('#oHint').onclick = () => { $('#oFb').innerHTML = `<div class="result ok" style="background:var(--blue-50);color:var(--blue-900)">💡 ${esc(s.vi)}</div>`; };
+      $('#oCheck').onclick = () => {
+        const user = ans.map(a => a.c).join(''), right = chunks.join(''); const ok = user === right;
+        if (ok) { score++; sentCorrect('o:' + s.id); } else addSentMistake('o:' + s.id, { kind: 'Sắp xếp câu', zh: right, vi: s.vi, user });
+        $('#oFb').innerHTML = `<div class="result ${ok ? 'ok' : 'bad'}">${ok ? '✓ Chính xác!' : '✗ Chưa đúng. Đáp án:'} <div class="big-zh">${esc(right)}</div><div>${esc(s.vi)}</div></div><div style="text-align:right;margin-top:10px"><button class="btn primary" id="oNext">Câu tiếp →</button></div>`;
+        $('#oCheck').disabled = true; $('#oNext').onclick = () => { i++; draw(); }; logToday('sentences');
+      };
+    };
+    render();
+  };
+  draw();
+}
+function wTrans() {
+  const pool = shuffle(selSentences()); let i = 0; let dir = 'vi2zh';
+  const draw = () => {
+    if (!pool.length) { $('#wArea').innerHTML = '<div class="card empty">Chưa có câu cho các bài này.</div>'; return; }
+    if (i >= pool.length) i = 0;
+    const s = pool[i]; const zh = s.zh_chunks.replace(/\//g, '');
+    $('#wArea').innerHTML = `<div class="card">
+      <div class="row"><div class="seg" id="tDir"><button data-d="vi2zh" class="${dir === 'vi2zh' ? 'on' : ''}">Việt → Trung</button><button data-d="zh2vi" class="${dir === 'zh2vi' ? 'on' : ''}">Trung → Việt</button></div><span class="spacer"></span><span class="tag g">Bài ${s.lessons.join(', ')}</span><span class="tag">${i + 1}/${pool.length}</span></div>
+      <div style="margin:20px 0 10px;font-size:20px;font-weight:600" class="${dir === 'zh2vi' ? 'zh' : ''}">${esc(dir === 'vi2zh' ? s.vi : zh)}</div>
+      <textarea id="tIn" placeholder="${dir === 'vi2zh' ? 'Gõ câu tiếng Trung của bạn…' : 'Gõ bản dịch tiếng Việt…'}" style="${dir === 'zh2vi' ? 'font-family:var(--ui);font-size:16px' : ''}"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="tShow">Xem đáp án</button><button class="btn" id="tClaude">Nhờ Claude chấm</button><span class="spacer"></span><button class="btn" id="tNext">Bỏ qua →</button></div><div id="tFb"></div></div>`;
+    $('#tDir').onclick = e => { const b = e.target.closest('button'); if (b) { dir = b.dataset.d; draw(); } };
+    $('#tNext').onclick = () => { i++; draw(); };
+    $('#tClaude').onclick = () => { const u = $('#tIn').value.trim(); if (!u) return toast('Hãy viết câu trước'); promptModal('Nhờ Claude chấm câu dịch', 'Dán prompt này vào cuộc trò chuyện với Claude.', `Chấm câu dịch ${dir === 'vi2zh' ? 'Việt → Trung' : 'Trung → Việt'} của tôi (trình độ HSK4). Câu gốc: "${dir === 'vi2zh' ? s.vi : zh}". Bản dịch của tôi: "${u}". Đáp án tham khảo: "${dir === 'vi2zh' ? zh : s.vi}". Hãy chỉ ra lỗi (mã [TV]/[NP]/[TT]/[ĐN]/[TN]/[BN]/[LT]), cho biết bản dịch của tôi có chấp nhận được không, và đưa thêm 1 cách diễn đạt tự nhiên khác.`); };
+    $('#tShow').onclick = () => {
+      const u = $('#tIn').value.trim();
+      $('#tFb').innerHTML = `<div class="result" style="background:var(--blue-50)"><div class="muted" style="font-size:12px">ĐÁP ÁN THAM KHẢO</div><div class="big-zh">${esc(zh)}</div><div>${esc(s.vi)}</div></div>
+      <div class="row" style="margin-top:10px"><span class="muted">Tự đánh giá:</span><button class="btn sm" data-r="ok" style="color:var(--green-700)">✓ Đúng</button><button class="btn sm" data-r="near" style="color:var(--amber)">≈ Gần đúng</button><button class="btn sm" data-r="bad" style="color:var(--red)">✗ Sai → sổ lỗi</button></div>`;
+      $$('#tFb [data-r]').forEach(b => b.onclick = () => { const r = b.dataset.r; if (r === 'bad') addSentMistake('t:' + s.id, { kind: 'Dịch câu', zh, vi: s.vi, user: u }); else if (r === 'ok') sentCorrect('t:' + s.id); logToday('sentences'); i++; draw(); });
+    };
+  };
+  draw();
+}
+function wMake() {
+  const v = selVocab(); const g = D.grammar.filter(x => S.sel.includes(x.lesson));
+  let words = pick(v, 3), gp = pick(g, 1)[0];
+  const draw = () => {
+    $('#wArea').innerHTML = `<div class="card"><div class="row"><h3 style="margin:0">Đặt câu (用词造句)</h3><span class="spacer"></span><button class="btn sm" id="mNew">↻ Đổi đề</button></div>
+      <p class="muted" style="font-size:14px">Mỗi từ đặt 1 câu (≥ 10 chữ). Câu cuối dùng cấu trúc ngữ pháp được giao.</p>
+      ${words.map((w, k) => `<div style="margin:14px 0"><div class="row"><span class="wb zh" id="wb${k}">${esc(w.hanzi)}</span><span class="muted">${esc(w.pinyin)} · ${esc(w.meaning_vi)}</span></div><input type="text" class="zh" data-k="${k}" placeholder="Câu với 「${esc(w.hanzi)}」" style="margin-top:6px;font-size:17px"></div>`).join('')}
+      ${gp ? `<div style="margin:14px 0"><div class="row"><span class="tag">Ngữ pháp bài ${gp.lesson}</span><b class="zh">${esc(gp.pattern)}</b></div><div class="muted" style="font-size:13px">${esc(gp.explain_vi)}</div><input type="text" class="zh" data-k="g" placeholder="Câu dùng ${esc(gp.pattern)}" style="margin-top:6px;font-size:17px"></div>` : ''}
+      <div class="row"><button class="btn" id="mCheck">Tự kiểm tra</button><button class="btn primary" id="mClaude">Nhờ Claude chấm</button></div><div id="mFb"></div></div>`;
+    $('#mNew').onclick = () => { words = pick(v, 3); gp = pick(g, 1)[0]; draw(); };
+    $$('#wArea input').forEach(inp => inp.oninput = () => { const k = inp.dataset.k; if (k !== 'g') $('#wb' + k).classList.toggle('used', inp.value.includes(words[k].hanzi)); });
+    const collect = () => $$('#wArea input').map(inp => inp.value.trim());
+    $('#mCheck').onclick = () => {
+      const a = collect(); const msgs = words.map((w, k) => !a[k] ? `Câu ${k + 1}: chưa viết` : !a[k].includes(w.hanzi) ? `Câu ${k + 1}: chưa dùng 「${w.hanzi}」` : hanCount(a[k]) < 10 ? `Câu ${k + 1}: hơi ngắn (${hanCount(a[k])} chữ)` : `Câu ${k + 1}: ✓ đã dùng từ, ${hanCount(a[k])} chữ`);
+      if (gp) { msgs.push(`Câu ngữ pháp — ví dụ mẫu: ${gp.example_zh}`); }
+      $('#mFb').innerHTML = `<div class="result" style="background:var(--blue-50)">${msgs.map(esc).join('<br>')}</div>`;
+    };
+    $('#mClaude').onclick = () => { const a = collect(); const body = words.map((w, k) => `${k + 1}. (${w.hanzi}) ${a[k] || '(chưa viết)'}`).join('\n') + (gp ? `\n${words.length + 1}. (${gp.pattern}) ${a[words.length] || '(chưa viết)'}` : ''); promptModal('Nhờ Claude chấm đặt câu', 'Dán vào Claude để được chấm chi tiết.', promptGrade('Đặt câu với từ/cấu trúc cho sẵn (mỗi câu ≥ 10 chữ)', body, words.map(w => w.hanzi).concat(gp ? [gp.pattern] : []))); };
+  };
+  draw();
+}
+function wEssay() {
+  const bank = D.writing.filter(w => inSel(w.lessons));
+  const v = selVocab(); const g = D.grammar.filter(x => S.sel.includes(x.lesson));
+  const mixed = () => {
+    const ls = pick(S.sel, Math.min(3, S.sel.length)).sort((a, b) => a - b);
+    const ws = pick(v.filter(w => !w.beyond && w.hanzi.length > 1), 5).map(w => w.hanzi); const gs = pick(g, 2).map(x => x.pattern);
+    const topics = ls.map(l => LESSON[l].topic_vi.split(',')[0]).join(' + ');
+    return { id: 'mix', lessons: ls, type: 'tong_hop', prompt_zh: `请结合${ls.map(l => '第' + l + '课「' + LESSON[l].title_zh + '」').join('、')}的话题，写一篇短文，谈谈你自己的经历或看法。`, prompt_vi: `Đề tổng hợp: ${topics}. Viết về trải nghiệm hoặc quan điểm của bạn, nối các chủ đề một cách tự nhiên. Dùng ít nhất 1 trong 2 cấu trúc: ${gs.join(' / ')}.`, min_chars: ls.length > 1 ? 140 : 100, words: ws };
+  };
+  let cur = bank.length ? bank[Math.floor(Math.random() * bank.length)] : mixed();
+  const draw = () => {
+    const key = 'essay:' + cur.id + (cur.id === 'mix' ? ':' + cur.prompt_zh : '');
+    const draft = (S.drafts[key] || '');
+    $('#wArea').innerHTML = `<div class="grid split"><div class="card">
+      <div class="row"><span class="tag">${cur.id === 'mix' ? 'Đề tổng hợp' : 'Bài ' + cur.lessons.join(', ')}</span><span class="tag g">≥ ${cur.min_chars} chữ</span><span class="spacer"></span><button class="btn sm" id="eMix">🎲 Đề tổng hợp mới</button><button class="btn sm" id="eNext">Đề khác trong ngân hàng</button></div>
+      <h3 class="zh" style="margin:14px 0 4px;font-size:19px;line-height:1.6">${esc(cur.prompt_zh)}</h3><p class="muted" style="margin:0 0 12px">${esc(cur.prompt_vi)}</p>
+      <div class="wordbank" id="eWords">${cur.words.map(w => `<span class="wb" data-w="${esc(w)}">${esc(w)}</span>`).join('')}</div>
+      <textarea id="eText" style="margin-top:14px;min-height:240px" placeholder="Viết bài của bạn ở đây… (tự động lưu nháp)">${esc(draft)}</textarea>
+      <div class="row" style="margin-top:8px"><span class="counter" id="eCount"></span><span class="spacer"></span><button class="btn primary" id="eClaude">Nhờ Claude chấm bài</button></div></div>
+      <div class="card"><h3>Gợi ý dàn ý</h3><ol style="padding-left:18px;font-size:14px;color:var(--ink-2);margin:0 0 14px"><li>Mở bài: nêu chủ đề / quan điểm (1–2 câu).</li><li>Thân bài: 2 ý hoặc 1 trải nghiệm cụ thể, dùng từ nối 首先…然后…, 一方面…另一方面….</li><li>Kết bài: cảm nghĩ, bài học, dự định.</li></ol>
+      <h3>Ngữ pháp nên dùng</h3><div style="font-size:14px">${g.slice(0, 8).map(x => `<div class="zh" title="${esc(x.explain_vi)}">• ${esc(x.pattern)}</div>`).join('')}</div>
+      <p class="muted" style="font-size:12px;margin-top:14px">Từ trong khung sẽ chuyển xanh khi bạn đã dùng. Bản nháp lưu trong trình duyệt này.</p></div></div>`;
+    const upd = () => { const t = $('#eText').value; S.drafts[key] = t; save(); const n = hanCount(t); const c = $('#eCount'); c.textContent = `${n}/${cur.min_chars} chữ Hán`; c.classList.toggle('ok', n >= cur.min_chars); $$('#eWords .wb').forEach(s => s.classList.toggle('used', t.includes(s.dataset.w))); };
+    $('#eText').oninput = upd; upd();
+    $('#eMix').onclick = () => { cur = mixed(); draw(); };
+    $('#eNext').onclick = () => { cur = bank.length ? bank[Math.floor(Math.random() * bank.length)] : mixed(); draw(); };
+    $('#eClaude').onclick = () => { const t = $('#eText').value.trim(); if (!t) return toast('Hãy viết bài trước'); logToday('essays'); promptModal('Nhờ Claude chấm bài viết', 'Sao chép prompt, mở Claude và dán vào. Claude sẽ chấm theo mã lỗi và gợi ý bản sửa.', promptGrade(`${cur.prompt_zh}（${cur.prompt_vi}；不少于${cur.min_chars}字）`, t, cur.words)); };
+  };
+  draw();
+}
+/* =============================================================
+ * views/reading.js — Luyện đọc + bài đọc tự thêm từ Claude
+ * ============================================================= */
+function parseCustom(txt) {
+  const get = (k) => { const m = txt.match(new RegExp('@' + k + ':\\s*([\\s\\S]*?)(?=\\n@|$)')); return m ? m[1].trim() : ''; };
+  const title = get('title'), text = get('text'); if (!title || !text) throw new Error('Thiếu @title hoặc @text');
+  const lessons = (get('lessons') || S.sel.join(',')).split(/[,，\s]+/).map(Number).filter(Boolean);
+  const qs = []; const re = /@q:\s*([\s\S]*?)\n\s*A[.、．]\s*(.*)\n\s*B[.、．]\s*(.*)\n\s*C[.、．]\s*(.*)\n\s*D[.、．]\s*(.*)\n\s*@answer:\s*([ABCD])[^\n]*(?:\n\s*@explain:\s*([^\n]*))?/g; let m;
+  while ((m = re.exec(txt))) qs.push({ q: m[1].trim(), options: [m[2], m[3], m[4], m[5]].map(s => s.trim()), answer: m[6], explain: (m[7] || '').trim() });
+  return { id: 'c' + Date.now(), lessons, title, text, questions: qs, custom: true };
+}
+const allReadings = () => [...D.readings, ...S.custom.readings];
+VIEWS.read = (id) => {
+  if (id) return readOne(id);
+  const list = allReadings().filter(r => inSel(r.lessons));
+  $('#view').innerHTML = `<h1>Luyện đọc</h1><p class="sub">Bài đọc theo ${selLabel()}. Từ của các bài đã chọn được gạch chân — chạm để xem nghĩa.</p>
+  <div class="card" style="margin-bottom:18px"><div class="row"><div><b>Cần bài đọc mới trộn các bài đã chọn?</b><div class="muted" style="font-size:13px">Lấy prompt → Claude soạn bài + câu hỏi → dán kết quả vào đây, bài sẽ được lưu vào thư viện.</div></div><span class="spacer"></span>
+  <div class="seg" id="rLen"><button data-l="200" class="on">~200 chữ</button><button data-l="350">~350</button><button data-l="500">~500</button></div><button class="btn" id="rPrompt">Lấy prompt cho Claude</button><button class="btn primary" id="rPaste">Dán bài từ Claude</button></div></div>
+  <div class="rlist">${list.map(r => `<div class="ritem" data-id="${r.id}"><div class="rnum">${r.custom ? '✦' : r.lessons[0]}</div><div style="flex:1"><b class="zh" style="font-size:17px">${esc(r.title)}</b><div class="muted" style="font-size:13px">Bài ${r.lessons.join(', ')} · ${hanCount(r.text)} chữ · ${r.questions.length} câu hỏi${r.custom ? ' · do Claude soạn' : ''}</div></div>${S.done.reading[r.id] != null ? `<span class="tag g">${S.done.reading[r.id]}/${r.questions.length}</span>` : '<span class="tag">Chưa đọc</span>'}</div>`).join('') || '<div class="card empty">Chưa có bài đọc cho các bài đã chọn.</div>'}</div>`;
+  let len = 200;
+  $('#rLen').onclick = e => { const b = e.target.closest('button'); if (!b) return; len = +b.dataset.l; $$('#rLen button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('#rPrompt').onclick = () => promptModal('Prompt soạn bài đọc', `Bài đọc ~${len} chữ, dùng từ vựng & ngữ pháp của ${selLabel()}.`, promptReading(len));
+  $('#rPaste').onclick = () => {
+    modal(`<div class="row"><h2 style="margin:0">Dán bài đọc từ Claude</h2><span class="spacer"></span><button class="icon-btn" data-close>✕</button></div><p class="muted">Dán nguyên văn câu trả lời (định dạng @title / @text / @q…).</p><textarea id="pIn" style="min-height:300px;font-size:14px"></textarea><div class="row" style="margin-top:10px"><span class="spacer"></span><button class="btn primary" id="pOk">Lưu bài đọc</button></div>`);
+    $('#pOk').onclick = () => { try { const r = parseCustom($('#pIn').value); S.custom.readings.push(r); save(); closeModal(); toast(`Đã lưu "${r.title}" (${r.questions.length} câu hỏi)`); location.hash = '#read/' + r.id; } catch (e) { toast('Không đọc được: ' + e.message); } };
+  };
+  $$('.ritem').forEach(el => el.onclick = () => location.hash = '#read/' + el.dataset.id);
+};
+function segment(text, words) {
+  const set = new Map(words.map(w => [w.hanzi, w])); const maxL = Math.max(1, ...words.map(w => w.hanzi.length));
+  let out = '', i = 0;
+  while (i < text.length) {
+    let hit = null;
+    for (let L = Math.min(maxL, text.length - i); L >= 1; L--) { const s = text.substr(i, L); if (set.has(s) && (L > 1 || /[\u4e00-\u9fff]/.test(s))) { hit = set.get(s); break; } }
+    if (hit && hit.hanzi.length >= 2) { out += `<span class="w" data-id="${hit.id}">${esc(hit.hanzi)}</span>`; i += hit.hanzi.length; }
+    else { out += esc(text[i]); i++; }
+  }
+  return out;
+}
+function readOne(id) {
+  const r = allReadings().find(x => x.id === id); if (!r) { location.hash = '#read'; return; }
+  const words = D.vocab.filter(w => inSel(w.lessons) || w.lessons.some(l => r.lessons.includes(l)));
+  $('#view').innerHTML = `<a href="#read" class="btn ghost sm">← Danh sách bài đọc</a>
+  <div class="grid split" style="margin-top:10px">
+    <div class="card"><div class="row"><span class="tag">Bài ${r.lessons.join(', ')}</span><span class="tag g">${hanCount(r.text)} chữ</span><span class="spacer"></span><label class="chk"><input type="checkbox" id="hl" checked> Gạch chân từ vựng</label><button class="icon-btn" id="rSay" title="Đọc to">🔊</button>${r.custom ? '<button class="btn sm" id="rDel" style="color:var(--red)">Xoá</button>' : ''}</div>
+      <h2 class="zh" style="margin:14px 0">${esc(r.title)}</h2><div class="reader" id="reader">${r.text.split(/\n+/).map(p => `<p>${segment(p, words)}</p>`).join('')}</div></div>
+    <div class="card"><h3>Câu hỏi đọc hiểu</h3><div id="rq">${r.questions.map((q, k) => `<div style="margin-bottom:16px" data-q="${k}"><div class="zh" style="font-weight:600;margin-bottom:6px">${k + 1}. ${esc(q.q)}</div>${q.options.map((o, j) => `<button class="opt zh" style="width:100%;margin-bottom:6px;font-size:15px;padding:8px 12px" data-j="${j}">${'ABCD'[j]}. ${esc(o)}</button>`).join('')}<div class="fb"></div></div>`).join('') || '<p class="muted">Bài này chưa có câu hỏi.</p>'}</div><div id="rScore"></div></div>
+  </div>`;
+  $('#hl').onchange = e => $('#reader').classList.toggle('nohl', !e.target.checked);
+  $('#rSay').onclick = () => speak(r.text);
+  if ($('#rDel')) $('#rDel').onclick = () => { if (confirm('Xoá bài đọc này?')) { S.custom.readings = S.custom.readings.filter(x => x.id !== r.id); save(); location.hash = '#read'; } };
+  let pop;
+  $('#reader').onclick = e => {
+    const w = e.target.closest('.w'); if (pop) { pop.remove(); pop = null; } $$('.w.act').forEach(x => x.classList.remove('act')); if (!w) return;
+    const v = VOCAB_BY_ID[w.dataset.id]; w.classList.add('act');
+    pop = document.createElement('div'); pop.className = 'pop'; pop.innerHTML = `<b>${esc(v.hanzi)}</b>${esc(v.pinyin)}<br>${esc(v.meaning_vi)}<br><span style="opacity:.7">Bài ${v.lessons.join(', ')} · ${esc(v.hanviet)}</span>`;
+    document.body.appendChild(pop); const b = w.getBoundingClientRect(); pop.style.left = Math.min(window.innerWidth - 270, b.left + window.scrollX) + 'px'; pop.style.top = (b.bottom + window.scrollY + 6) + 'px'; speak(v.hanzi);
+  };
+  let answered = 0, right = 0;
+  $$('#rq [data-q]').forEach(box => {
+    const q = r.questions[+box.dataset.q];
+    $$('.opt', box).forEach(b => b.onclick = () => {
+      if (box.dataset.done) return; box.dataset.done = 1; answered++;
+      const j = +b.dataset.j, ok = 'ABCD'[j] === q.answer; if (ok) right++;
+      $$('.opt', box).forEach((x, k) => { if ('ABCD'[k] === q.answer) x.classList.add('ok'); }); if (!ok) b.classList.add('bad');
+      if (!ok) addSentMistake('r:' + r.id + ':' + box.dataset.q, { kind: 'Đọc hiểu', zh: q.q + ' → ' + q.answer + '. ' + q.options['ABCD'.indexOf(q.answer)], vi: q.explain, user: 'ABCD'[j] });
+      $('.fb', box).innerHTML = q.explain ? `<div class="result ${ok ? 'ok' : 'bad'}" style="margin-top:4px">${esc(q.explain)}</div>` : '';
+      if (answered === r.questions.length) { S.done.reading[r.id] = right; save(); logToday('readings'); $('#rScore').innerHTML = `<div class="result ok"><b>Kết quả: ${right}/${answered}</b></div>`; }
+    });
+  });
+}
+/* =============================================================
+ * views/grammar.js — Ngữ pháp 小语讲堂
+ * ============================================================= */
+VIEWS.grammar = () => {
+  const g = D.grammar.filter(x => S.sel.includes(x.lesson));
+  $('#view').innerHTML = `<h1>Ngữ pháp 小语讲堂</h1><p class="sub">${g.length} điểm ngữ pháp của ${selLabel()}. Bấm vào ví dụ để xem nghĩa.</p>
+  <div class="grid g2">${g.map(x => { const k = x.lesson + '-' + x.no; const ok = S.done.grammar[k]; return `<div class="card gcard" style="${ok ? 'border-left-color:var(--green-500)' : ''}"><div class="row"><span class="tag">Bài ${x.lesson} · ${x.no}</span><span class="spacer"></span><label class="chk" style="font-size:12px"><input type="checkbox" data-g="${k}" ${ok ? 'checked' : ''}> Đã nắm</label></div>
+    <div class="pat" style="margin:10px 0 4px">${esc(x.pattern)}</div><div style="font-size:14px;color:var(--ink-2)">${esc(x.explain_vi)}</div>
+    <div class="zh" style="margin-top:10px;font-size:17px;cursor:pointer" data-ex>例：${esc(x.example_zh)}<div class="muted" style="display:none;font-family:var(--ui);font-size:13px">${esc(x.example_vi)}</div></div></div>`; }).join('')}</div>`;
+  $$('[data-ex]').forEach(el => el.onclick = () => { const d = el.querySelector('div'); d.style.display = d.style.display === 'none' ? 'block' : 'none'; speak(el.firstChild.textContent.replace('例：', '')); });
+  $$('[data-g]').forEach(c => c.onchange = () => { if (c.checked) S.done.grammar[c.dataset.g] = 1; else delete S.done.grammar[c.dataset.g]; save(); refresh(); });
+};
+/* =============================================================
+ * views/mistakes.js — Sổ lỗi
+ * ============================================================= */
+VIEWS.mistakes = () => {
+  const ws = Object.entries(S.mistakes.words).map(([id, m]) => ({ w: VOCAB_BY_ID[id], m })).filter(x => x.w).sort((a, b) => b.m.n - a.m.n);
+  const ss = Object.entries(S.mistakes.sentences).sort((a, b) => b[1].t - a[1].t);
+  $('#view').innerHTML = `<h1>Sổ lỗi 错题本</h1><p class="sub">Tự ghi lại khi bạn chọn "Quên", trả lời sai trắc nghiệm, sắp xếp câu sai, dịch sai hoặc đọc hiểu sai. Một mục được gỡ khi làm đúng <b>3 lần liên tiếp</b>.</p>
+  <div class="card" style="margin-bottom:18px"><div class="row"><h2 style="margin:0">Từ vựng (${ws.length})</h2><span class="spacer"></span><button class="btn sm" id="mCopy">Sao chép gửi Claude</button><a class="btn green sm" href="#flash/mis" ${ws.length ? '' : 'style="pointer-events:none;opacity:.5"'}>Ôn các từ này</a></div>
+  <div style="margin-top:12px">${ws.map(({ w, m }) => `<div class="row" style="padding:8px 0;border-bottom:1px dashed var(--line)"><b class="zh" style="font-size:18px;min-width:90px">${esc(w.hanzi)}</b><span style="min-width:110px;color:var(--blue-600)">${esc(w.pinyin)}</span><span style="flex:1">${esc(w.meaning_vi)}</span><span class="tag r">sai ${m.n}</span><span class="tag g">đúng liền ${m.streak}/3</span></div>`).join('') || '<div class="empty">Chưa có từ nào. Tuyệt!</div>'}</div></div>
+  <div class="card"><h2>Câu (${ss.length})</h2>${ss.map(([k, m]) => `<div style="padding:10px 0;border-bottom:1px dashed var(--line)"><div class="row"><span class="tag a">${esc(m.kind)}</span><span class="tag r">sai ${m.n}</span><span class="spacer"></span><button class="btn sm ghost" data-del="${esc(k)}">Gỡ</button></div><div class="big-zh" style="font-size:17px;margin-top:4px">${esc(m.zh)}</div><div class="muted" style="font-size:13px">${esc(m.vi)}${m.user ? ` · <span style="color:var(--red)">Bạn: ${esc(m.user)}</span>` : ''}</div></div>`).join('') || '<div class="empty">Chưa có câu nào.</div>'}</div>`;
+  $('#mCopy').onclick = () => copy('Sổ lỗi từ vựng của tôi (HSK4):\n' + ws.map(({ w, m }) => `${w.hanzi} (${w.pinyin}) – ${w.meaning_vi} – sai ${m.n} lần`).join('\n') + '\n\nHãy ra cho tôi bài tập ôn riêng các từ này: 10 câu điền từ + 5 câu dịch Việt→Trung, chấm và giải thích sau khi tôi trả lời.');
+  $$('[data-del]').forEach(b => b.onclick = () => { delete S.mistakes.sentences[b.dataset.del]; save(); refresh(); });
+};
+/* =============================================================
+ * views/settings.js — Cài đặt, sao lưu tiến độ
+ * ============================================================= */
+VIEWS.settings = () => {
+  $('#view').innerHTML = `<h1>Cài đặt & dữ liệu</h1><p class="sub">Tiến độ lưu trong trình duyệt. Dùng Xuất/Nhập để chuyển giữa máy tính và điện thoại.</p>
+  <div class="grid g2"><div class="card"><h2>Ôn tập</h2>
+    <label>Số từ mới mỗi ngày</label><input type="text" id="sNew" value="${S.opt.newPerDay}" style="margin:6px 0 14px;max-width:120px">
+    <div><label class="chk"><input type="checkbox" id="sTts" ${S.opt.tts ? 'checked' : ''}> Bật phát âm (giọng đọc của trình duyệt)</label></div>
+    <div style="margin-top:8px"><label class="chk"><input type="checkbox" id="sBeyond" ${S.opt.beyond ? 'checked' : ''}> Gồm từ vượt cấp (đánh dấu * trong sách)</label></div>
+    <button class="btn primary" id="sSave" style="margin-top:16px">Lưu</button></div>
+  <div class="card"><h2>Sao lưu tiến độ</h2><p class="muted" style="font-size:14px">Xuất ra tệp JSON, mở website trên thiết bị khác và nhập lại.</p>
+    <div class="row"><button class="btn" id="sExp">Xuất tiến độ</button><label class="btn">Nhập tiến độ<input type="file" id="sImp" accept=".json" hidden></label></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><button class="btn" id="sReset" style="color:var(--red)">Xoá toàn bộ tiến độ</button></div>
+  <div class="card"><h2>Nội dung</h2><p style="font-size:14px">Dữ liệu cập nhật: <b>${esc(D.meta.built)}</b> · phiên bản ${esc(D.meta.version)}<br>${D.vocab.length} từ · ${D.grammar.length} điểm ngữ pháp · ${D.sentences.length} câu · ${D.readings.length} bài đọc · ${D.writing.length} đề viết · ${S.custom.readings.length} bài đọc tự thêm</p>${D.meta.repo ? `<p style="font-size:14px">Địa chỉ web: <a href="${esc(D.meta.repo)}">${esc(D.meta.repo)}</a></p>` : ''}<button class="btn sm" id="sCheck">Kiểm tra bản mới</button></div></div>`;
+  $('#sCheck').onclick = () => { checkForUpdate(); setTimeout(() => { if (!$('#updateBar')) toast('Bạn đang dùng bản mới nhất'); }, 1200); };
+  $('#sSave').onclick = () => { S.opt.newPerDay = Math.max(1, parseInt($('#sNew').value) || 20); S.opt.tts = $('#sTts').checked; S.opt.beyond = $('#sBeyond').checked; save(); toast('Đã lưu'); renderNav(); };
+  $('#sExp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = 'hsk4-tien-do-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); };
+  $('#sImp').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { S = Object.assign({}, DEFAULT, JSON.parse(t)); save(); toast('Đã nhập tiến độ'); refresh(); } catch (er) { toast('Tệp không hợp lệ'); } }); };
+  $('#sReset').onclick = () => { if (confirm('Xoá toàn bộ tiến độ, sổ lỗi và bài đọc tự thêm?')) { localStorage.removeItem(KEY); location.reload(); } };
+};
+/* =============================================================
+ * core/99-main.js — khởi động + tự phát hiện phiên bản mới
+ * Khi bạn chạy run.R, R ghi assets/version.json. Trang đang mở sẽ
+ * tự kiểm tra tệp này (mỗi 2 phút và khi quay lại tab) và hiện
+ * thanh "Có nội dung mới" để tải lại.
+ * ============================================================= */
+function checkForUpdate() {
+  fetch('assets/version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(v => {
+      if (!v || !v.version || v.version === D.meta.version || $('#updateBar')) return;
+      const bar = document.createElement('div');
+      bar.id = 'updateBar'; bar.className = 'update-bar';
+      bar.innerHTML = `Đã có nội dung mới (${esc(v.built)}). <button class="btn sm white" id="updNow">Tải lại</button>`;
+      document.body.appendChild(bar);
+      $('#updNow').onclick = () => location.reload();
+    })
+    .catch(() => { /* mở bằng file:// hoặc mất mạng: bỏ qua */ });
+}
+setInterval(checkForUpdate, 120000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
+
+$('#sideFoot').innerHTML = `Dữ liệu cập nhật: ${esc(D.meta.built)}<br>${D.vocab.length} từ · ${D.lessons.length} bài`;
+route();
+})();

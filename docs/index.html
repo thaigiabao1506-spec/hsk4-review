@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn luyện HSK4 · 新HSK教程4</title>
+<meta name="theme-color" content="#1565C0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=20261207132955" id="css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="brand-mark">汉</div><div><b>HSK4 Ôn luyện</b><small>新HSK教程4 · 3.0</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div class="sel-summary" id="selSummary"></div>
+      <button class="btn primary sm" id="openPicker">Chọn bài</button>
+    </div>
+    <div class="content" id="view"></div>
+  </main>
+</div>
+<nav class="mob-nav" id="mobNav"></nav>
+<div class="picker-backdrop" id="pickerBd"></div>
+<aside class="picker" id="picker"></aside>
+<div class="modal-bd" id="modalBd"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* Trình nạp: luôn hỏi version.json mới nhất (bỏ qua bộ nhớ đệm của GitHub Pages)
+   rồi nạp data.js + app.js đúng phiên bản. Nhờ vậy chỉ cần F5 là thấy nội dung mới. */
+(function () {
+  var fallback = '20261207132955';
+  function load(v) {
+    document.getElementById('css').href = 'assets/style.css?v=' + v;
+    var files = ['assets/data.js', 'assets/app.js'];
+    (function next(i) {
+      if (i >= files.length) return;
+      var s = document.createElement('script');
+      s.src = files[i] + '?v=' + v; s.onload = function () { next(i + 1); };
+      s.onerror = function () { document.getElementById('view').innerHTML = '<p>Không tải được ' + files[i] + '. Hãy F5 lại.</p>'; };
+      document.body.appendChild(s);
+    })(0);
+  }
+  fetch('assets/version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { load(j.version || fallback); })
+    .catch(function () { load(fallback); });
+})();
+</script>
+</body>
+</html>

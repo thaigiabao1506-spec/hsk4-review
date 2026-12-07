@@ -1,0 +1,9 @@
+# cấu hình cục bộ (tên kho) — không đẩy lên
+.hsk/
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Renviron
+# hệ điều hành
+.DS_Store
