@@ -1,7 +1,17 @@
 /* =============================================================
  * core/03-shell.js — khung ứng dụng: điều hướng, chọn bài, hộp thoại
  * ============================================================= */
-const VIEWS = {};   // mỗi tệp trong views/ đăng ký một màn hình: VIEWS.<tên> = () => {...}
+const VIEWS = {};
+
+/* Trang con: bọc tiêu đề h1 + dòng mô tả vào một băng tranh sơn thuỷ */
+function decoratePage(v) {
+  if ($('#hero', v)) return;
+  const h = v.querySelector(':scope > h1'); if (!h) return;
+  const band = document.createElement('header'); band.className = 'page-banner';
+  band.innerHTML = '<div class="cloud-band" aria-hidden="true"></div>';
+  h.before(band); band.appendChild(h);
+  const sub = band.nextElementSibling; if (sub && sub.classList.contains('sub')) band.appendChild(sub);
+}   // mỗi tệp trong views/ đăng ký một màn hình: VIEWS.<tên> = () => {...}
 
 const ROUTES = [
   ['home', '首', 'Tổng quan'], ['flash', '卡', 'Flashcard'], ['quiz', '测', 'Trắc nghiệm'], ['write', '写', 'Luyện viết'],
@@ -22,6 +32,9 @@ function route() {
   const [r, arg] = location.hash.slice(1).split('/');
   const fn = VIEWS[r || 'home'] || VIEWS.home;
   window.scrollTo(0, 0); fn(arg);
+  const v = $('#view'); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
+  decoratePage(v);
+  if (typeof fxAfterRender === 'function') fxAfterRender();
 }
 window.addEventListener('hashchange', route);
 const refresh = () => route();

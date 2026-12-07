@@ -28,6 +28,7 @@ function wOrder() {
       $('#oCheck').onclick = () => {
         const user = ans.map(a => a.c).join(''), right = chunks.join(''); const ok = user === right;
         if (ok) { score++; sentCorrect('o:' + s.id); } else addSentMistake('o:' + s.id, { kind: 'Sắp xếp câu', zh: right, mean: tr(s, ''), user });
+        fxStamp($('#ans'), ok);
         $('#oFb').innerHTML = `<div class="result ${ok ? 'ok' : 'bad'}">${ok ? '✓ Chính xác!' : '✗ Chưa đúng. Đáp án:'} <div class="big-zh">${esc(right)}</div><div>${esc(tr(s, ''))}</div></div><div style="text-align:right;margin-top:10px"><button class="btn primary" id="oNext">Câu tiếp →</button></div>`;
         $('#oCheck').disabled = true; $('#oNext').onclick = () => { i++; draw(); }; logToday('sentences');
       };

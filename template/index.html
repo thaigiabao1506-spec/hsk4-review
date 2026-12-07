@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ôn luyện HSK4 · 新HSK教程4</title>
-<meta name="theme-color" content="#1565C0">
+<meta name="theme-color" content="#1F4E79">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v={{VERSION}}" id="css">
 </head>
 <body>
 <div class="app">
   <aside class="side">
-    <div class="brand"><div class="brand-mark">汉</div><div><b>HSK4 Ôn luyện</b><small>新HSK教程4 · 3.0</small></div></div>
-    <nav class="nav" id="nav"></nav>
+    <div class="brand"><div class="brand-mark" aria-hidden="true">汉</div><div><b>HSK4 Ôn luyện</b><small>新HSK教程4 · 3.0</small></div></div>
+    <nav class="nav" id="nav" aria-label="Điều hướng chính"></nav>
+    <div class="side-art" aria-hidden="true"><span class="side-poem">学海无涯</span></div>
     <div class="side-foot" id="sideFoot"></div>
   </aside>
   <main class="main">
@@ -23,6 +24,13 @@
       <button class="btn primary sm" id="openPicker">Chọn bài</button>
     </div>
     <div class="content" id="view"></div>
+    <footer class="site-foot">
+      <div class="cloud-band" aria-hidden="true"></div>
+      <div class="poem">读万卷书，行万里路</div>
+      <div class="poem-en">Read ten thousand books, travel ten thousand miles.</div>
+      <div id="footInfo"></div>
+      <div class="links"><a href="#flash">Flashcard</a><a href="#write">Luyện viết</a><a href="#read">Luyện đọc</a><a href="#grammar">Ngữ pháp</a><a href="#settings">Cài đặt</a></div>
+    </footer>
   </main>
 </div>
 <nav class="mob-nav" id="mobNav"></nav>

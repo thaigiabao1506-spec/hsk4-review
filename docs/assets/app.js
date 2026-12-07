@@ -90,7 +90,17 @@ function sentCorrect(key) { const m = S.mistakes.sentences[key]; if (!m) return;
 /* =============================================================
  * core/03-shell.js — khung ứng dụng: điều hướng, chọn bài, hộp thoại
  * ============================================================= */
-const VIEWS = {};   // mỗi tệp trong views/ đăng ký một màn hình: VIEWS.<tên> = () => {...}
+const VIEWS = {};
+
+/* Trang con: bọc tiêu đề h1 + dòng mô tả vào một băng tranh sơn thuỷ */
+function decoratePage(v) {
+  if ($('#hero', v)) return;
+  const h = v.querySelector(':scope > h1'); if (!h) return;
+  const band = document.createElement('header'); band.className = 'page-banner';
+  band.innerHTML = '<div class="cloud-band" aria-hidden="true"></div>';
+  h.before(band); band.appendChild(h);
+  const sub = band.nextElementSibling; if (sub && sub.classList.contains('sub')) band.appendChild(sub);
+}   // mỗi tệp trong views/ đăng ký một màn hình: VIEWS.<tên> = () => {...}
 
 const ROUTES = [
   ['home', '首', 'Tổng quan'], ['flash', '卡', 'Flashcard'], ['quiz', '测', 'Trắc nghiệm'], ['write', '写', 'Luyện viết'],
@@ -111,6 +121,9 @@ function route() {
   const [r, arg] = location.hash.slice(1).split('/');
   const fn = VIEWS[r || 'home'] || VIEWS.home;
   window.scrollTo(0, 0); fn(arg);
+  const v = $('#view'); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
+  decoratePage(v);
+  if (typeof fxAfterRender === 'function') fxAfterRender();
 }
 window.addEventListener('hashchange', route);
 const refresh = () => route();
@@ -207,6 +220,100 @@ Yêu cầu chấm:
 5. Cuối cùng, tóm tắt các lỗi cần đưa vào sổ lỗi của tôi.`;
 }
 /* =============================================================
+ * core/05-fx.js — hiệu ứng thị giác & hoạt ảnh tương tác
+ *  • loang mực khi bấm nút          • vệt mực theo chuột ở Hero
+ *  • thị sai các lớp núi (parallax)  • khối nội dung hiện dần khi cuộn tới
+ *  • số liệu đếm dần                 • dấu triện 对/错 khi trả lời
+ *  • vết mực bung ra khi lật thẻ
+ * Tự tắt khi hệ điều hành bật "giảm chuyển động".
+ * ============================================================= */
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Loang mực từ chỗ bấm */
+document.addEventListener('pointerdown', e => {
+  if (REDUCED) return;
+  const b = e.target.closest('.btn, .grade button, .lbtn, .opt, .chip, .seg button, .tabs button');
+  if (!b || b.disabled) return;
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height);
+  const s = document.createElement('span');
+  s.className = 'ink-ripple';
+  s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  if (getComputedStyle(b).position === 'static') b.style.position = 'relative';
+  b.style.overflow = 'hidden';
+  b.appendChild(s);
+  setTimeout(() => s.remove(), 700);
+});
+
+/* Dấu triện phản hồi: 对 (đỏ son) khi đúng, 错 (mực) khi sai */
+function fxStamp(el, ok) {
+  if (!el) return;
+  if (!ok && !REDUCED) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+  if (REDUCED) return;
+  const r = el.getBoundingClientRect();
+  const s = document.createElement('div');
+  s.className = 'fx-stamp ' + (ok ? 'ok' : 'bad');
+  s.textContent = ok ? '对' : '错';
+  s.style.left = Math.min(window.innerWidth - 64, r.right - 40) + 'px';
+  s.style.top = Math.max(8, r.top - 18) + 'px';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1150);
+}
+
+/* Vết mực bung ra sau thẻ khi lật */
+function fxSplash(stage) {
+  if (!stage || REDUCED) return;
+  stage.classList.remove('splash'); void stage.offsetWidth; stage.classList.add('splash');
+}
+
+/* Số liệu đếm dần từ 0 */
+function fxCount(el) {
+  const node = el.firstChild; if (!node || node.nodeType !== 3) return;
+  const end = parseInt(node.textContent, 10); if (!end) return;
+  const t0 = performance.now(), dur = 900;
+  const step = t => { const k = Math.min(1, (t - t0) / dur); node.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+  node.textContent = '0'; requestAnimationFrame(step);
+}
+
+/* Khối hiện dần khi cuộn tới */
+const revealer = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+}), { threshold: .08 }) : null;
+
+/* Gọi sau mỗi lần vẽ màn hình (từ route()) */
+function fxAfterRender() {
+  if (REDUCED) return;
+  const items = $$('#view .card:not(.hero), #view .ritem, #view .ltile');
+  items.forEach((el, i) => {
+    el.classList.add('rv'); el.style.transitionDelay = Math.min(i * 40, 600) + 'ms';
+    if (revealer) revealer.observe(el); else el.classList.add('in');
+  });
+  $$('#view .stat .n').forEach(fxCount);
+
+  const hero = $('#hero'); if (!hero) return;
+  const layers = $$('[data-depth]', hero);
+  let mx = 0, my = 0, sy = 0;
+  const paint = () => layers.forEach(el => {
+    const k = +el.dataset.depth;
+    el.style.transform = `translate(${(-mx * k).toFixed(1)}px, ${(-my * k * .4 + sy * k * .045).toFixed(1)}px)`;
+  });
+  const move = (x, y) => { mx = x; my = y; paint(); };
+  const onScroll = () => { if (!document.body.contains(hero)) return window.removeEventListener('scroll', onScroll); sy = Math.min(window.scrollY, 600); paint(); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  let last = 0;
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    move((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5);
+    const now = performance.now();
+    if (now - last > 70 && !e.target.closest('.btn')) {          // vệt mực theo chuột
+      last = now;
+      const d = document.createElement('span'); d.className = 'ink-dot';
+      d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
+      hero.appendChild(d); setTimeout(() => d.remove(), 1200);
+    }
+  });
+  hero.addEventListener('pointerleave', () => move(0, 0));
+}
+/* =============================================================
  * views/home.js — Tổng quan
  * ============================================================= */
 VIEWS.home = () => {
@@ -217,22 +324,48 @@ VIEWS.home = () => {
   const mastered = D.vocab.filter(w => isMastered(w.id)).length;
   const t = new Date().toISOString().slice(0, 10); const tl = S.log[t] || {};
   let streak = 0; for (let i = 0; ; i++) { const d = new Date(Date.now() - i * DAY).toISOString().slice(0, 10); if (S.log[d]) streak++; else if (i > 0) break; else continue; if (i > 400) break; }
-  const tile = l => { const ws = D.vocab.filter(w => w.lessons.includes(l.lesson)); const p = Math.round(100 * ws.filter(w => srsOf(w.id)).length / ws.length); return `<div class="ltile" style="${S.sel.includes(l.lesson) ? 'border-color:var(--blue-500)' : ''}" title="${esc(l.title_zh)}"><b>${l.lesson}</b>${p}%<div class="bar"><i style="width:${p}%"></i></div></div>`; };
+  const CN = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'];
+  const tile = l => {
+    const ws = D.vocab.filter(w => w.lessons.includes(l.lesson));
+    const p = Math.round(100 * ws.filter(w => srsOf(w.id)).length / ws.length);
+    return `<div class="ltile ${p >= 100 ? 'done' : ''}" style="${S.sel.includes(l.lesson) && p < 100 ? 'border-color:var(--blue-500)' : ''}" title="${esc(l.title_zh)}"><b>${l.lesson}</b>${p}%<div class="bar"><i style="width:${p}%"></i></div></div>`;
+  };
   $('#view').innerHTML = `
-  <div class="card hero" style="margin-bottom:18px">
-    <h1>你好，嘉宝！</h1>
-    <p>${selLabel()} · ${v.length} từ — ${due} thẻ đến hạn, ${fresh} từ chưa học.</p>
-    <div class="row"><a class="btn white" href="#flash">Ôn flashcard ngay</a><a class="btn" style="color:#fff" href="#write">Luyện viết</a><a class="btn" style="color:#fff" href="#read">Luyện đọc</a></div>
-  </div>
+  <section class="hero" id="hero" aria-label="Lời chào">
+    <div class="scene" aria-hidden="true">
+      <div class="sun" data-depth="2"></div>
+      <img class="birds" src="assets/img/birds.svg" alt="">
+      <div class="cloud-band c-top"></div>
+      <img class="layer l-far" data-depth="5" src="assets/img/p-far.svg" alt="">
+      <div class="cloud-band c-back"></div>
+      <img class="layer l-water" data-depth="3" src="assets/img/p-water.svg" alt="">
+      <img class="layer l-mid" data-depth="11" src="assets/img/p-main.svg" alt="">
+      <div class="cloud-band c-mid"></div>
+      <svg class="layer l-anim" data-depth="11" viewBox="0 0 1600 560" preserveAspectRatio="xMaxYMax slice">
+        <g class="fall"><path d="M1266,252 Q1272,300 1266,350 T1274,402"/><path d="M1271,252 Q1277,300 1271,350 T1279,402"/><path d="M1262,256 Q1268,304 1262,352 T1270,400"/></g>
+        <ellipse class="spray" cx="1272" cy="404" rx="46" ry="11"/>
+        <g class="ripples"><ellipse cx="652" cy="470" rx="60" ry="6"/><ellipse cx="652" cy="470" rx="60" ry="6"/><ellipse cx="652" cy="470" rx="60" ry="6"/></g>
+        <g class="boat"><image href="assets/img/boat.svg" x="574" y="391" width="220" height="99"/></g>
+      </svg>
+      <img class="layer l-near" data-depth="20" src="assets/img/p-fore.svg" alt="">
+      <div class="cloud-band c-front"></div>
+    </div>
+    <div class="vertical" aria-hidden="true">千里江山<br><span class="stamp">嘉宝</span></div>
+    <div class="copy">
+      <h1>你好，嘉宝！</h1>
+      <p>${selLabel()} · ${v.length} từ — <b>${due}</b> thẻ đến hạn, <b>${fresh}</b> từ chưa học.</p>
+      <div class="row"><a class="btn primary" href="#flash">Ôn flashcard ngay</a><a class="btn" href="#write">Luyện viết</a><a class="btn" href="#read">Luyện đọc</a></div>
+    </div>
+  </section>
   <div class="grid g4" style="margin-bottom:18px">
     <div class="card stat"><div class="n">${tl.cards || 0}</div><div class="t">thẻ đã ôn hôm nay</div></div>
     <div class="card stat"><div class="n">${streak}</div><div class="t">ngày học liên tiếp</div></div>
     <div class="card stat"><div class="n">${learned}<span class="muted" style="font-size:15px">/${D.vocab.length}</span></div><div class="t">từ đã học (${mastered} thuộc chắc)</div></div>
     <div class="card stat"><div class="n" style="color:var(--red)">${Object.keys(S.mistakes.words).length}</div><div class="t">từ trong sổ lỗi</div></div>
   </div>
-  <div class="card" style="margin-bottom:18px"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Tiến độ 20 bài</h2><span class="spacer"></span><span class="muted" style="font-size:13px">% từ đã học trong mỗi bài</span></div><div class="lesson-tiles">${D.lessons.map(tile).join('')}</div></div>
+  <div class="card" style="margin-bottom:18px"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Tiến độ 20 bài</h2><span class="spacer"></span><span class="muted" style="font-size:13px">% từ đã học · đủ 100% thành dấu triện đỏ</span></div><div class="lesson-tiles">${D.lessons.map(tile).join('')}</div></div>
   <div class="grid g3">
-    ${S.sel.slice(0, 6).map(l => `<div class="card"><span class="tag">Bài ${l}</span><h3 class="zh" style="margin-top:8px">${esc(LESSON[l].title_zh)}</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${esc(tr(LESSON[l], 'title'))} — ${esc(tr(LESSON[l], 'topic'))}</p><div style="font-size:13px">${D.grammar.filter(g => g.lesson === l).map(g => `<div class="zh">• ${esc(g.pattern)}</div>`).join('')}</div></div>`).join('')}
+    ${S.sel.slice(0, 6).map(l => `<div class="card lesson-card" style="padding-bottom:58px"><span class="seal" aria-hidden="true">${CN[l] && CN[l].length < 3 ? CN[l] : l}</span><span class="tag">Bài ${l}</span><h3 class="zh" style="margin:10px 46px 4px 0;font-family:var(--han);font-size:18px">${esc(LESSON[l].title_zh)}</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${esc(tr(LESSON[l], 'title'))} — ${esc(tr(LESSON[l], 'topic'))}</p><div style="font-size:13px;line-height:1.8">${D.grammar.filter(g => g.lesson === l).map(g => `<div class="zh">· ${esc(g.pattern)}</div>`).join('')}</div></div>`).join('')}
   </div>`;
 };
 /* =============================================================
@@ -308,7 +441,7 @@ function drawCard() {
       <div class="muted" style="font-size:13px">Phím tắt: <span class="kbd">Space</span> lật · <span class="kbd">1</span>–<span class="kbd">4</span> chấm · <span class="kbd">S</span> phát âm<br><br>Chọn <b>Quên</b>: thẻ quay lại cuối phiên và vào sổ lỗi. Từ trong sổ lỗi được gỡ khi bạn nhớ đúng 3 lần liên tiếp.</div>
     </div>
   </div>`;
-  const flip = () => { if (FC.flipped) return; FC.flipped = true; $('#fc').classList.add('flip'); $('#grade').style.visibility = 'visible'; if (S.opt.autoSpeak) speak(w.hanzi); };
+  const flip = () => { if (FC.flipped) return; FC.flipped = true; $('#fc').classList.add('flip'); fxSplash($('.fc-stage')); $('#grade').style.visibility = 'visible'; if (S.opt.autoSpeak) speak(w.hanzi); };
   $('#fc').onclick = flip;
   $('#fcSay').onclick = () => speak(w.hanzi);
   $('#grade').onclick = e => { const b = e.target.closest('button'); if (b) doGrade(+b.dataset.g); };
@@ -317,6 +450,7 @@ function drawCard() {
 function doGrade(g) {
   if (!FC || !FC.flipped) return;
   const id = FC.deck[FC.i]; grade(id, g); FC.stats[g]++;
+  const gb = $(`#grade [data-g="${g}"]`); if (gb) fxStamp(gb, g >= 3);
   if (g === 1) FC.deck.push(id);
   FC.i++; drawCard();
 }
@@ -359,6 +493,7 @@ VIEWS.quiz = () => {
         const o = q.opts[+b.dataset.k], ok = o.id === q.w.id;
         $$('.opt').forEach((x, k) => { if (q.opts[k].id === q.w.id) x.classList.add('ok'); });
         if (ok) { score++; wordCorrect(q.w.id); } else { b.classList.add('bad'); addWordMistake(q.w.id); }
+        fxStamp(b, ok);
         $('#qFb').innerHTML = `<div class="result ${ok ? 'ok' : 'bad'}"><b class="zh">${esc(q.w.hanzi)}</b> ${esc(q.w.pinyin)} — ${esc(tr(q.w, 'meaning'))}${hv(q.w) ? ` · <i>${esc(hv(q.w))}</i>` : ''}</div><div style="text-align:right;margin-top:12px"><button class="btn primary" id="qNext">Câu tiếp →</button></div>`;
         $('#qNext').onclick = () => { i++; draw(); }; speak(q.w.hanzi);
       });
@@ -396,6 +531,7 @@ function wOrder() {
       $('#oCheck').onclick = () => {
         const user = ans.map(a => a.c).join(''), right = chunks.join(''); const ok = user === right;
         if (ok) { score++; sentCorrect('o:' + s.id); } else addSentMistake('o:' + s.id, { kind: 'Sắp xếp câu', zh: right, mean: tr(s, ''), user });
+        fxStamp($('#ans'), ok);
         $('#oFb').innerHTML = `<div class="result ${ok ? 'ok' : 'bad'}">${ok ? '✓ Chính xác!' : '✗ Chưa đúng. Đáp án:'} <div class="big-zh">${esc(right)}</div><div>${esc(tr(s, ''))}</div></div><div style="text-align:right;margin-top:10px"><button class="btn primary" id="oNext">Câu tiếp →</button></div>`;
         $('#oCheck').disabled = true; $('#oNext').onclick = () => { i++; draw(); }; logToday('sentences');
       };
@@ -544,6 +680,7 @@ function readOne(id) {
       if (box.dataset.done) return; box.dataset.done = 1; answered++;
       const j = +b.dataset.j, ok = 'ABCD'[j] === q.answer; if (ok) right++;
       $$('.opt', box).forEach((x, k) => { if ('ABCD'[k] === q.answer) x.classList.add('ok'); }); if (!ok) b.classList.add('bad');
+      fxStamp(b, ok);
       if (!ok) addSentMistake('r:' + r.id + ':' + box.dataset.q, { kind: 'Đọc hiểu', zh: q.q + ' → ' + q.answer + '. ' + q.options['ABCD'.indexOf(q.answer)], vi: q.explain, user: 'ABCD'[j] });
       $('.fb', box).innerHTML = q.explain ? `<div class="result ${ok ? 'ok' : 'bad'}" style="margin-top:4px">${esc(q.explain)}</div>` : '';
       if (answered === r.questions.length) { S.done.reading[r.id] = right; save(); logToday('readings'); $('#rScore').innerHTML = `<div class="result ok"><b>Kết quả: ${right}/${answered}</b></div>`; }
@@ -621,5 +758,6 @@ setInterval(checkForUpdate, 120000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
 
 $('#sideFoot').innerHTML = `Dữ liệu cập nhật: ${esc(D.meta.built)}<br>${D.vocab.length} từ · ${D.lessons.length} bài`;
+$('#footInfo').textContent = `新HSK教程4 · ${D.lessons.length} bài · ${D.vocab.length} từ · cập nhật ${D.meta.built}`;
 route();
 })();

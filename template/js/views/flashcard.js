@@ -71,7 +71,7 @@ function drawCard() {
       <div class="muted" style="font-size:13px">Phím tắt: <span class="kbd">Space</span> lật · <span class="kbd">1</span>–<span class="kbd">4</span> chấm · <span class="kbd">S</span> phát âm<br><br>Chọn <b>Quên</b>: thẻ quay lại cuối phiên và vào sổ lỗi. Từ trong sổ lỗi được gỡ khi bạn nhớ đúng 3 lần liên tiếp.</div>
     </div>
   </div>`;
-  const flip = () => { if (FC.flipped) return; FC.flipped = true; $('#fc').classList.add('flip'); $('#grade').style.visibility = 'visible'; if (S.opt.autoSpeak) speak(w.hanzi); };
+  const flip = () => { if (FC.flipped) return; FC.flipped = true; $('#fc').classList.add('flip'); fxSplash($('.fc-stage')); $('#grade').style.visibility = 'visible'; if (S.opt.autoSpeak) speak(w.hanzi); };
   $('#fc').onclick = flip;
   $('#fcSay').onclick = () => speak(w.hanzi);
   $('#grade').onclick = e => { const b = e.target.closest('button'); if (b) doGrade(+b.dataset.g); };
@@ -80,6 +80,7 @@ function drawCard() {
 function doGrade(g) {
   if (!FC || !FC.flipped) return;
   const id = FC.deck[FC.i]; grade(id, g); FC.stats[g]++;
+  const gb = $(`#grade [data-g="${g}"]`); if (gb) fxStamp(gb, g >= 3);
   if (g === 1) FC.deck.push(id);
   FC.i++; drawCard();
 }

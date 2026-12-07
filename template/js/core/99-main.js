@@ -21,4 +21,5 @@ setInterval(checkForUpdate, 120000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForUpdate(); });
 
 $('#sideFoot').innerHTML = `Dữ liệu cập nhật: ${esc(D.meta.built)}<br>${D.vocab.length} từ · ${D.lessons.length} bài`;
+$('#footInfo').textContent = `新HSK教程4 · ${D.lessons.length} bài · ${D.vocab.length} từ · cập nhật ${D.meta.built}`;
 route();

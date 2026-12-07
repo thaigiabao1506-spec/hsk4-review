@@ -4,7 +4,7 @@
 
 #' Thứ tự nối các tệp JS (core trước, views sau, main cuối cùng)
 JS_ORDER <- c(
-  "core/00-utils.js", "core/01-state.js", "core/02-srs.js", "core/03-shell.js", "core/04-prompts.js",
+  "core/00-utils.js", "core/01-state.js", "core/02-srs.js", "core/03-shell.js", "core/04-prompts.js", "core/05-fx.js",
   "views/home.js", "views/flashcard.js", "views/quiz.js", "views/writing.js",
   "views/reading.js", "views/grammar.js", "views/mistakes.js", "views/settings.js",
   "core/99-main.js"
@@ -118,6 +118,10 @@ build_site <- function(repo_url = NULL) {
   write_utf8(c("/* HSK4 Ôn luyện — tệp sinh tự động từ template/js bởi R/build.R. Đừng sửa trực tiếp. */",
                "(function () {", "'use strict';", js, "})();"), file.path(out, "app.js"))
   file.copy(p("template", "style.css"), file.path(out, "style.css"), overwrite = TRUE)
+  # đồ hoạ SVG (núi, mây, nét bút) → docs/assets/img
+  dir.create(file.path(out, "img"), showWarnings = FALSE)
+  imgs <- list.files(p("template", "img"), full.names = TRUE)
+  file.copy(imgs, file.path(out, "img"), overwrite = TRUE)
 
   html <- readLines(p("template", "index.html"), encoding = "UTF-8", warn = FALSE)
   write_utf8(gsub("{{VERSION}}", version, html, fixed = TRUE), p("docs", "index.html"))

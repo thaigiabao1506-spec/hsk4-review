@@ -65,6 +65,7 @@ function readOne(id) {
       if (box.dataset.done) return; box.dataset.done = 1; answered++;
       const j = +b.dataset.j, ok = 'ABCD'[j] === q.answer; if (ok) right++;
       $$('.opt', box).forEach((x, k) => { if ('ABCD'[k] === q.answer) x.classList.add('ok'); }); if (!ok) b.classList.add('bad');
+      fxStamp(b, ok);
       if (!ok) addSentMistake('r:' + r.id + ':' + box.dataset.q, { kind: 'Đọc hiểu', zh: q.q + ' → ' + q.answer + '. ' + q.options['ABCD'.indexOf(q.answer)], vi: q.explain, user: 'ABCD'[j] });
       $('.fb', box).innerHTML = q.explain ? `<div class="result ${ok ? 'ok' : 'bad'}" style="margin-top:4px">${esc(q.explain)}</div>` : '';
       if (answered === r.questions.length) { S.done.reading[r.id] = right; save(); logToday('readings'); $('#rScore').innerHTML = `<div class="result ok"><b>Kết quả: ${right}/${answered}</b></div>`; }

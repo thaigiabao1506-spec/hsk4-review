@@ -30,6 +30,7 @@ VIEWS.quiz = () => {
         const o = q.opts[+b.dataset.k], ok = o.id === q.w.id;
         $$('.opt').forEach((x, k) => { if (q.opts[k].id === q.w.id) x.classList.add('ok'); });
         if (ok) { score++; wordCorrect(q.w.id); } else { b.classList.add('bad'); addWordMistake(q.w.id); }
+        fxStamp(b, ok);
         $('#qFb').innerHTML = `<div class="result ${ok ? 'ok' : 'bad'}"><b class="zh">${esc(q.w.hanzi)}</b> ${esc(q.w.pinyin)} — ${esc(tr(q.w, 'meaning'))}${hv(q.w) ? ` · <i>${esc(hv(q.w))}</i>` : ''}</div><div style="text-align:right;margin-top:12px"><button class="btn primary" id="qNext">Câu tiếp →</button></div>`;
         $('#qNext').onclick = () => { i++; draw(); }; speak(q.w.hanzi);
       });

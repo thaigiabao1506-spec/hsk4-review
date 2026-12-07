@@ -60,9 +60,10 @@ hsk-review/
 │   └── writing_prompts.csv  đề viết: prompt_en, prompt_vi (words cách nhau bằng ;)
 ├── template/                ← GIAO DIỆN
 │   ├── index.html           trình nạp: luôn lấy phiên bản mới nhất
-│   ├── style.css
+│   ├── style.css            giao diện 千里江山图 + thuỷ mặc
+│   ├── img/                 đồ hoạ SVG: núi nhiều lớp, sông, mây, nét bút
 │   └── js/
-│       ├── core/            00-utils · 01-state · 02-srs · 03-shell · 04-prompts · 99-main
+│       ├── core/            00-utils · 01-state · 02-srs · 03-shell · 04-prompts · 05-fx · 99-main
 │       └── views/           home · flashcard · quiz · writing · reading · grammar · mistakes · settings
 └── docs/                    website đã sinh (đừng sửa tay)
 ```
