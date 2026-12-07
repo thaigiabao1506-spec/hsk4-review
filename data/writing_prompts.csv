@@ -1,41 +1,41 @@
-id,lessons,type,prompt_zh,prompt_vi,min_chars,words
-w01a,1,doan_van,请介绍你选择专业的原因和你将来的打算。,Giới thiệu lý do chọn chuyên ngành và dự định tương lai.,80,专业;将来;一方面;另一方面;要是
-w01b,1,email,给大学国际学生办公室写一封邮件，询问申请奖学金需要什么材料。,Viết email cho văn phòng sinh viên quốc tế hỏi hồ sơ xin học bổng.,80,申请;奖学金;材料;通知;任何
-w02a,2,doan_van,介绍你现在住的房子：位置、房租、周围环境，你满意吗？,"Giới thiệu căn nhà bạn đang ở: vị trí, tiền thuê, xung quanh; bạn có hài lòng không?",80,位置;房租;周围;不过;由于
-w02b,2,doan_van,如果你是房东，你会对租房的人提出哪些要求？,"Nếu bạn là chủ nhà, bạn sẽ đưa ra yêu cầu gì với người thuê?",80,房东;收拾;就是了;并;入住
-w03a,3,doan_van,手机支付给生活带来了哪些方便和问题？,Thanh toán bằng điện thoại mang lại tiện lợi và vấn đề gì?,100,扫码;支付;不仅;甚至;是……就是
-w03b,3,doan_van,写一次你网购的经历。,Kể một lần mua sắm online của bạn.,80,网购;下载;货;于是;快递
-w04a,4,doan_van,写一次你帮助别人或者别人帮助你的经历。,Kể một lần bạn giúp người khác hoặc được giúp.,100,感谢;既……又……;再说;来不及;互相
-w04b,4,doan_van,介绍你们城市的公共交通。,Giới thiệu giao thông công cộng ở thành phố bạn.,80,乘客;方式;距离;堵车;速度
-w05a,5,doan_van,介绍一道你家乡的菜，说说它的味道和吃法。,Giới thiệu một món ăn quê bạn: vị và cách ăn.,100,味道;辣;至少;够;等
-w05b,5,doan_van,和朋友吃饭时，你们一般谁付钱？谈谈你的看法。,"Đi ăn với bạn, thường ai trả tiền? Nêu quan điểm.",80,各付各的;聚餐;尊重;主人;普通
-w06a,6,doan_van,写一次你或你的朋友去医院看病的经历。,Kể một lần bạn/bạn bè đi khám bệnh.,100,挂号;厉害;陪;打针;好
-w06b,6,doan_van,你平时怎样保持身体健康？,Bạn thường giữ sức khỏe thế nào?,80,偶尔;熬夜;有效;厉害;情况
-w07a,7,doan_van,介绍你的第一份工作或实习，你从中学到了什么？,"Giới thiệu công việc/thực tập đầu tiên, bạn học được gì?",100,经验;积累;在……方面;既然;使
-w07b,7,doan_van,一个好员工应该有哪些能力？举例说明。,Một nhân viên giỏi cần năng lực gì? Nêu ví dụ.,100,能力;细心;拿……来说;任务;负责
-w08a,8,doan_van,你怎样平衡学习、工作和生活？,"Bạn cân bằng học tập, công việc và cuộc sống thế nào?",100,不管;否则;放松;加班;压力
-w08b,8,doan_van,介绍一个你喜欢的旅游景点。,Giới thiệu một điểm du lịch bạn thích.,100,景点;有山有水;跟……相比;值得;风景
-w09a,9,doan_van,写一写你最好的朋友。你们是怎么认识的？,Viết về người bạn thân nhất. Hai bạn quen nhau thế nào?,100,友情;尽管;从来;理解;从此
-w09b,9,doan_van,你认为真正的爱情或友情最需要什么？,Theo bạn tình yêu/tình bạn thật sự cần nhất điều gì?,100,耐心;支持;互相;不……也……;感情
-w10a,10,doan_van,比较你们国家南方和北方的气候和生活。,So sánh khí hậu và cuộc sống miền Nam – Bắc nước bạn.,120,气候;温度;而;暖和;有的是
-w10b,10,doan_van,自然环境与人们的生活密切相关。请写一写保护环境的重要性和具体做法。（课本写作题）,Đề SGK: tầm quan trọng của bảo vệ môi trường và việc làm cụ thể.,120,环保;节约;浪费;垃圾;分类
-w11a,11,doan_van,你觉得线上学习和线下学习哪个更好？为什么？,Học trực tuyến hay trực tiếp tốt hơn? Vì sao?,120,线上;线下;即使;不是……而是;就是说
-w11b,11,doan_van,介绍一个你正在坚持的学习习惯。,Giới thiệu một thói quen học tập bạn đang duy trì.,100,养成;自学;继续;就是……也……;目的
-w12a,12,doan_van,写一写你的父亲或母亲。,Viết về bố hoặc mẹ bạn.,120,父亲;母亲;不怎么;不是不;无论
-w12b,12,doan_van,年轻人和父母有不同看法时，应该怎么办？,Khi người trẻ và cha mẹ bất đồng nên làm gì?,120,理解;脾气;批评;商量;为了……而……
-w13a,13,doan_van,介绍你们国家最重要的一个传统节日。,Giới thiệu một lễ tết truyền thống quan trọng nhất nước bạn.,120,传统;团圆;大约;左右;作为
-w13b,13,doan_van,写一个你最难忘的节日。,Viết về ngày lễ đáng nhớ nhất của bạn.,100,怎么也;一天比一天;回忆;庆祝;热闹
-w14a,14,doan_van,你是怎样购物的？谈谈“合适才买”。,"Bạn mua sắm thế nào? Bàn về ""hợp mới mua"".",120,首先;然后;究竟;加上;对于
-w14b,14,doan_van,促销活动对顾客有什么好处和坏处？,Khuyến mãi có lợi và hại gì với khách hàng?,120,促销;打折;顾客;质量;价钱
-w15a,15,doan_van,写一封求职邮件，介绍你自己和你的优点。,Viết email xin việc giới thiệu bản thân và ưu điểm.,120,应聘;简历;经历;优秀;能够
-w15b,15,doan_van,你理想的职业是什么？为什么？,Nghề nghiệp lý tưởng của bạn là gì? Vì sao?,100,职业;招聘;不如;由;再也不
-w16a,16,doan_van,写一次“计划赶不上变化”的经历，你是怎么处理的？,"Kể một lần ""kế hoạch không theo kịp thay đổi"", bạn xử lý ra sao?",120,计划;取消;推迟;却;说不定
-w16b,16,doan_van,做计划重要还是灵活重要？谈谈你的看法。,Lập kế hoạch hay linh hoạt quan trọng hơn?,120,灵活;调整;并且;把;冷静
-w17a,17,doan_van,介绍你最喜欢的运动，它给你带来了什么？,"Giới thiệu môn thể thao bạn thích nhất, nó mang lại gì?",120,健身;训练;教练;表扬;连……都……
-w17b,17,doan_van,为了健康，你有什么好习惯？,Bạn có thói quen tốt nào vì sức khỏe?,100,坚持;体重;好处;一A一B;受伤
-w18a,18,doan_van,科技给你的生活带来了哪些改变？,Công nghệ đã thay đổi cuộc sống bạn thế nào?,120,科技;共享单车;到底;然而;互联网
-w18b,18,doan_van,你觉得短视频对年轻人有什么影响？,Video ngắn ảnh hưởng gì đến người trẻ?,120,短视频;获取;信息;让;大大
-w19a,19,doan_van,介绍一部你喜欢的作品（书、电影、话剧或歌曲）。,"Giới thiệu một tác phẩm bạn thích (sách, phim, kịch, bài hát).",120,作品;作家;观众;把……V了三遍;不是……就是……
-w19b,19,doan_van,介绍一位你喜欢的演员、歌手或作家。,"Giới thiệu một diễn viên, ca sĩ hoặc nhà văn bạn thích.",120,演员;歌手;艺术;自信;获奖
-w20a,20,doan_van,远距离旅行一般都要做好详细的计划。请写一份旅行前的提醒清单，并说明原因。（课本写作题）,Đề SGK: viết danh sách lưu ý trước chuyến đi xa và lý do.,140,安检;值机;证件;提前;否则
-w20b,20,doan_van,“读万卷书，行万里路”，你同意吗？,"""Đọc vạn quyển sách, đi vạn dặm đường"" – bạn có đồng ý không?",140,难道;旅行;小说;读者;特点
+id,lessons,type,prompt_zh,prompt_en,prompt_vi,min_chars,words
+w01a,1,doan_van,请介绍你选择专业的原因和你将来的打算。,Explain why you chose your major and what you plan to do in the future.,Giới thiệu lý do chọn chuyên ngành và dự định tương lai.,80,专业;将来;一方面;另一方面;要是
+w01b,1,email,给大学国际学生办公室写一封邮件，询问申请奖学金需要什么材料。,Write an email to the university's international student office asking what documents are needed to apply for a scholarship.,Viết email cho văn phòng sinh viên quốc tế hỏi hồ sơ xin học bổng.,80,申请;奖学金;材料;通知;任何
+w02a,2,doan_van,介绍你现在住的房子：位置、房租、周围环境，你满意吗？,"Describe where you live now: location, rent, surroundings. Are you satisfied?","Giới thiệu căn nhà bạn đang ở: vị trí, tiền thuê, xung quanh; bạn có hài lòng không?",80,位置;房租;周围;不过;由于
+w02b,2,doan_van,如果你是房东，你会对租房的人提出哪些要求？,"If you were a landlord, what requirements would you have for tenants?","Nếu bạn là chủ nhà, bạn sẽ đưa ra yêu cầu gì với người thuê?",80,房东;收拾;就是了;并;入住
+w03a,3,doan_van,手机支付给生活带来了哪些方便和问题？,What conveniences and problems has mobile payment brought to life?,Thanh toán bằng điện thoại mang lại tiện lợi và vấn đề gì?,100,扫码;支付;不仅;甚至;是……就是
+w03b,3,doan_van,写一次你网购的经历。,Write about an online shopping experience you've had.,Kể một lần mua sắm online của bạn.,80,网购;下载;货;于是;快递
+w04a,4,doan_van,写一次你帮助别人或者别人帮助你的经历。,Write about a time you helped someone or someone helped you.,Kể một lần bạn giúp người khác hoặc được giúp.,100,感谢;既……又……;再说;来不及;互相
+w04b,4,doan_van,介绍你们城市的公共交通。,Describe public transport in your city.,Giới thiệu giao thông công cộng ở thành phố bạn.,80,乘客;方式;距离;堵车;速度
+w05a,5,doan_van,介绍一道你家乡的菜，说说它的味道和吃法。,Introduce a dish from your hometown: its taste and how it's eaten.,Giới thiệu một món ăn quê bạn: vị và cách ăn.,100,味道;辣;至少;够;等
+w05b,5,doan_van,和朋友吃饭时，你们一般谁付钱？谈谈你的看法。,"When eating out with friends, who usually pays? Share your view.","Đi ăn với bạn, thường ai trả tiền? Nêu quan điểm.",80,各付各的;聚餐;尊重;主人;普通
+w06a,6,doan_van,写一次你或你的朋友去医院看病的经历。,Write about a time you or a friend went to see a doctor.,Kể một lần bạn/bạn bè đi khám bệnh.,100,挂号;厉害;陪;打针;好
+w06b,6,doan_van,你平时怎样保持身体健康？,How do you usually stay healthy?,Bạn thường giữ sức khỏe thế nào?,80,偶尔;熬夜;有效;厉害;情况
+w07a,7,doan_van,介绍你的第一份工作或实习，你从中学到了什么？,Describe your first job or internship. What did you learn from it?,"Giới thiệu công việc/thực tập đầu tiên, bạn học được gì?",100,经验;积累;在……方面;既然;使
+w07b,7,doan_van,一个好员工应该有哪些能力？举例说明。,What abilities should a good employee have? Give examples.,Một nhân viên giỏi cần năng lực gì? Nêu ví dụ.,100,能力;细心;拿……来说;任务;负责
+w08a,8,doan_van,你怎样平衡学习、工作和生活？,"How do you balance study, work and life?","Bạn cân bằng học tập, công việc và cuộc sống thế nào?",100,不管;否则;放松;加班;压力
+w08b,8,doan_van,介绍一个你喜欢的旅游景点。,Introduce a tourist attraction you like.,Giới thiệu một điểm du lịch bạn thích.,100,景点;有山有水;跟……相比;值得;风景
+w09a,9,doan_van,写一写你最好的朋友。你们是怎么认识的？,Write about your best friend. How did you meet?,Viết về người bạn thân nhất. Hai bạn quen nhau thế nào?,100,友情;尽管;从来;理解;从此
+w09b,9,doan_van,你认为真正的爱情或友情最需要什么？,What do you think true love or friendship needs most?,Theo bạn tình yêu/tình bạn thật sự cần nhất điều gì?,100,耐心;支持;互相;不……也……;感情
+w10a,10,doan_van,比较你们国家南方和北方的气候和生活。,Compare the climate and life in the south and north of your country.,So sánh khí hậu và cuộc sống miền Nam – Bắc nước bạn.,120,气候;温度;而;暖和;有的是
+w10b,10,doan_van,自然环境与人们的生活密切相关。请写一写保护环境的重要性和具体做法。（课本写作题）,The natural environment is closely related to our lives. Write about why protecting the environment matters and what we can do. (textbook prompt),Đề SGK: tầm quan trọng của bảo vệ môi trường và việc làm cụ thể.,120,环保;节约;浪费;垃圾;分类
+w11a,11,doan_van,你觉得线上学习和线下学习哪个更好？为什么？,Is online or in-person learning better? Why?,Học trực tuyến hay trực tiếp tốt hơn? Vì sao?,120,线上;线下;即使;不是……而是;就是说
+w11b,11,doan_van,介绍一个你正在坚持的学习习惯。,Describe a study habit you're keeping up.,Giới thiệu một thói quen học tập bạn đang duy trì.,100,养成;自学;继续;就是……也……;目的
+w12a,12,doan_van,写一写你的父亲或母亲。,Write about your father or mother.,Viết về bố hoặc mẹ bạn.,120,父亲;母亲;不怎么;不是不;无论
+w12b,12,doan_van,年轻人和父母有不同看法时，应该怎么办？,What should young people do when they disagree with their parents?,Khi người trẻ và cha mẹ bất đồng nên làm gì?,120,理解;脾气;批评;商量;为了……而……
+w13a,13,doan_van,介绍你们国家最重要的一个传统节日。,Introduce the most important traditional festival in your country.,Giới thiệu một lễ tết truyền thống quan trọng nhất nước bạn.,120,传统;团圆;大约;左右;作为
+w13b,13,doan_van,写一个你最难忘的节日。,Write about your most memorable holiday.,Viết về ngày lễ đáng nhớ nhất của bạn.,100,怎么也;一天比一天;回忆;庆祝;热闹
+w14a,14,doan_van,你是怎样购物的？谈谈“合适才买”。,"How do you shop? Discuss ""buy only what suits you"".","Bạn mua sắm thế nào? Bàn về ""hợp mới mua"".",120,首先;然后;究竟;加上;对于
+w14b,14,doan_van,促销活动对顾客有什么好处和坏处？,What are the pros and cons of sales promotions for customers?,Khuyến mãi có lợi và hại gì với khách hàng?,120,促销;打折;顾客;质量;价钱
+w15a,15,doan_van,写一封求职邮件，介绍你自己和你的优点。,Write a job application email introducing yourself and your strengths.,Viết email xin việc giới thiệu bản thân và ưu điểm.,120,应聘;简历;经历;优秀;能够
+w15b,15,doan_van,你理想的职业是什么？为什么？,What is your ideal career? Why?,Nghề nghiệp lý tưởng của bạn là gì? Vì sao?,100,职业;招聘;不如;由;再也不
+w16a,16,doan_van,写一次“计划赶不上变化”的经历，你是怎么处理的？,Write about a time your plans couldn't keep up with changes. How did you handle it?,"Kể một lần ""kế hoạch không theo kịp thay đổi"", bạn xử lý ra sao?",120,计划;取消;推迟;却;说不定
+w16b,16,doan_van,做计划重要还是灵活重要？谈谈你的看法。,Which matters more: making plans or being flexible? Share your view.,Lập kế hoạch hay linh hoạt quan trọng hơn?,120,灵活;调整;并且;把;冷静
+w17a,17,doan_van,介绍你最喜欢的运动，它给你带来了什么？,Introduce your favorite sport. What has it given you?,"Giới thiệu môn thể thao bạn thích nhất, nó mang lại gì?",120,健身;训练;教练;表扬;连……都……
+w17b,17,doan_van,为了健康，你有什么好习惯？,What healthy habits do you have?,Bạn có thói quen tốt nào vì sức khỏe?,100,坚持;体重;好处;一A一B;受伤
+w18a,18,doan_van,科技给你的生活带来了哪些改变？,How has technology changed your life?,Công nghệ đã thay đổi cuộc sống bạn thế nào?,120,科技;共享单车;到底;然而;互联网
+w18b,18,doan_van,你觉得短视频对年轻人有什么影响？,How do you think short videos affect young people?,Video ngắn ảnh hưởng gì đến người trẻ?,120,短视频;获取;信息;让;大大
+w19a,19,doan_van,介绍一部你喜欢的作品（书、电影、话剧或歌曲）。,"Introduce a work you like (a book, film, play or song).","Giới thiệu một tác phẩm bạn thích (sách, phim, kịch, bài hát).",120,作品;作家;观众;把……V了三遍;不是……就是……
+w19b,19,doan_van,介绍一位你喜欢的演员、歌手或作家。,"Introduce an actor, singer or writer you like.","Giới thiệu một diễn viên, ca sĩ hoặc nhà văn bạn thích.",120,演员;歌手;艺术;自信;获奖
+w20a,20,doan_van,远距离旅行一般都要做好详细的计划。请写一份旅行前的提醒清单，并说明原因。（课本写作题）,Long-distance trips need careful planning. Write a pre-trip checklist and explain why each item matters. (textbook prompt),Đề SGK: viết danh sách lưu ý trước chuyến đi xa và lý do.,140,安检;值机;证件;提前;否则
+w20b,20,doan_van,“读万卷书，行万里路”，你同意吗？,"""Read ten thousand books, travel ten thousand miles"" — do you agree?","""Đọc vạn quyển sách, đi vạn dặm đường"" – bạn có đồng ý không?",140,难道;旅行;小说;读者;特点

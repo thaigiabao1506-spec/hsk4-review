@@ -9,7 +9,7 @@ const LESSON = Object.fromEntries(D.lessons.map(l => [l.lesson, l]));
 const DEFAULT = {
   sel: [1], srs: {}, mistakes: { words: {}, sentences: {} }, done: { reading: {}, grammar: {} },
   custom: { readings: [] }, drafts: {}, log: {},
-  opt: { newPerDay: 20, dir: 'zh', beyond: true, tts: true, autoSpeak: false }
+  opt: { newPerDay: 20, dir: 'zh', beyond: true, tts: true, autoSpeak: false, lang: 'en', hanviet: true }
 };
 let S;
 try { S = Object.assign({}, DEFAULT, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { S = JSON.parse(JSON.stringify(DEFAULT)); }
@@ -34,3 +34,18 @@ const selLabel = () => {
   for (let i = 1; i <= s.length; i++) { if (s[i] === pv + 1) { pv = s[i]; continue; } parts.push(st === pv ? `${st}` : `${st}–${pv}`); st = pv = s[i]; }
   return 'Bài ' + parts.join(', ');
 };
+
+/* --- ngôn ngữ nghĩa: 'en' (mặc định), 'vi', 'both' ---
+ * Dữ liệu có cặp cột <base>_en / <base>_vi (câu luyện: en / vi).
+ * tr(obj, 'meaning') → nghĩa theo ngôn ngữ đang chọn. */
+const LANG_LABEL = { en: 'Anh', vi: 'Việt', both: 'Anh + Việt' };
+function tr(o, base) {
+  if (!o) return '';
+  const k = l => base ? `${base}_${l}` : l;
+  const en = o[k('en')] || '', vi = o[k('vi')] || '';
+  if (S.opt.lang === 'vi') return vi || en;
+  if (S.opt.lang === 'both') return en && vi ? `${en} · ${vi}` : (en || vi);
+  return en || vi;
+}
+const langName = () => S.opt.lang === 'vi' ? 'tiếng Việt' : 'tiếng Anh';
+const hv = w => S.opt.hanviet && w.hanviet ? w.hanviet : '';

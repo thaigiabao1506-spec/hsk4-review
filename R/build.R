@@ -39,14 +39,15 @@ read_data <- function() {
 validate_data <- function(d) {
   errs <- character(0)
   add  <- function(...) errs <<- c(errs, paste0(...))
+  # cột bắt buộc (nghĩa tiếng Anh là chính); cột *_vi là tuỳ chọn
   schema <- list(
-    lessons   = c("lesson","book","title_zh","title_vi","topic_vi"),
-    vocab     = c("id","hanzi","pinyin","lessons","beyond","meaning_vi","hanviet"),
-    grammar   = c("lesson","no","pattern","explain_vi","example_zh","example_vi"),
-    sentences = c("id","lessons","zh_chunks","vi"),
+    lessons   = c("lesson","book","title_zh","title_en","topic_en"),
+    vocab     = c("id","hanzi","pinyin","lessons","beyond","meaning_en"),
+    grammar   = c("lesson","no","pattern","explain_en","example_zh","example_en"),
+    sentences = c("id","lessons","zh_chunks","en"),
     readings  = c("id","lessons","title","text"),
     questions = c("reading_id","no","question","a","b","c","d","answer","explain"),
-    writing   = c("id","lessons","type","prompt_zh","prompt_vi","min_chars","words"))
+    writing   = c("id","lessons","type","prompt_zh","prompt_en","min_chars","words"))
   for (n in names(schema)) {
     miss <- setdiff(schema[[n]], names(d[[n]]))
     if (length(miss)) add(n, ": thiếu cột ", paste(miss, collapse = ", "))
@@ -70,8 +71,14 @@ validate_data <- function(d) {
   invisible(TRUE)
 }
 
+#' Cột tuỳ chọn: thêm cột rỗng nếu thiếu để website không lỗi
+OPTIONAL <- list(lessons = c("title_vi","topic_vi"), vocab = c("meaning_vi","hanviet"),
+                 grammar = c("explain_vi","example_vi"), sentences = "vi",
+                 readings = c("title_en","text_en"), writing = "prompt_vi")
+
 #' Chuyển dữ liệu sang cấu trúc JSON cho website
 shape_data <- function(d, meta) {
+  for (n in names(OPTIONAL)) for (col in setdiff(OPTIONAL[[n]], names(d[[n]]))) d[[n]][[col]] <- ""
   d$vocab$lessons     <- split_int(d$vocab$lessons)
   d$vocab$beyond      <- as.integer(d$vocab$beyond) == 1L
   d$sentences$lessons <- split_int(d$sentences$lessons)

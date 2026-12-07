@@ -50,13 +50,14 @@ hsk-review/
 │   ├── build.R              đọc & kiểm tra CSV, sinh docs/
 │   └── github.R             token, tạo kho, đẩy code, bật & chờ Pages
 ├── data/                    ← NỘI DUNG
-│   ├── lessons.csv          20 bài: tên, chủ đề
-│   ├── vocab.csv            từ vựng (lessons: 3;5 · beyond: 1 = từ vượt cấp *)
-│   ├── grammar.csv          80 điểm ngữ pháp
-│   ├── sentences.csv        câu luyện (zh_chunks chia cụm bằng "/")
-│   ├── readings.csv         bài đọc
+│   ├── lessons.csv          20 bài: tên, chủ đề (title_en/topic_en, kèm _vi)
+│   ├── vocab.csv            từ vựng: meaning_en (chính), meaning_vi, hanviet
+│   │                        (lessons: 3;5 · beyond: 1 = từ vượt cấp *)
+│   ├── grammar.csv          80 điểm ngữ pháp (explain_en, example_en, kèm _vi)
+│   ├── sentences.csv        câu luyện: zh_chunks chia cụm bằng "/", en, vi
+│   ├── readings.csv         bài đọc + bản dịch (title_en, text_en)
 │   ├── reading_questions.csv câu hỏi (answer = A/B/C/D)
-│   └── writing_prompts.csv  đề viết (words cách nhau bằng ;)
+│   └── writing_prompts.csv  đề viết: prompt_en, prompt_vi (words cách nhau bằng ;)
 ├── template/                ← GIAO DIỆN
 │   ├── index.html           trình nạp: luôn lấy phiên bản mới nhất
 │   ├── style.css
@@ -67,6 +68,10 @@ hsk-review/
 ```
 
 `R/build.R` nối các tệp trong `template/js` theo thứ tự `JS_ORDER` thành `docs/assets/app.js`. Thêm màn hình mới = thêm tệp vào `views/`, đăng ký `VIEWS.<tên>`, thêm vào `ROUTES` (core/03-shell.js) và `JS_ORDER`.
+
+## Ngôn ngữ
+
+Mặc định học **Trung – Anh**. Nút **Nghĩa: EN** trên thanh trên cùng (hoặc Cài đặt) chuyển giữa English, English + Tiếng Việt và Tiếng Việt. Cột `_en` là bắt buộc, cột `_vi` là tuỳ chọn.
 
 ## Tiến độ học
 

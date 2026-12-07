@@ -42,7 +42,7 @@ function drawCard() {
   }
   const w = VOCAB_BY_ID[FC.deck[FC.i]]; const dir = S.opt.dir; const st = srsOf(w.id);
   const front = dir === 'zh' ? `<div class="fc-han ${w.hanzi.length > 3 ? 'long' : ''}">${esc(w.hanzi)}</div>`
-    : dir === 'vi' ? `<div class="fc-mean" style="font-size:26px">${esc(w.meaning_vi)}</div><div class="fc-hv">${esc(w.hanviet)}</div>`
+    : dir === 'vi' ? `<div class="fc-mean" style="font-size:26px">${esc(tr(w, 'meaning'))}</div>${hv(w) ? `<div class="fc-hv">${esc(hv(w))}</div>` : ''}`
       : `<div class="fc-py" style="font-size:34px">${esc(w.pinyin)}</div>`;
   const ex = D.sentences.find(s => s.zh_chunks.replace(/\//g, '').includes(w.hanzi) && s.lessons.some(l => w.lessons.includes(l)));
   area.innerHTML = `
@@ -52,7 +52,7 @@ function drawCard() {
         <div class="fc-face front"><div class="corner"><span>Bài ${w.lessons.join(', ')}${w.beyond ? ' · vượt cấp *' : ''}</span><span>${FC.i + 1}/${FC.deck.length}</span></div>${front}<div class="fc-hint">Bấm thẻ hoặc phím <span class="kbd">Space</span> để lật</div></div>
         <div class="fc-face back"><div class="corner"><span>Bài ${w.lessons.join(', ')}</span><span>${st ? 'khoảng cách ' + st.iv + ' ngày' : 'từ mới'}</span></div>
           <div class="fc-han ${w.hanzi.length > 3 ? 'long' : ''}">${esc(w.hanzi)}</div><div class="fc-py">${esc(w.pinyin)}</div>
-          <div class="fc-mean">${esc(w.meaning_vi)}</div><div class="fc-hv">Hán Việt: ${esc(w.hanviet)}</div>
+          <div class="fc-mean">${esc(tr(w, 'meaning'))}</div>${hv(w) ? `<div class="fc-hv">Hán Việt: ${esc(hv(w))}</div>` : ''}
           ${ex ? `<div class="zh" style="margin-top:14px;font-size:15px;color:var(--ink-2)">${esc(ex.zh_chunks.replace(/\//g, ''))}</div>` : ''}
         </div>
       </div></div>

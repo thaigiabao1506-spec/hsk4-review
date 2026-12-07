@@ -1,81 +1,81 @@
-lesson,no,pattern,explain_vi,example_zh,example_vi
-1,1,任何……都/也……,"""Bất kỳ"": đứng trước danh từ, vế sau thường có 都/也.",任何问题都可以问老师。,Bất kỳ vấn đề gì cũng có thể hỏi thầy cô.
-1,2,要是……，就……,"Câu giả thiết ""nếu… thì…"", khẩu ngữ hơn 如果.",要是你申请到奖学金，就可以来中国读硕士了。,Nếu bạn xin được học bổng thì có thể sang Trung Quốc học thạc sĩ.
-1,3,随着……,"""Cùng với/theo sự…"": nêu điều kiện thay đổi dẫn đến kết quả thay đổi.",随着中国经济的发展，学中文的人越来越多。,"Cùng với sự phát triển kinh tế Trung Quốc, người học tiếng Trung ngày càng nhiều."
-1,4,一方面……，另一方面……,"""Một mặt…, mặt khác…"": nêu hai khía cạnh song song.",我来中国，一方面是为了学习，另一方面是想了解中国文化。,"Tôi đến Trung Quốc một mặt để học, mặt khác muốn tìm hiểu văn hóa Trung Quốc."
-2,1,……就是了,"Cuối câu, khẳng định ""cứ… là được"", làm câu nói nhẹ, dứt khoát.",有什么问题，你给我打电话就是了。,Có vấn đề gì bạn cứ gọi cho tôi là được.
-2,2,……，不过……,"Chuyển ý nhẹ ""…, có điều/nhưng…"".",这套房子很大，不过离公司有点儿远。,"Căn nhà này rất rộng, có điều hơi xa công ty."
-2,3,并 + 不/没,"Phó từ nhấn mạnh phủ định ""hoàn toàn không/đâu có"" (bác bỏ suy nghĩ của người khác).",房租并不贵，只是离地铁站远一点儿。,"Tiền thuê đâu có đắt, chỉ là hơi xa ga tàu điện."
-2,4,由于……,"""Do, bởi vì"", thường dùng trong văn viết, vế sau có thể dùng 所以/因此.",由于工作太忙，他一直没时间找房子。,"Do công việc quá bận, anh ấy mãi chưa có thời gian tìm nhà."
-3,1,A是A，就是/不过……,"""A thì A thật, nhưng…"": thừa nhận rồi chuyển ý.",网购方便是方便，就是有时候买到的东西不太好。,"Mua online tiện thì tiện thật, nhưng đôi khi mua phải đồ không tốt."
-3,2,不仅/不光……，还/而且……,"""Không những… mà còn…"".",用手机不仅能付款，还能叫车、订饭店。,"Dùng điện thoại không những trả tiền được mà còn gọi xe, đặt nhà hàng được."
-3,3,甚至,"""Thậm chí"": nêu trường hợp nổi bật, mức độ cao nhất.",现在很多人出门不带钱包，甚至连现金都不用了。,"Giờ nhiều người ra ngoài không mang ví, thậm chí còn không dùng tiền mặt nữa."
-3,4,……，于是……,"""…, thế là…"": hành động sau xảy ra do việc trước.",我的手机没电了，于是借朋友的手机扫码付了钱。,"Điện thoại tôi hết pin, thế là mượn điện thoại bạn quét mã trả tiền."
-4,1,V + 得了/不了,"Bổ ngữ khả năng: làm được/không làm được (vì điều kiện, sức lực, số lượng).",菜太多了，我一个人吃不了。,"Nhiều món quá, một mình tôi ăn không hết."
-4,2,再说,"""Hơn nữa, vả lại"": thêm một lý do.",今天太晚了，再说外边还下着雨，明天再去吧。,"Hôm nay muộn quá rồi, vả lại bên ngoài còn đang mưa, mai hãy đi."
-4,3,既……，又/也……,"""Vừa… vừa…"", nối hai tính chất/hành động.",坐地铁既快又便宜。,Đi tàu điện ngầm vừa nhanh vừa rẻ.
-4,4,来得及 / 来不及,"""Kịp / không kịp"" (về thời gian).",现在出发还来得及，再晚就来不及了。,"Bây giờ xuất phát vẫn kịp, muộn hơn nữa là không kịp."
-5,1,至少,"""Ít nhất"", đứng trước động từ hoặc số lượng.",这家饭馆很有名，至少要排半个小时的队。,"Quán này rất nổi tiếng, ít nhất phải xếp hàng nửa tiếng."
-5,2,够 + Adj (+ 的),"""Khá, đủ, rất"" (khẩu ngữ); hoặc ""đủ"" (động từ).",这个菜够辣的，我吃不了。,"Món này cay ghê, tôi ăn không nổi."
-5,3,各V各的,"""Ai… nấy"": mỗi người làm phần của mình.",我们今天各付各的吧。,Hôm nay mình ai trả phần người nấy nhé.
-5,4,等……(以后),"""Đợi đến khi…"" rồi mới làm việc sau.",等菜都上齐了，我们再一起吃。,Đợi món lên đủ rồi chúng ta cùng ăn.
-6,1,Adj/V + 得 + 厉害,"Bổ ngữ mức độ ""dữ dội, ghê gớm"".",他咳嗽得厉害，晚上睡不好觉。,"Anh ấy ho dữ quá, buổi tối ngủ không ngon."
-6,2,(没)有什么(好)V的,"""Có gì đâu mà phải…"", phủ nhận sự cần thiết.",我们是好朋友，有什么好客气的？,"Chúng ta là bạn thân, có gì đâu mà phải khách sáo?"
-6,3,偶尔,"""Thỉnh thoảng"" (tần suất thấp).",我平常不熬夜，偶尔工作忙才睡得晚。,"Bình thường tôi không thức khuya, thỉnh thoảng bận việc mới ngủ muộn."
-6,4,……，好……,"Vế sau dùng 好 chỉ mục đích ""để tiện…"".",你把地址发给我，我好去接你。,Bạn gửi địa chỉ cho tôi để tôi đi đón bạn.
-7,1,在……方面,"""Về mặt/phương diện…"".",在工作经验方面，他比我丰富。,"Về mặt kinh nghiệm làm việc, anh ấy phong phú hơn tôi."
-7,2,既然……，就……,"""Đã… thì…"": tiền đề đã thành sự thật, rút ra kết luận.",既然客户不满意，我们就再改一下计划吧。,Khách hàng đã không hài lòng thì chúng ta sửa lại kế hoạch nhé.
-7,3,拿……来说,"""Lấy… làm ví dụ"".",拿我来说，刚工作时什么都不懂。,"Lấy tôi làm ví dụ, lúc mới đi làm cái gì cũng không biết."
-7,4,A + 使 + B + V/Adj,"Câu kiêm ngữ ""khiến cho B…"" (văn viết hơn 让).",这次调查使我们更了解市场了。,Cuộc khảo sát này khiến chúng tôi hiểu thị trường hơn.
-8,1,不管……，都/也……,"""Bất kể…, đều…"" (vế trước có từ nghi vấn hoặc A hay B).",不管工作多忙，周末我都会去郊区走走。,"Bất kể công việc bận thế nào, cuối tuần tôi đều đi ra ngoại ô dạo."
-8,2,……，否则……,"""…, nếu không thì…"".",你得早点儿休息，否则身体会受不了的。,"Bạn phải nghỉ sớm một chút, nếu không cơ thể sẽ không chịu nổi."
-8,3,跟/与……相比,"""So với…"".",跟市区相比，郊区的空气好多了。,"So với nội thành, không khí ngoại ô tốt hơn nhiều."
-8,4,有A有B,"""Có A có B"", miêu tả sự đầy đủ, phong phú.",那里有山有水，风景美极了。,"Ở đó có núi có sông, phong cảnh đẹp vô cùng."
-9,1,不……也……,"Câu rút gọn: ""không… cũng…"" (dù không… vẫn…).",你不说我也知道你在想什么。,Bạn không nói tôi cũng biết bạn đang nghĩ gì.
-9,2,尽管……，但是/可是……,"""Mặc dù…, nhưng…"" (sự việc có thật).",尽管他们性格不同，但是感情一直很好。,Mặc dù tính cách khác nhau nhưng tình cảm họ luôn rất tốt.
-9,3,此,"""Này, đây"" (văn viết): 此时, 此外, 从此, 因此.",两人从此成了最好的朋友。,Từ đó hai người trở thành bạn thân nhất.
-9,4,从来 + 不/没(……过),"""Từ trước đến nay (không/chưa từng)"".",他从来没错过我的生日。,Anh ấy chưa bao giờ bỏ lỡ sinh nhật của tôi.
-10,1,说什么/怎么(着)也得……,"""Dù thế nào cũng phải…"".",来哈尔滨了，说什么也得去看看冰雪大世界。,Đã đến Cáp Nhĩ Tân thì dù thế nào cũng phải đi xem Thế giới Băng tuyết.
-10,2,有的是,"""Có khối, có rất nhiều"".",北方冬天有的是雪，你不用着急。,"Mùa đông phương Bắc tuyết có khối, bạn không cần vội."
-10,3,而,"Liên từ ""mà, còn"": nối hai ý đối lập hoặc nối tiếp.",南方冬天又湿又冷，而北方屋里很暖和。,"Mùa đông phương Nam vừa ẩm vừa lạnh, còn trong nhà ở phương Bắc rất ấm."
-10,4,再次,"""Một lần nữa"" (văn viết, trang trọng).",再次感谢大家对环保活动的支持！,Một lần nữa cảm ơn mọi người đã ủng hộ hoạt động bảo vệ môi trường!
-11,1,即使……，也……,"""Ngay cả khi/cho dù…, cũng…"" (giả thiết).",即使工作再忙，他也坚持每天自学一个小时。,"Cho dù công việc bận đến đâu, anh ấy vẫn kiên trì tự học mỗi ngày một tiếng."
-11,2,就是……，也……,Như 即使 nhưng khẩu ngữ hơn.,我就是不睡觉，也要把这份材料改完。,Tôi có không ngủ cũng phải sửa xong tài liệu này.
-11,3,不是……，而是……,"""Không phải…, mà là…"": phủ định A, khẳng định B.",教育的目的不是考高分，而是养成好习惯。,Mục đích giáo dục không phải là thi điểm cao mà là hình thành thói quen tốt.
-11,4,就是说,"""Tức là, nghĩa là"": giải thích lại ý trước.",这门课是线上课，就是说在家也能上。,"Môn này học trực tuyến, nghĩa là ở nhà cũng học được."
-12,1,不怎么 + V/Adj,"""Không mấy, không… lắm"".",我父亲不怎么说话，但是很关心我。,Bố tôi không hay nói chuyện nhưng rất quan tâm tôi.
-12,2,不是不 / 不能不 / 不得不,"Phủ định kép = khẳng định mạnh: ""không phải là không"", ""không thể không"", ""buộc phải"".",妈妈不是不想来，是工作太忙了。,"Mẹ không phải là không muốn đến, mà là công việc bận quá."
-12,3,无论……，都/也……,"""Bất luận…, đều…"" (giống 不管, trang trọng hơn).",无论遇到什么困难，家人都会支持你。,"Bất luận gặp khó khăn gì, gia đình đều ủng hộ bạn."
-12,4,为了……而……,"""Vì… mà…"": mục đích + hành động (văn viết).",父母为了孩子的将来而努力工作。,Cha mẹ vì tương lai của con mà làm việc chăm chỉ.
-13,1,怎么都/也 + 不/没……,"""Thế nào cũng không…"".",那天晚上的月亮，我怎么也忘不了。,Ánh trăng đêm hôm ấy tôi thế nào cũng không quên được.
-13,2,一 + M + 比 + 一 + M + Adj,"""Cái sau… hơn cái trước"", ngày càng….",日子一天比一天好了。,Cuộc sống ngày một tốt hơn.
-13,3,大约…… / ……左右,"Số ước lượng: 大约 đứng trước, 左右 đứng sau số.",春节大约在一月底或二月，放假七天左右。,"Tết khoảng cuối tháng 1 hoặc tháng 2, nghỉ khoảng 7 ngày."
-13,4,作为……,"""Với tư cách là…"".",作为家里的老大，他每年都提前回家准备年夜饭。,"Là con cả trong nhà, năm nào anh ấy cũng về sớm chuẩn bị cơm tất niên."
-14,1,究竟,"""Rốt cuộc"" (truy hỏi), dùng trong câu hỏi.",这么多牌子，你究竟想买哪个？,"Nhiều nhãn hiệu thế, rốt cuộc bạn muốn mua cái nào?"
-14,2,首先……，然后/其次……,"""Trước tiên…, sau đó/tiếp theo…"".",买东西时，首先要想想需不需要，然后再看价格。,"Khi mua đồ, trước tiên nghĩ xem có cần không, sau đó mới xem giá."
-14,3,加上,"""Cộng thêm"": bổ sung nguyên nhân.",这件外套质量好，加上正在打折，所以我买了。,"Áo khoác này chất lượng tốt, cộng thêm đang giảm giá nên tôi mua."
-14,4,对于……,"""Đối với…"": nêu đối tượng bàn đến.",对于年轻人来说，网购已经成了生活的一部分。,"Đối với người trẻ, mua sắm online đã thành một phần cuộc sống."
-15,1,再也不/没……,"""Không bao giờ… nữa"".",那次面试以后，我再也不紧张了。,"Từ lần phỏng vấn đó, tôi không bao giờ căng thẳng nữa."
-15,2,由 + người + V,"""Do (ai) làm"": nêu người chịu trách nhiệm.",第二轮面试由部门负责人来进行。,Vòng phỏng vấn thứ hai do trưởng bộ phận tiến hành.
-15,3,把 + O + V(一/了)V,Câu 把 + động từ lặp: làm thử một chút.,你把简历改一改，明天再发给我。,"Bạn sửa CV một chút, mai gửi lại cho tôi."
-15,4,A 不如 B (+ Adj),"""A không bằng B"".",我的口语不如他流利。,Khẩu ngữ của tôi không lưu loát bằng anh ấy.
-16,1,把 + O + V + 了,Câu 把 nhấn mạnh xử lý đối tượng xong.,我把航班取消了，改坐高铁。,"Tôi hủy chuyến bay rồi, đổi sang đi tàu cao tốc."
-16,2,……，并且……,"""…, và còn/đồng thời…"".",他接受了新的工作，并且很快适应了。,Anh ấy nhận công việc mới và nhanh chóng thích nghi.
-16,3,说不定,"""Biết đâu, có khi"".",别着急，说不定明天天气就好了。,"Đừng vội, biết đâu mai trời đẹp."
-16,4,却,"""Lại, thế mà lại"": chuyển ý ngoài dự đoán (đứng sau chủ ngữ).",计划得很详细，结果却全变了。,"Lên kế hoạch rất chi tiết, kết quả lại thay đổi hết."
-17,1,你V你的(吧),"""Bạn cứ… việc của bạn"": bảo người khác cứ tiếp tục, đừng để ý.",你练你的，我在旁边看看就行。,"Bạn cứ tập đi, tôi ngồi bên cạnh xem là được."
-17,2,一A一B,"Cụm bốn chữ nhịp điệu: 一来一回, 一问一答.",两个人一来一回，打了半个小时乒乓球。,"Hai người qua lại, đánh bóng bàn nửa tiếng."
-17,3,表扬/批评 + O + V…,Câu kiêm ngữ khen/chê ai vì làm gì.,教练表扬他训练很认真。,Huấn luyện viên khen anh ấy tập luyện rất chăm.
-17,4,连……也/都……，更……,"""Ngay cả… cũng…, huống chi/càng…"".",他连一公里都跑不了，更别说跑十公里了。,"Anh ấy chạy một cây số còn không nổi, nói gì đến mười cây số."
-18,1,一 + 大/小 + M,Số + tính từ + lượng từ nhấn mạnh độ lớn/nhỏ.,他点了一大碗面，还买了一小盒酸奶。,"Anh ấy gọi một bát mì to, còn mua một hộp sữa chua nhỏ."
-18,2,S + 让/叫 + người + V…,Câu bị động khẩu ngữ (thay 被).,我的共享单车让别人骑走了。,Chiếc xe đạp công cộng của tôi bị người khác đạp đi mất.
-18,3,到底,"""Rốt cuộc"" (truy hỏi, khẩu ngữ).",这个AI眼镜到底有什么用？,Cái kính AI này rốt cuộc có tác dụng gì?
-18,4,……，然而……,"""…, tuy nhiên…"" (văn viết).",科技给生活带来了方便，然而也带来了新的问题。,"Công nghệ đem lại sự tiện lợi, tuy nhiên cũng đem đến vấn đề mới."
-19,1,不是……，就是……,"""Không phải… thì là…"": một trong hai.",周末他不是去剧院看话剧，就是在家看小说。,Cuối tuần anh ấy không đi nhà hát xem kịch thì ở nhà đọc tiểu thuyết.
-19,2,V + 一M + 是一M,"""Được chừng nào hay chừng nấy"".",这本书很难，我能看懂一点儿是一点儿。,"Cuốn sách này khó, hiểu được chút nào hay chút nấy."
-19,3,把 + O + V + động lượng,Câu 把 + số lần.,我把这部话剧看了三遍。,Tôi đã xem vở kịch này ba lần.
-19,4,把 + O + V + thời lượng,Câu 把 + khoảng thời gian.,她把这首歌练了一个月。,Cô ấy luyện bài hát này cả một tháng.
-20,1,难道……(吗)？,"Câu phản vấn ""lẽ nào…?"" (nhấn mạnh ý ngược lại).",你难道不知道今天要值机吗？,Lẽ nào bạn không biết hôm nay phải làm thủ tục bay?
-20,2,Câu phản vấn với từ nghi vấn,谁/哪儿/什么/怎么 trong câu phản vấn mang nghĩa phủ định mạnh.,这么好的机会，谁不想去呢？,"Cơ hội tốt thế này, ai mà không muốn đi chứ?"
-20,3,A就A(点儿)吧,"Chấp nhận nhượng bộ: ""… thì… một chút cũng được"".",机票贵就贵点儿吧，能早点儿到就行。,"Vé máy bay đắt thì đắt chút cũng được, đến sớm là được."
-20,4,要是……，(就)……，否则……,"""Nếu… thì…, nếu không thì…"".",要是你提前到机场，就能顺利登机，否则可能错过航班。,"Nếu bạn đến sân bay sớm thì có thể lên máy bay thuận lợi, nếu không có thể lỡ chuyến."
+lesson,no,pattern,explain_en,example_zh,example_en,explain_vi,example_vi
+1,1,任何……都/也……,"""Any"": placed before a noun; the second part usually has 都/也.",任何问题都可以问老师。,Any question can be asked to the teacher.,"""Bất kỳ"": đứng trước danh từ, vế sau thường có 都/也.",Bất kỳ vấn đề gì cũng có thể hỏi thầy cô.
+1,2,要是……，就……,"Conditional ""if… then…"", more colloquial than 如果.",要是你申请到奖学金，就可以来中国读硕士了。,"If you get the scholarship, you can come to China for a master's.","Câu giả thiết ""nếu… thì…"", khẩu ngữ hơn 如果.",Nếu bạn xin được học bổng thì có thể sang Trung Quốc học thạc sĩ.
+1,3,随着……,"""Along with / as…"": a changing condition leads to a changing result.",随着中国经济的发展，学中文的人越来越多。,"As China's economy develops, more and more people learn Chinese.","""Cùng với/theo sự…"": nêu điều kiện thay đổi dẫn đến kết quả thay đổi.","Cùng với sự phát triển kinh tế Trung Quốc, người học tiếng Trung ngày càng nhiều."
+1,4,一方面……，另一方面……,"""On the one hand…, on the other hand…"": two parallel aspects.",我来中国，一方面是为了学习，另一方面是想了解中国文化。,I came to China partly to study and partly to understand Chinese culture.,"""Một mặt…, mặt khác…"": nêu hai khía cạnh song song.","Tôi đến Trung Quốc một mặt để học, mặt khác muốn tìm hiểu văn hóa Trung Quốc."
+2,1,……就是了,"At the end of a sentence: ""just… and that's it"", a light, decisive tone.",有什么问题，你给我打电话就是了。,"If there's any problem, just call me.","Cuối câu, khẳng định ""cứ… là được"", làm câu nói nhẹ, dứt khoát.",Có vấn đề gì bạn cứ gọi cho tôi là được.
+2,2,……，不过……,"A mild contrast: ""…, but / however…"".",这套房子很大，不过离公司有点儿远。,"This apartment is big, but it's a bit far from the office.","Chuyển ý nhẹ ""…, có điều/nhưng…"".","Căn nhà này rất rộng, có điều hơi xa công ty."
+2,3,并 + 不/没,"Emphatic negation ""not at all"" (rejects someone's assumption).",房租并不贵，只是离地铁站远一点儿。,The rent isn't expensive at all; it's just a bit far from the subway.,"Phó từ nhấn mạnh phủ định ""hoàn toàn không/đâu có"" (bác bỏ suy nghĩ của người khác).","Tiền thuê đâu có đắt, chỉ là hơi xa ga tàu điện."
+2,4,由于……,"""Due to, because of"", mostly written; the result clause may use 所以/因此.",由于工作太忙，他一直没时间找房子。,"Because work was so busy, he never had time to look for an apartment.","""Do, bởi vì"", thường dùng trong văn viết, vế sau có thể dùng 所以/因此.","Do công việc quá bận, anh ấy mãi chưa có thời gian tìm nhà."
+3,1,A是A，就是/不过……,"""A is A, but…"": concede, then turn.",网购方便是方便，就是有时候买到的东西不太好。,"Online shopping is convenient, but sometimes the things you buy aren't good.","""A thì A thật, nhưng…"": thừa nhận rồi chuyển ý.","Mua online tiện thì tiện thật, nhưng đôi khi mua phải đồ không tốt."
+3,2,不仅/不光……，还/而且……,"""Not only… but also…"".",用手机不仅能付款，还能叫车、订饭店。,With a phone you can not only pay but also call a taxi and book restaurants.,"""Không những… mà còn…"".","Dùng điện thoại không những trả tiền được mà còn gọi xe, đặt nhà hàng được."
+3,3,甚至,"""Even"": marks the most extreme case.",现在很多人出门不带钱包，甚至连现金都不用了。,Many people go out without a wallet; some don't even use cash anymore.,"""Thậm chí"": nêu trường hợp nổi bật, mức độ cao nhất.","Giờ nhiều người ra ngoài không mang ví, thậm chí còn không dùng tiền mặt nữa."
+3,4,……，于是……,"""…, so / thereupon…"": the second action follows from the first.",我的手机没电了，于是借朋友的手机扫码付了钱。,"My phone died, so I borrowed my friend's phone to scan and pay.","""…, thế là…"": hành động sau xảy ra do việc trước.","Điện thoại tôi hết pin, thế là mượn điện thoại bạn quét mã trả tiền."
+4,1,V + 得了/不了,"Potential complement: can / can't do (because of conditions, strength, amount).",菜太多了，我一个人吃不了。,There's too much food; I can't finish it by myself.,"Bổ ngữ khả năng: làm được/không làm được (vì điều kiện, sức lực, số lượng).","Nhiều món quá, một mình tôi ăn không hết."
+4,2,再说,"""Besides, moreover"": adds another reason.",今天太晚了，再说外边还下着雨，明天再去吧。,"It's too late today, and besides it's raining; let's go tomorrow.","""Hơn nữa, vả lại"": thêm một lý do.","Hôm nay muộn quá rồi, vả lại bên ngoài còn đang mưa, mai hãy đi."
+4,3,既……，又/也……,"""Both… and…"", linking two qualities or actions.",坐地铁既快又便宜。,Taking the subway is both fast and cheap.,"""Vừa… vừa…"", nối hai tính chất/hành động.",Đi tàu điện ngầm vừa nhanh vừa rẻ.
+4,4,来得及 / 来不及,"""There's still time / it's too late"".",现在出发还来得及，再晚就来不及了。,We'll make it if we leave now; any later and it'll be too late.,"""Kịp / không kịp"" (về thời gian).","Bây giờ xuất phát vẫn kịp, muộn hơn nữa là không kịp."
+5,1,至少,"""At least"", before a verb or quantity.",这家饭馆很有名，至少要排半个小时的队。,This restaurant is famous; you have to queue for at least half an hour.,"""Ít nhất"", đứng trước động từ hoặc số lượng.","Quán này rất nổi tiếng, ít nhất phải xếp hàng nửa tiếng."
+5,2,够 + Adj (+ 的),"""Quite, really"" (colloquial); or ""enough"" (verb).",这个菜够辣的，我吃不了。,This dish is really spicy; I can't eat it.,"""Khá, đủ, rất"" (khẩu ngữ); hoặc ""đủ"" (động từ).","Món này cay ghê, tôi ăn không nổi."
+5,3,各V各的,"""Each does their own"": everyone takes care of their own part.",我们今天各付各的吧。,Let's each pay for ourselves today.,"""Ai… nấy"": mỗi người làm phần của mình.",Hôm nay mình ai trả phần người nấy nhé.
+5,4,等……(以后),"""Wait until…"", then do the next thing.",等菜都上齐了，我们再一起吃。,Let's eat together once all the dishes are served.,"""Đợi đến khi…"" rồi mới làm việc sau.",Đợi món lên đủ rồi chúng ta cùng ăn.
+6,1,Adj/V + 得 + 厉害,"Degree complement ""terribly, severely"".",他咳嗽得厉害，晚上睡不好觉。,He's coughing badly and can't sleep well at night.,"Bổ ngữ mức độ ""dữ dội, ghê gớm"".","Anh ấy ho dữ quá, buổi tối ngủ không ngon."
+6,2,(没)有什么(好)V的,"""What's there to…?"": denies any need to do something.",我们是好朋友，有什么好客气的？,We're good friends — why be so polite?,"""Có gì đâu mà phải…"", phủ nhận sự cần thiết.","Chúng ta là bạn thân, có gì đâu mà phải khách sáo?"
+6,3,偶尔,"""Occasionally"" (low frequency).",我平常不熬夜，偶尔工作忙才睡得晚。,I don't usually stay up late; only occasionally when work is busy.,"""Thỉnh thoảng"" (tần suất thấp).","Bình thường tôi không thức khuya, thỉnh thoảng bận việc mới ngủ muộn."
+6,4,……，好……,"The second clause uses 好 for purpose: ""so that (it's easier to)…"".",你把地址发给我，我好去接你。,Send me the address so I can pick you up.,"Vế sau dùng 好 chỉ mục đích ""để tiện…"".",Bạn gửi địa chỉ cho tôi để tôi đi đón bạn.
+7,1,在……方面,"""In terms of…"".",在工作经验方面，他比我丰富。,"In terms of work experience, he has much more than I do.","""Về mặt/phương diện…"".","Về mặt kinh nghiệm làm việc, anh ấy phong phú hơn tôi."
+7,2,既然……，就……,"""Since…, then…"": the premise is already a fact, so draw a conclusion.",既然客户不满意，我们就再改一下计划吧。,"Since the client isn't satisfied, let's revise the plan.","""Đã… thì…"": tiền đề đã thành sự thật, rút ra kết luận.",Khách hàng đã không hài lòng thì chúng ta sửa lại kế hoạch nhé.
+7,3,拿……来说,"""Take… as an example"".",拿我来说，刚工作时什么都不懂。,"Take me, for example: when I started working I knew nothing.","""Lấy… làm ví dụ"".","Lấy tôi làm ví dụ, lúc mới đi làm cái gì cũng không biết."
+7,4,A + 使 + B + V/Adj,"Pivotal sentence ""make B…"" (more formal than 让).",这次调查使我们更了解市场了。,This survey helped us understand the market better.,"Câu kiêm ngữ ""khiến cho B…"" (văn viết hơn 让).",Cuộc khảo sát này khiến chúng tôi hiểu thị trường hơn.
+8,1,不管……，都/也……,"""No matter…, still…"" (with a question word or A or B).",不管工作多忙，周末我都会去郊区走走。,"No matter how busy work is, I go for a walk in the suburbs every weekend.","""Bất kể…, đều…"" (vế trước có từ nghi vấn hoặc A hay B).","Bất kể công việc bận thế nào, cuối tuần tôi đều đi ra ngoại ô dạo."
+8,2,……，否则……,"""…, otherwise…"".",你得早点儿休息，否则身体会受不了的。,"You should rest earlier, otherwise your body won't be able to take it.","""…, nếu không thì…"".","Bạn phải nghỉ sớm một chút, nếu không cơ thể sẽ không chịu nổi."
+8,3,跟/与……相比,"""Compared with…"".",跟市区相比，郊区的空气好多了。,"Compared with the city center, the air in the suburbs is much better.","""So với…"".","So với nội thành, không khí ngoại ô tốt hơn nhiều."
+8,4,有A有B,"""Has A and has B"", describing richness.",那里有山有水，风景美极了。,There are mountains and rivers there; the scenery is beautiful.,"""Có A có B"", miêu tả sự đầy đủ, phong phú.","Ở đó có núi có sông, phong cảnh đẹp vô cùng."
+9,1,不……也……,"Contracted sentence: ""(even) without…, still…"".",你不说我也知道你在想什么。,"Even if you don't say it, I know what you're thinking.","Câu rút gọn: ""không… cũng…"" (dù không… vẫn…).",Bạn không nói tôi cũng biết bạn đang nghĩ gì.
+9,2,尽管……，但是/可是……,"""Although…, but…"" (for real facts).",尽管他们性格不同，但是感情一直很好。,"Although their personalities differ, they've always been close.","""Mặc dù…, nhưng…"" (sự việc có thật).",Mặc dù tính cách khác nhau nhưng tình cảm họ luôn rất tốt.
+9,3,此,"""This"" (written): 此时, 此外, 从此, 因此.",两人从此成了最好的朋友。,"From then on, the two became best friends.","""Này, đây"" (văn viết): 此时, 此外, 从此, 因此.",Từ đó hai người trở thành bạn thân nhất.
+9,4,从来 + 不/没(……过),"""Never (have)"".",他从来没错过我的生日。,He has never missed my birthday.,"""Từ trước đến nay (không/chưa từng)"".",Anh ấy chưa bao giờ bỏ lỡ sinh nhật của tôi.
+10,1,说什么/怎么(着)也得……,"""No matter what, must…"".",来哈尔滨了，说什么也得去看看冰雪大世界。,"Since we're in Harbin, we must go see the Ice and Snow World no matter what.","""Dù thế nào cũng phải…"".",Đã đến Cáp Nhĩ Tân thì dù thế nào cũng phải đi xem Thế giới Băng tuyết.
+10,2,有的是,"""Plenty of, lots of"".",北方冬天有的是雪，你不用着急。,There's plenty of snow in the north in winter — no need to hurry.,"""Có khối, có rất nhiều"".","Mùa đông phương Bắc tuyết có khối, bạn không cần vội."
+10,3,而,"Conjunction ""and, while, whereas"": links contrasting or successive ideas.",南方冬天又湿又冷，而北方屋里很暖和。,"Winters in the south are damp and cold, whereas homes in the north are warm.","Liên từ ""mà, còn"": nối hai ý đối lập hoặc nối tiếp.","Mùa đông phương Nam vừa ẩm vừa lạnh, còn trong nhà ở phương Bắc rất ấm."
+10,4,再次,"""Once again"" (formal).",再次感谢大家对环保活动的支持！,"Once again, thank you all for supporting the environmental campaign!","""Một lần nữa"" (văn viết, trang trọng).",Một lần nữa cảm ơn mọi người đã ủng hộ hoạt động bảo vệ môi trường!
+11,1,即使……，也……,"""Even if…, still…"" (hypothetical).",即使工作再忙，他也坚持每天自学一个小时。,"However busy work is, he still self-studies for an hour every day.","""Ngay cả khi/cho dù…, cũng…"" (giả thiết).","Cho dù công việc bận đến đâu, anh ấy vẫn kiên trì tự học mỗi ngày một tiếng."
+11,2,就是……，也……,Like 即使 but more colloquial.,我就是不睡觉，也要把这份材料改完。,"Even if I don't sleep, I'll finish revising these materials.",Như 即使 nhưng khẩu ngữ hơn.,Tôi có không ngủ cũng phải sửa xong tài liệu này.
+11,3,不是……，而是……,"""Not…, but rather…"": deny A, affirm B.",教育的目的不是考高分，而是养成好习惯。,"The goal of education isn't high scores, but good habits.","""Không phải…, mà là…"": phủ định A, khẳng định B.",Mục đích giáo dục không phải là thi điểm cao mà là hình thành thói quen tốt.
+11,4,就是说,"""That is to say"".",这门课是线上课，就是说在家也能上。,"This is an online course, which means you can take it at home.","""Tức là, nghĩa là"": giải thích lại ý trước.","Môn này học trực tuyến, nghĩa là ở nhà cũng học được."
+12,1,不怎么 + V/Adj,"""Not very, not much"".",我父亲不怎么说话，但是很关心我。,"My father doesn't talk much, but he cares about me a lot.","""Không mấy, không… lắm"".",Bố tôi không hay nói chuyện nhưng rất quan tâm tôi.
+12,2,不是不 / 不能不 / 不得不,"Double negatives = strong affirmation: ""it's not that… not"", ""can't not"", ""have to"".",妈妈不是不想来，是工作太忙了。,It's not that Mom doesn't want to come — she's just too busy with work.,"Phủ định kép = khẳng định mạnh: ""không phải là không"", ""không thể không"", ""buộc phải"".","Mẹ không phải là không muốn đến, mà là công việc bận quá."
+12,3,无论……，都/也……,"""No matter…, always…"" (like 不管, more formal).",无论遇到什么困难，家人都会支持你。,"Whatever difficulties you face, your family will support you.","""Bất luận…, đều…"" (giống 不管, trang trọng hơn).","Bất luận gặp khó khăn gì, gia đình đều ủng hộ bạn."
+12,4,为了……而……,"""For the sake of… (do something)"" (written).",父母为了孩子的将来而努力工作。,Parents work hard for their children's future.,"""Vì… mà…"": mục đích + hành động (văn viết).",Cha mẹ vì tương lai của con mà làm việc chăm chỉ.
+13,1,怎么都/也 + 不/没……,"""No matter how, (still) not…"".",那天晚上的月亮，我怎么也忘不了。,I'll never forget the moon that night.,"""Thế nào cũng không…"".",Ánh trăng đêm hôm ấy tôi thế nào cũng không quên được.
+13,2,一 + M + 比 + 一 + M + Adj,"""Each one more… than the last"", increasingly.",日子一天比一天好了。,Life is getting better day by day.,"""Cái sau… hơn cái trước"", ngày càng….",Cuộc sống ngày một tốt hơn.
+13,3,大约…… / ……左右,"Approximation: 大约 goes before, 左右 goes after the number.",春节大约在一月底或二月，放假七天左右。,"Spring Festival falls around late January or February, with about seven days off.","Số ước lượng: 大约 đứng trước, 左右 đứng sau số.","Tết khoảng cuối tháng 1 hoặc tháng 2, nghỉ khoảng 7 ngày."
+13,4,作为……,"""As, in the capacity of"".",作为家里的老大，他每年都提前回家准备年夜饭。,"As the eldest child, he goes home early every year to prepare New Year's Eve dinner.","""Với tư cách là…"".","Là con cả trong nhà, năm nào anh ấy cũng về sớm chuẩn bị cơm tất niên."
+14,1,究竟,"""After all, exactly"" (probing question).",这么多牌子，你究竟想买哪个？,There are so many brands — which one do you actually want?,"""Rốt cuộc"" (truy hỏi), dùng trong câu hỏi.","Nhiều nhãn hiệu thế, rốt cuộc bạn muốn mua cái nào?"
+14,2,首先……，然后/其次……,"""First…, then / next…"".",买东西时，首先要想想需不需要，然后再看价格。,"When shopping, first think about whether you need it, then look at the price.","""Trước tiên…, sau đó/tiếp theo…"".","Khi mua đồ, trước tiên nghĩ xem có cần không, sau đó mới xem giá."
+14,3,加上,"""Plus, on top of that"": adds a reason.",这件外套质量好，加上正在打折，所以我买了。,"This coat is good quality, plus it's on sale, so I bought it.","""Cộng thêm"": bổ sung nguyên nhân.","Áo khoác này chất lượng tốt, cộng thêm đang giảm giá nên tôi mua."
+14,4,对于……,"""Regarding, for"": introduces the topic.",对于年轻人来说，网购已经成了生活的一部分。,"For young people, online shopping has become part of life.","""Đối với…"": nêu đối tượng bàn đến.","Đối với người trẻ, mua sắm online đã thành một phần cuộc sống."
+15,1,再也不/没……,"""Never… again"".",那次面试以后，我再也不紧张了。,"After that interview, I was never nervous again.","""Không bao giờ… nữa"".","Từ lần phỏng vấn đó, tôi không bao giờ căng thẳng nữa."
+15,2,由 + người + V,"""By (someone)"": who is responsible.",第二轮面试由部门负责人来进行。,The second round of interviews is conducted by the head of the department.,"""Do (ai) làm"": nêu người chịu trách nhiệm.",Vòng phỏng vấn thứ hai do trưởng bộ phận tiến hành.
+15,3,把 + O + V(一/了)V,把 + reduplicated verb: try doing something a little.,你把简历改一改，明天再发给我。,Revise your CV a bit and send it to me tomorrow.,Câu 把 + động từ lặp: làm thử một chút.,"Bạn sửa CV một chút, mai gửi lại cho tôi."
+15,4,A 不如 B (+ Adj),"""A is not as… as B"".",我的口语不如他流利。,My spoken Chinese isn't as fluent as his.,"""A không bằng B"".",Khẩu ngữ của tôi không lưu loát bằng anh ấy.
+16,1,把 + O + V + 了,把 sentence emphasizing completed handling of the object.,我把航班取消了，改坐高铁。,I canceled my flight and switched to the high-speed train.,Câu 把 nhấn mạnh xử lý đối tượng xong.,"Tôi hủy chuyến bay rồi, đổi sang đi tàu cao tốc."
+16,2,……，并且……,"""…, and also / moreover…"".",他接受了新的工作，并且很快适应了。,He accepted the new job and quickly adapted to it.,"""…, và còn/đồng thời…"".",Anh ấy nhận công việc mới và nhanh chóng thích nghi.
+16,3,说不定,"""Maybe, perhaps"".",别着急，说不定明天天气就好了。,Don't worry — maybe the weather will be fine tomorrow.,"""Biết đâu, có khi"".","Đừng vội, biết đâu mai trời đẹp."
+16,4,却,"""But, yet"": an unexpected turn (after the subject).",计划得很详细，结果却全变了。,"The plan was very detailed, yet everything changed.","""Lại, thế mà lại"": chuyển ý ngoài dự đoán (đứng sau chủ ngữ).","Lên kế hoạch rất chi tiết, kết quả lại thay đổi hết."
+17,1,你V你的(吧),"""You go ahead with yours"": tell someone to carry on.",你练你的，我在旁边看看就行。,You keep practicing; I'll just watch from the side.,"""Bạn cứ… việc của bạn"": bảo người khác cứ tiếp tục, đừng để ý.","Bạn cứ tập đi, tôi ngồi bên cạnh xem là được."
+17,2,一A一B,"Rhythmic four-character phrases: 一来一回, 一问一答.",两个人一来一回，打了半个小时乒乓球。,The two of them rallied back and forth at table tennis for half an hour.,"Cụm bốn chữ nhịp điệu: 一来一回, 一问一答.","Hai người qua lại, đánh bóng bàn nửa tiếng."
+17,3,表扬/批评 + O + V…,Pivotal sentence: praise/criticize someone for doing something.,教练表扬他训练很认真。,The coach praised him for training seriously.,Câu kiêm ngữ khen/chê ai vì làm gì.,Huấn luyện viên khen anh ấy tập luyện rất chăm.
+17,4,连……也/都……，更……,"""Even… let alone…"".",他连一公里都跑不了，更别说跑十公里了。,"He can't even run one kilometer, let alone ten.","""Ngay cả… cũng…, huống chi/càng…"".","Anh ấy chạy một cây số còn không nổi, nói gì đến mười cây số."
+18,1,一 + 大/小 + M,Number + 大/小 + measure word stresses size.,他点了一大碗面，还买了一小盒酸奶。,He ordered a big bowl of noodles and bought a small tub of yogurt.,Số + tính từ + lượng từ nhấn mạnh độ lớn/nhỏ.,"Anh ấy gọi một bát mì to, còn mua một hộp sữa chua nhỏ."
+18,2,S + 让/叫 + người + V…,Colloquial passive with 让/叫 (instead of 被).,我的共享单车让别人骑走了。,My shared bike was ridden away by someone else.,Câu bị động khẩu ngữ (thay 被).,Chiếc xe đạp công cộng của tôi bị người khác đạp đi mất.
+18,3,到底,"""On earth, after all"" (colloquial, in questions).",这个AI眼镜到底有什么用？,What on earth are these AI glasses for?,"""Rốt cuộc"" (truy hỏi, khẩu ngữ).",Cái kính AI này rốt cuộc có tác dụng gì?
+18,4,……，然而……,"""…, however…"" (written).",科技给生活带来了方便，然而也带来了新的问题。,"Technology brings convenience; however, it also brings new problems.","""…, tuy nhiên…"" (văn viết).","Công nghệ đem lại sự tiện lợi, tuy nhiên cũng đem đến vấn đề mới."
+19,1,不是……，就是……,"""If not…, then…"": one of the two.",周末他不是去剧院看话剧，就是在家看小说。,On weekends he either goes to the theater for a play or reads novels at home.,"""Không phải… thì là…"": một trong hai.",Cuối tuần anh ấy không đi nhà hát xem kịch thì ở nhà đọc tiểu thuyết.
+19,2,V + 一M + 是一M,"""Every bit counts"": do as much as one can.",这本书很难，我能看懂一点儿是一点儿。,This book is hard; I'll understand whatever I can.,"""Được chừng nào hay chừng nấy"".","Cuốn sách này khó, hiểu được chút nào hay chút nấy."
+19,3,把 + O + V + động lượng,把 + number of times.,我把这部话剧看了三遍。,I've watched this play three times.,Câu 把 + số lần.,Tôi đã xem vở kịch này ba lần.
+19,4,把 + O + V + thời lượng,把 + length of time.,她把这首歌练了一个月。,She practiced this song for a whole month.,Câu 把 + khoảng thời gian.,Cô ấy luyện bài hát này cả một tháng.
+20,1,难道……(吗)？,"Rhetorical ""could it be that…?"" (stresses the opposite).",你难道不知道今天要值机吗？,Don't you know you have to check in today?,"Câu phản vấn ""lẽ nào…?"" (nhấn mạnh ý ngược lại).",Lẽ nào bạn không biết hôm nay phải làm thủ tục bay?
+20,2,谁/哪儿/什么/怎么……呢？（反问）,Rhetorical questions with question words (谁/哪儿/什么/怎么) carry a strong negative meaning.,这么好的机会，谁不想去呢？,Who wouldn't want such a great opportunity?,谁/哪儿/什么/怎么 trong câu phản vấn mang nghĩa phủ định mạnh.,"Cơ hội tốt thế này, ai mà không muốn đi chứ?"
+20,3,A就A(点儿)吧,"Accepting a concession: ""if it's…, so be it"".",机票贵就贵点儿吧，能早点儿到就行。,"If the ticket is a bit expensive, so be it — as long as we get there early.","Chấp nhận nhượng bộ: ""… thì… một chút cũng được"".","Vé máy bay đắt thì đắt chút cũng được, đến sớm là được."
+20,4,要是……，(就)……，否则……,"""If…, then…; otherwise…"".",要是你提前到机场，就能顺利登机，否则可能错过航班。,"If you get to the airport early, you'll board smoothly; otherwise you may miss your flight.","""Nếu… thì…, nếu không thì…"".","Nếu bạn đến sân bay sớm thì có thể lên máy bay thuận lợi, nếu không có thể lỡ chuyến."

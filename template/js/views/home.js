@@ -24,6 +24,6 @@ VIEWS.home = () => {
   </div>
   <div class="card" style="margin-bottom:18px"><div class="row" style="margin-bottom:12px"><h2 style="margin:0">Tiến độ 20 bài</h2><span class="spacer"></span><span class="muted" style="font-size:13px">% từ đã học trong mỗi bài</span></div><div class="lesson-tiles">${D.lessons.map(tile).join('')}</div></div>
   <div class="grid g3">
-    ${S.sel.slice(0, 6).map(l => `<div class="card"><span class="tag">Bài ${l}</span><h3 class="zh" style="margin-top:8px">${esc(LESSON[l].title_zh)}</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${esc(LESSON[l].title_vi)} — ${esc(LESSON[l].topic_vi)}</p><div style="font-size:13px">${D.grammar.filter(g => g.lesson === l).map(g => `<div class="zh">• ${esc(g.pattern)}</div>`).join('')}</div></div>`).join('')}
+    ${S.sel.slice(0, 6).map(l => `<div class="card"><span class="tag">Bài ${l}</span><h3 class="zh" style="margin-top:8px">${esc(LESSON[l].title_zh)}</h3><p class="muted" style="margin:0 0 8px;font-size:13px">${esc(tr(LESSON[l], 'title'))} — ${esc(tr(LESSON[l], 'topic'))}</p><div style="font-size:13px">${D.grammar.filter(g => g.lesson === l).map(g => `<div class="zh">• ${esc(g.pattern)}</div>`).join('')}</div></div>`).join('')}
   </div>`;
 };

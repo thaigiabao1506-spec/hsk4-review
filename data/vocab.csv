@@ -1,797 +1,797 @@
-id,hanzi,pinyin,lessons,beyond,meaning_vi,hanviet
-w0001,本科,běnkē,1,0,đại học hệ chính quy (cử nhân),bản khoa
-w0002,表现,biǎoxiàn,1,0,"biểu hiện, thể hiện",biểu hiện
-w0003,博士,bóshì,1,0,tiến sĩ,bác sĩ
-w0004,材料,cáiliào,1,0,tài liệu; vật liệu,tài liệu
-w0005,成为,chéngwéi,1,0,trở thành,thành vi
-w0006,当,dāng,1,0,"làm, đảm nhiệm; khi",đương
-w0007,方面,fāngmiàn,1,0,"phương diện, mặt",phương diện
-w0008,国际,guójì,1,0,quốc tế,quốc tế
-w0009,活动,huódòng,1,0,hoạt động,hoạt động
-w0010,获得,huòdé,1,0,"giành được, đạt được",hoạch đắc
-w0011,加油,jiāyóu,1,0,cố lên; đổ xăng,gia du
-w0012,减轻,jiǎnqīng,1,0,giảm nhẹ,giảm khinh
-w0013,将来,jiānglái,1,0,tương lai,tương lai
-w0014,奖学金,jiǎngxuéjīn,1,0,học bổng,tưởng học kim
-w0015,交流,jiāoliú,1,0,"giao lưu, trao đổi",giao lưu
-w0016,教师,jiàoshī,1,0,giáo viên,giáo sư
-w0017,教育,jiàoyù,1,0,giáo dục,giáo dục
-w0018,经济,jīngjì,1,0,kinh tế,kinh tế
-w0019,课程,kèchéng,1,0,"chương trình học, môn học",khóa trình
-w0020,另,lìng,1,0,"khác, riêng",lánh
-w0021,贸易,màoyì,1,1,thương mại,mậu dịch
-w0022,签证,qiānzhèng,1,0,"thị thực, visa",thiêm chứng
-w0023,任何,rènhé,1,0,bất kỳ,nhậm hà
-w0024,入学,rùxué,1,0,nhập học,nhập học
-w0025,申请,shēnqǐng,1,0,"xin, nộp đơn",thân thỉnh
-w0026,食堂,shítáng,1,0,nhà ăn,thực đường
-w0027,适应,shìyìng,1,0,thích ứng,thích ứng
-w0028,硕士,shuòshì,1,0,thạc sĩ,thạc sĩ
-w0029,随着,suízhe,1,0,"cùng với, theo",tùy trước
-w0030,通过,tōngguò,1,0,thông qua; vượt qua (kỳ thi),thông quá
-w0031,通知,tōngzhī,1,0,thông báo,thông tri
-w0032,压力,yālì,1,0,áp lực,áp lực
-w0033,研究,yánjiū,1,0,nghiên cứu,nghiên cứu
-w0034,研究生,yánjiūshēng,1,0,học viên cao học,nghiên cứu sinh
-w0035,要是,yàoshi,1,0,nếu,yếu thị
-w0036,证,zhèng,1,0,"giấy chứng nhận, thẻ",chứng
-w0037,证件,zhèngjiàn,1,0,giấy tờ tùy thân,chứng kiện
-w0038,知识,zhīshi,1,0,kiến thức,tri thức
-w0039,专业,zhuānyè,1,0,chuyên ngành,chuyên nghiệp
-w0040,座,zuò,1,0,"tòa, ngọn (lượng từ)",tọa
-w0041,毕业,bìyè,2,0,tốt nghiệp,tất nghiệp
-w0042,并,bìng,2,0,và; (trước 不/没) hoàn toàn (không),tịnh
-w0043,不过,búguò,2,0,"nhưng, có điều",bất quá
-w0044,查看,chákàn,2,0,"xem xét, kiểm tra",tra khán
-w0045,查找,cházhǎo,2,0,tra tìm,tra trảo
-w0046,出租,chūzū,2,0,cho thuê,xuất tô
-w0047,厨房,chúfáng,2,0,nhà bếp,trù phòng
-w0048,房东,fángdōng,2,0,chủ nhà (cho thuê),phòng đông
-w0049,房租,fángzū,2,0,tiền thuê nhà,phòng tô
-w0050,感,gǎn,2,0,cảm thấy; cảm giác,cảm
-w0051,工资,gōngzī,2,0,tiền lương,công tư
-w0052,基本上,jīběnshàng,2,0,về cơ bản,cơ bản thượng
-w0053,价格,jiàgé,2,0,giá cả,giá cách
-w0054,建议,jiànyì,2,0,"đề nghị, kiến nghị",kiến nghị
-w0055,接着,jiēzhe,2,0,"tiếp theo, tiếp đó",tiếp trước
-w0056,就是,jiùshì,2;10,0,chính là; cho dù,tựu thị
-w0057,客厅,kètīng,2,0,phòng khách,khách sảnh
-w0058,恐怕,kǒngpà,2,0,e rằng,khủng phạ
-w0059,理想,lǐxiǎng,2,0,lý tưởng,lí tưởng
-w0060,亮,liàng,2,0,sáng,lượng
-w0061,毛巾,máojīn,2,0,khăn mặt,mao cân
-w0062,嗯,ǹg,2,0,"ừ, ừm",ân
-w0063,平常,píngcháng,2,0,"bình thường, thường ngày",bình thường
-w0064,热闹,rènao,2,0,náo nhiệt,nhiệt náo
-w0065,日记,rìjì,2,0,nhật ký,nhật kí
-w0066,入住,rùzhù,2,0,"nhận phòng, dọn vào ở",nhập trú
-w0067,收拾,shōushi,2,0,dọn dẹp,thu thập
-w0068,顺利,shùnlì,2,0,thuận lợi,thuận lợi
-w0069,台,tái,2,0,"chiếc, cái (lượng từ máy)",đài
-w0070,同时,tóngshí,2,0,đồng thời,đồng thời
-w0071,位置,wèizhi,2,1,vị trí,vị trí
-w0072,信息,xìnxī,2,0,thông tin,tín tức
-w0073,由于,yóuyú,2,0,"do, bởi vì",do vu
-w0074,整个,zhěnggè,2,0,"toàn bộ, cả",chỉnh cá
-w0075,种,zhòng,2,0,trồng,chủng
-w0076,周围,zhōuwéi,2,0,xung quanh,chu vi
-w0077,租,zū,2,0,thuê,tô
-w0078,保护,bǎohù,3,0,bảo vệ,bảo hộ
-w0079,保证,bǎozhèng,3,0,"bảo đảm, cam đoan",bảo chứng
-w0080,不仅,bùjǐn,3,0,không những,bất cận
-w0081,等,děng,3;5,0,đợi; đợi đến khi; vân vân,đẳng
-w0082,订,dìng,3,0,"đặt (vé, phòng)",đính
-w0083,法律,fǎlǜ,3,0,pháp luật,pháp luật
-w0084,改变,gǎibiàn,3,0,thay đổi,cải biến
-w0085,个人,gèrén,3,1,cá nhân,cá nhân
-w0086,购物,gòuwù,3,0,mua sắm,cấu vật
-w0087,管,guǎn,3,0,"quản, lo; ống",quản
-w0088,货,huò,3,0,hàng hóa,hóa
-w0089,技术,jìshù,3,0,"kỹ thuật, công nghệ",kĩ thuật
-w0090,寄,jì,3,0,gửi (bưu kiện),kí
-w0091,结账,jiézhàng,3,0,thanh toán (hóa đơn),kết trướng
-w0092,进行,jìnxíng,3,0,tiến hành,tiến hành
-w0093,快递,kuàidì,3,0,chuyển phát nhanh,khoái đệ
-w0094,乱,luàn,3,0,"lộn xộn, bừa bãi",loạn
-w0095,密码,mìmǎ,3,0,mật khẩu,mật mã
-w0096,目的地,mùdìdì,3,0,điểm đến,mục đích địa
-w0097,能否,néngfǒu,3,0,có thể hay không,năng phủ
-w0098,软件,ruǎnjiàn,3,1,phần mềm,nhuyễn kiện
-w0099,扫码,sǎomǎ,3,0,quét mã,tảo mã
-w0100,身份证,shēnfènzhèng,3,0,"chứng minh thư, CCCD",thân phận chứng
-w0101,甚至,shènzhì,3,0,thậm chí,thậm chí
-w0102,十字路口,shízì lùkǒu,3,0,ngã tư,thập tự lộ khẩu
-w0103,手段,shǒuduàn,3,1,"thủ đoạn, biện pháp",thủ đoạn
-w0104,手指,shǒuzhǐ,3,1,ngón tay,thủ chỉ
-w0105,熟悉,shúxi,3,0,quen thuộc,thục tất
-w0106,随便,suíbiàn,3,0,"tùy tiện, tùy ý",tùy tiện
-w0107,提供,tígōng,3,0,cung cấp,đề cung
-w0108,网购,wǎnggòu,3,0,mua sắm trên mạng,võng cấu
-w0109,网络,wǎngluò,3,1,mạng internet,võng lạc
-w0110,下载,xiàzài,3,1,tải xuống,hạ tải
-w0111,现金,xiànjīn,3,0,tiền mặt,hiện kim
-w0112,于是,yúshì,3,0,thế là,vu thị
-w0113,正,zhèng,3,1,đang; đúng,chính
-w0114,正好,zhènghǎo,3,0,"vừa đúng, vừa khéo",chính hảo
-w0115,支付,zhīfù,3,0,"chi trả, thanh toán",chi phó
-w0116,直接,zhíjiē,3,0,trực tiếp,trực tiếp
-w0117,转,zhuǎn,3,0,chuyển; rẽ,chuyển
-w0118,啊,a,4,0,"thán từ cuối câu (à, nhé, nhỉ)",a
-w0119,乘客,chéngkè,4,0,hành khách,thừa khách
-w0120,充电,chōngdiàn,4,1,sạc điện,sung điện
-w0121,出行,chūxíng,4,0,"đi lại, ra ngoài đi",xuất hành
-w0122,袋子,dàizi,4,0,túi,đại tử
-w0123,电动车,diàndòngchē,4,0,xe điện,điện động xa
-w0124,方式,fāngshì,4,0,"phương thức, cách",phương thức
-w0125,费,fèi,4,0,phí,phí
-w0126,感谢,gǎnxiè,4,0,"cảm ơn, cảm tạ",cảm tạ
-w0127,更加,gèngjiā,4,0,càng thêm,cánh gia
-w0128,购买,gòumǎi,4,0,mua,cấu mãi
-w0129,互相,hùxiāng,4,0,lẫn nhau,hỗ tương
-w0130,既,jì,4,0,vừa… (vừa…),kí
-w0131,交,jiāo,4,0,"nộp, giao; kết (bạn)",giao
-w0132,距离,jùlí,4,0,khoảng cách; cách,cự li
-w0133,客气,kèqi,4,0,khách sáo,khách khí
-w0134,来不及,láibují,4,0,không kịp,lai bất cập
-w0135,来得及,láidejí,4,0,kịp,lai đắc cập
-w0136,力气,lìqi,4,0,sức lực,lực khí
-w0137,联系,liánxì,4,0,liên hệ,liên hệ
-w0138,流行,liúxíng,4,0,thịnh hành,lưu hành
-w0139,免费,miǎnfèi,4,0,miễn phí,miễn phí
-w0140,省,shěng,4,1,tiết kiệm; tỉnh,tỉnh
-w0141,剩,shèng,4,0,"thừa, còn lại",thặng
-w0142,食物,shíwù,4,0,thức ăn,thực vật
-w0143,顺便,shùnbiàn,4,0,tiện thể,thuận tiện
-w0144,速度,sùdù,4,0,tốc độ,tốc độ
-w0145,算,suàn,4,0,"tính, coi là",toán
-w0146,提,tí,4,0,xách; nêu ra,đề
-w0147,停,tíng,4,0,dừng; đỗ (xe),đình
-w0148,往往,wǎngwǎng,4,0,thường thường,vãng vãng
-w0149,鲜花,xiānhuā,4,0,hoa tươi,tiên hoa
-w0150,心情,xīnqíng,4,0,tâm trạng,tâm tình
-w0151,辛苦,xīnkǔ,4,0,vất vả,tân khổ
-w0152,信号,xìnhào,4,0,tín hiệu,tín hiệu
-w0153,愉快,yúkuài,4,0,vui vẻ,du khoái
-w0154,再说,zàishuō,4,0,"hơn nữa, vả lại",tái thuyết
-w0155,早餐,zǎocān,4,0,bữa sáng,tảo xan
-w0156,之间,zhījiān,4,0,giữa,chi gian
-w0157,重,zhòng,4,0,nặng,trọng
-w0158,安排,ānpái,5,0,"sắp xếp, bố trí",an bài
-w0159,按照,ànzhào,5,0,"theo, dựa theo",án chiếu
-w0160,不够,búgòu,5,0,không đủ,bất cấu
-w0161,达到,dádào,5,0,"đạt được, đạt tới",đạt đáo
-w0162,倒,dào,5,0,"rót, đổ",đảo
-w0163,道,dào,5,0,"món (lượng từ món ăn, câu hỏi)",đạo
-w0164,肚子,dùzi,5,0,bụng,đỗ tử
-w0165,付,fù,5,0,trả (tiền),phó
-w0166,敢,gǎn,5,0,dám,cảm
-w0167,各,gè,5,0,"các, mỗi",các
-w0168,够,gòu,5,0,"đủ; khá, rất",cấu
-w0169,聚,jù,5,0,tụ tập,tụ
-w0170,聚餐,jùcān,5,0,"liên hoan, ăn chung",tụ xan
-w0171,辣,là,5,0,cay,lạt
-w0172,辣椒,làjiāo,5,1,ớt,lạt tiêu
-w0173,凉,liáng,5,0,"mát, lạnh",lương
-w0174,面对,miànduì,5,0,đối mặt,diện đối
-w0175,年龄,niánlíng,5,0,tuổi tác,niên linh
-w0176,普通,pǔtōng,5,0,"phổ thông, bình thường",phổ thông
-w0177,熟,shú/shóu,5,0,chín; quen,thục
-w0178,顺序,shùnxù,5,0,thứ tự,thuận tự
-w0179,酸,suān,5,0,chua,toan
-w0180,随意,suíyì,5,1,tùy ý,tùy ý
-w0181,汤,tāng,5,0,"canh, súp",thang
-w0182,午餐,wǔcān,5,0,bữa trưa,ngọ xan
-w0183,咸,xián,5,0,mặn,hàm
-w0184,相同,xiāngtóng,5,0,giống nhau,tương đồng
-w0185,油,yóu,5,0,"dầu, mỡ",du
-w0186,正式,zhèngshì,5,0,chính thức,chính thức
-w0187,至少,zhìshǎo,5,0,ít nhất,chí thiểu
-w0188,中餐,zhōngcān,5,0,món Trung; bữa trưa,trung xan
-w0189,重视,zhòngshì,5,0,coi trọng,trọng thị
-w0190,主人,zhǔrén,5,1,"chủ nhà, chủ nhân",chủ nhân
-w0191,煮,zhǔ,5,1,"nấu, luộc",chử
-w0192,专门,zhuānmén,5,0,"chuyên, đặc biệt",chuyên môn
-w0193,尊重,zūnzhòng,5,0,tôn trọng,tôn trọng
-w0194,座位,zuòwèi,5,0,chỗ ngồi,tọa vị
-w0195,按时,ànshí,6,0,"đúng giờ, đúng hạn",án thời
-w0196,表,biǎo,6,0,"đồng hồ đeo tay; bảng, biểu mẫu",biểu
-w0197,步,bù,6,0,bước,bộ
-w0198,部,bù,6,0,"bộ (lượng từ phim, điện thoại…)",bộ
-w0199,打针,dǎzhēn,6,0,tiêm,đả châm
-w0200,大厅,dàtīng,6,0,đại sảnh,đại sảnh
-w0201,低,dī,6,0,thấp,đê
-w0202,地址,dìzhǐ,6,0,địa chỉ,địa chỉ
-w0203,翻译,fānyì,6,0,phiên dịch,phiên dịch
-w0204,赶快,gǎnkuài,6,0,"mau chóng, nhanh lên",cản khoái
-w0205,感觉,gǎnjué,6,0,"cảm giác, cảm thấy",cảm giác
-w0206,挂号,guàhào,6,1,đăng ký khám bệnh,quải hiệu
-w0207,光,guāng,6;10,0,"ánh sáng; hết sạch, chỉ",quang
-w0208,国籍,guójí,6,0,quốc tịch,quốc tịch
-w0209,过程,guòchéng,6,0,quá trình,quá trình
-w0210,汗,hàn,6,0,mồ hôi,hãn
-w0211,好,hǎo,6,0,dễ (làm); để,hảo
-w0212,护士,hùshi,6,0,y tá,hộ sĩ
-w0213,家庭,jiātíng,6,0,gia đình,gia đình
-w0214,降,jiàng,6,0,"hạ, giảm",giáng
-w0215,结果,jiéguǒ,6,0,kết quả; kết cục là,kết quả
-w0216,咳,ké,6,0,ho,khái
-w0217,咳嗽,késou,6,0,ho,khái thấu
-w0218,厉害,lìhai,6,0,"lợi hại, dữ dội",lệ hại
-w0219,难受,nánshòu,6,0,khó chịu,nan thụ
-w0220,偶尔,ǒu'ěr,6,0,thỉnh thoảng,ngẫu nhĩ
-w0221,排队,páiduì,6,0,xếp hàng,bài đội
-w0222,陪,péi,6,0,"đi cùng, ở bên",bồi
-w0223,情况,qíngkuàng,6,0,tình hình,tình huống
-w0224,身,shēn,6,0,"thân, người; bộ (quần áo)",thân
-w0225,收费,shōufèi,6,0,thu phí,thu phí
-w0226,体温,tǐwēn,6,0,thân nhiệt,thể ôn
-w0227,通,tōng,6,0,"thông, thông suốt",thông
-w0228,醒,xǐng,6,0,"tỉnh, thức dậy",tỉnh
-w0229,性,xìng,6,0,tính; giới tính,tính
-w0230,性别,xìngbié,6,0,giới tính,tính biệt
-w0231,严重,yánzhòng,6,0,nghiêm trọng,nghiêm trọng
-w0232,有效,yǒuxiào,6,0,"có hiệu lực, hiệu quả",hữu hiệu
-w0233,治疗,zhìliáo,6,1,điều trị,trị liệu
-w0234,笔,bǐ,7,1,bút; khoản (lượng từ tiền),bút
-w0235,便于,biànyú,7,0,"tiện cho, dễ cho",tiện vu
-w0236,采访,cǎifǎng,7,1,phỏng vấn (báo chí),thái phỏng
-w0237,产品,chǎnpǐn,7,1,sản phẩm,sản phẩm
-w0238,出差,chūchāi,7,0,đi công tác,xuất sai
-w0239,打扰,dǎrǎo,7,0,làm phiền,đả nhiễu
-w0240,点,diǎn,7,0,gọi (món); điểm,điểm
-w0241,调查,diàochá,7,0,"điều tra, khảo sát",điều tra
-w0242,份,fèn,7,0,"phần, bản (lượng từ)",phần
-w0243,改,gǎi,7,0,"sửa, đổi",cải
-w0244,管理,guǎnlǐ,7,0,quản lý,quản lí
-w0245,积累,jīlěi,7,0,tích lũy,tích lũy
-w0246,基础,jīchǔ,7,0,"nền tảng, cơ sở",cơ sở
-w0247,及时,jíshí,7,0,kịp thời,cập thời
-w0248,计划,jìhuà,7,0,kế hoạch,kế hoạch
-w0249,既然,jìrán,7,0,đã… thì,kí nhiên
-w0250,今后,jīnhòu,7,0,"sau này, từ nay về sau",kim hậu
-w0251,进入,jìnrù,7,0,"đi vào, bước vào",tiến nhập
-w0252,经验,jīngyàn,7,0,kinh nghiệm,kinh nghiệm
-w0253,看法,kànfǎ,7,0,"cách nhìn, quan điểm",khán pháp
-w0254,客户,kèhù,7,1,khách hàng,khách hộ
-w0255,困难,kùnnan,7,0,khó khăn,khốn nạn
-w0256,内容,nèiróng,7,0,nội dung,nội dung
-w0257,能力,nénglì,7,0,năng lực,năng lực
-w0258,缺点,quēdiǎn,7,0,khuyết điểm,khuyết điểm
-w0259,任务,rènwù,7,0,nhiệm vụ,nhiệm vụ
-w0260,社会,shèhuì,7,0,xã hội,xã hội
-w0261,生意,shēngyi,7,0,việc buôn bán,sinh ý
-w0262,实际,shíjì,7,0,thực tế,thực tế
-w0263,使,shǐ,7,0,"khiến, làm cho",sử
-w0264,市场,shìchǎng,7,0,"thị trường, chợ",thị trường
-w0265,谈,tán,7,0,"bàn, nói chuyện",đàm
-w0266,提前,tíqián,7,0,trước thời hạn,đề tiền
-w0267,细心,xìxīn,7,0,"cẩn thận, tỉ mỉ",tế tâm
-w0268,想法,xiǎngfǎ,7,0,"suy nghĩ, ý tưởng",tưởng pháp
-w0269,效果,xiàoguǒ,7,0,hiệu quả,hiệu quả
-w0270,一下,yíxià,7,0,"một chút, một lát",nhất hạ
-w0271,优点,yōudiǎn,7,0,ưu điểm,ưu điểm
-w0272,真正,zhēnzhèng,7,0,thật sự,chân chính
-w0273,熬夜,áoyè,8,1,thức khuya,ngao dạ
-w0274,不管,bùguǎn,8,0,"bất kể, cho dù",bất quản
-w0275,参观,cānguān,8,0,tham quan,tham quan
-w0276,乘坐,chéngzuò,8,0,"đi (tàu, xe, máy bay)",thừa tọa
-w0277,大自然,dàzìrán,8,0,thiên nhiên,đại tự nhiên
-w0278,戴,dài,8,0,"đeo, đội",đái
-w0279,放松,fàngsōng,8,0,thư giãn,phóng tùng
-w0280,风景,fēngjǐng,8,0,phong cảnh,phong cảnh
-w0281,否则,fǒuzé,8,0,nếu không thì,phủ tắc
-w0282,加班,jiābān,8,0,tăng ca,gia ban
-w0283,交通,jiāotōng,8,0,giao thông,giao thông
-w0284,郊区,jiāoqū,8,0,ngoại ô,giao khu
-w0285,紧张,jǐnzhāng,8,0,căng thẳng,khẩn trương
-w0286,景点,jǐngdiǎn,8,0,điểm tham quan,cảnh điểm
-w0287,景色,jǐngsè,8,0,cảnh sắc,cảnh sắc
-w0288,帽子,màozi,8,0,mũ,mạo tử
-w0289,美景,měijǐng,8,0,cảnh đẹp,mĩ cảnh
-w0290,美丽,měilì,8,0,xinh đẹp,mĩ lệ
-w0291,失去,shīqù,8,0,mất đi,thất khứ
-w0292,十分,shífēn,8,0,"rất, vô cùng",thập phân
-w0293,实际上,shíjìshàng,8,0,thực ra,thực tế thượng
-w0294,市区,shìqū,8,0,nội thành,thị khu
-w0295,首都,shǒudū,8,0,thủ đô,thủ đô
-w0296,提醒,tíxǐng,8,0,nhắc nhở,đề tỉnh
-w0297,外出,wàichū,8,0,ra ngoài,ngoại xuất
-w0298,下降,xiàjiàng,8,0,giảm xuống,hạ giáng
-w0299,相比,xiāngbǐ,8,0,so với,tương tỉ
-w0300,项目,xiàngmù,8,1,"dự án, hạng mục",hạng mục
-w0301,效率,xiàolǜ,8,1,hiệu suất,hiệu suất
-w0302,呀,yā,8,0,"à, nhé (trợ từ)",nha
-w0303,眼前,yǎnqián,8,0,trước mắt,nhãn tiền
-w0304,因此,yīncǐ,8,0,vì vậy,nhân thử
-w0305,游玩,yóuwán,8,0,vui chơi,du ngoạn
-w0306,与,yǔ,8,0,"và, với",dữ
-w0307,暂停,zàntíng,8,0,tạm dừng,tạm đình
-w0308,之后,zhīhòu,8,0,sau khi,chi hậu
-w0309,值得,zhídé,8,0,đáng,trị đắc
-w0310,主意,zhǔyi,8,0,"ý kiến, chủ ý",chủ ý
-w0311,爱情,àiqíng,9,0,tình yêu (đôi lứa),ái tình
-w0312,产生,chǎnshēng,9,0,"nảy sinh, sinh ra",sản sinh
-w0313,此,cǐ,9,0,"này, đây",thử
-w0314,从此,cóngcǐ,9,0,"từ đó, từ nay",tòng thử
-w0315,从来,cónglái,9,0,từ trước đến nay,tòng lai
-w0316,错过,cuòguò,9,0,bỏ lỡ,thác quá
-w0317,当时,dāngshí,9,0,lúc đó,đương thời
-w0318,对方,duìfāng,9,0,"đối phương, bên kia",đối phương
-w0319,负责,fùzé,9,0,"phụ trách, có trách nhiệm",phụ trách
-w0320,感动,gǎndòng,9,0,cảm động,cảm động
-w0321,感情,gǎnqíng,9,0,tình cảm,cảm tình
-w0322,感受,gǎnshòu,9,0,cảm nhận,cảm thụ
-w0323,共同,gòngtóng,9,0,"cùng nhau, chung",cộng đồng
-w0324,积极,jījí,9,0,tích cực,tích cực
-w0325,间,jiān,9,0,gian (lượng từ phòng),gian
-w0326,尽管,jǐnguǎn,9,0,mặc dù,tẫn quản
-w0327,经营,jīngyíng,9,1,kinh doanh,kinh doanh
-w0328,精彩,jīngcǎi,9,0,"đặc sắc, hấp dẫn",tinh thải
-w0329,浪漫,làngmàn,9,0,lãng mạn,lãng mạn
-w0330,理解,lǐjiě,9,0,"hiểu, thấu hiểu",lí giải
-w0331,美好,měihǎo,9,0,tốt đẹp,mĩ hảo
-w0332,耐心,nàixīn,9,0,kiên nhẫn,nại tâm
-w0333,巧克力,qiǎokèlì,9,0,sô-cô-la,xảo khắc lực
-w0334,人生,rénshēng,9,0,cuộc đời,nhân sinh
-w0335,日子,rìzi,9,0,"ngày tháng, cuộc sống",nhật tử
-w0336,深,shēn,9,0,"sâu, đậm",thâm
-w0337,实在,shízài,9,0,"thật sự, quả thật",thực tại
-w0338,吸引,xīyǐn,9,0,thu hút,hấp dẫn
-w0339,相互,xiānghù,9,0,lẫn nhau,tương hỗ
-w0340,幸福,xìngfú,9,0,hạnh phúc,hạnh phúc
-w0341,幸运,xìngyùn,9,1,may mắn,hạnh vận
-w0342,性格,xìnggé,9,0,tính cách,tính cách
-w0343,阳光,yángguāng,9,0,ánh nắng,dương quang
-w0344,印象,yìnxiàng,9,0,ấn tượng,ấn tượng
-w0345,幽默,yōumò,9,0,hài hước,u mặc
-w0346,尤其,yóuqí,9,0,đặc biệt là,vưu kì
-w0347,友情,yǒuqíng,9,0,tình bạn,hữu tình
-w0348,责任,zérèn,9,0,trách nhiệm,trách nhiệm
-w0349,支持,zhīchí,9,0,ủng hộ,chi trì
-w0350,祝,zhù,9,0,chúc,chúc
-w0351,差别,chābié,10,1,sự khác biệt,sai biệt
-w0352,此外,cǐwài,10,0,ngoài ra,thử ngoại
-w0353,低于,dīyú,10,0,thấp hơn,đê vu
-w0354,冻,dòng,10,1,"đông cứng, rét cóng",đống
-w0355,度,dù,10,1,độ (nhiệt độ),độ
-w0356,而,ér,10,0,"mà, còn, nhưng",nhi
-w0357,方言,fāngyán,10,1,phương ngữ,phương ngôn
-w0358,分类,fēnlèi,10,1,phân loại,phân loại
-w0359,各种,gèzhǒng,10,0,các loại,các chủng
-w0360,公里,gōnglǐ,10,0,ki-lô-mét,công lí
-w0361,寒假,hánjià,10,0,kỳ nghỉ đông,hàn giả
-w0362,后悔,hòuhuǐ,10,0,hối hận,hậu hối
-w0363,厚,hòu,10,0,dày,hậu
-w0364,环保,huánbǎo,10,0,bảo vệ môi trường,hoàn bảo
-w0365,较,jiào,10,0,"tương đối, khá",giác
-w0366,节约,jiéyuē,10,0,tiết kiệm,tiết ước
-w0367,举办,jǔbàn,10,0,tổ chức (sự kiện),cử biện
-w0368,拒绝,jùjué,10,0,từ chối,cự tuyệt
-w0369,开展,kāizhǎn,10,1,triển khai,khai triển
-w0370,垃圾,lājī,10,0,rác,lạp ngập
-w0371,浪费,làngfèi,10,0,lãng phí,lãng phí
-w0372,零下,líng xià,10,0,dưới 0 độ,linh hạ
-w0373,绿色,lǜsè,10,0,màu xanh lá; xanh (môi trường),lục sắc
-w0374,暖和,nuǎnhuo,10,0,ấm áp,noãn hòa
-w0375,普通话,pǔtōnghuà,10,0,tiếng phổ thông,phổ thông thoại
-w0376,气候,qìhòu,10,0,khí hậu,khí hậu
-w0377,气温,qìwēn,10,0,nhiệt độ không khí,khí ôn
-w0378,亲爱,qīn'ài,10,1,thân yêu,thân ái
-w0379,日常,rìcháng,10,0,thường ngày,nhật thường
-w0380,摄氏度,shèshìdù,10,0,độ C,nhiếp thị độ
-w0381,使用,shǐyòng,10,0,sử dụng,sử dụng
-w0382,受不了,shòubuliǎo,10,0,không chịu nổi,thụ bất liễu
-w0383,温度,wēndù,10,0,nhiệt độ,ôn độ
-w0384,误会,wùhuì,10,0,hiểu lầm,ngộ hội
-w0385,小伙子,xiǎohuǒzi,10,0,chàng trai trẻ,tiểu hỏa tử
-w0386,引起,yǐnqǐ,10,0,gây ra,dẫn khởi
-w0387,再次,zàicì,10,0,lần nữa,tái thứ
-w0388,植物,zhíwù,10,0,thực vật,thực vật
-w0389,资源,zīyuán,10,1,tài nguyên,tư nguyên
-w0390,棒,bàng,11,0,"giỏi, tuyệt",bổng
-w0391,成功,chénggōng,11,0,thành công,thành công
-w0392,重新,chóngxīn,11,0,"lại lần nữa, làm lại",trùng tân
-w0393,打招呼,dǎ zhāohu,11,0,chào hỏi,đả chiêu hô
-w0394,点名,diǎnmíng,11,0,điểm danh,điểm danh
-w0395,分数,fēnshù,11,0,điểm số,phân số
-w0396,丰富,fēngfù,11,0,phong phú,phong phú
-w0397,钢琴,gāngqín,11,0,đàn piano,cương cầm
-w0398,活,huó,11,0,sống,hoạt
-w0399,获取,huòqǔ,11,0,"thu được, lấy được",hoạch thủ
-w0400,即使,jíshǐ,11,0,cho dù,tức sử
-w0401,记录,jìlù,11,1,"ghi chép, kỷ lục",kí lục
-w0402,继续,jìxù,11,0,tiếp tục,kế tục
-w0403,家长,jiāzhǎng,11,0,phụ huynh,gia trưởng
-w0404,教授,jiàoshòu,11,0,giáo sư,giáo thụ
-w0405,科技,kējì,11,0,khoa học công nghệ,khoa kĩ
-w0406,口语,kǒuyǔ,11,0,"khẩu ngữ, nói",khẩu ngữ
-w0407,快速,kuàisù,11,0,nhanh chóng,khoái tốc
-w0408,老年,lǎonián,11,0,tuổi già,lão niên
-w0409,礼貌,lǐmào,11,0,"lễ phép, lịch sự",lễ mạo
-w0410,留,liú,11,0,"để lại, giữ lại",lưu
-w0411,律师,lǜshī,11,0,luật sư,luật sư
-w0412,目的,mùdì,11,0,mục đích,mục đích
-w0413,仍,réng,11,0,vẫn,nhưng
-w0414,散步,sànbù,11,0,đi dạo,tản bộ
-w0415,视频,shìpín,11,0,video,thị tần
-w0416,数字,shùzì,11,0,"chữ số, kỹ thuật số",số tự
-w0417,弹,tán,11,0,đánh (đàn),đàn
-w0418,网页,wǎngyè,11,0,trang web,võng hiệt
-w0419,网友,wǎngyǒu,11,0,"bạn trên mạng, cư dân mạng",võng hữu
-w0420,无聊,wúliáo,11,0,buồn chán,vô liêu
-w0421,线上,xiànshàng,11,0,trực tuyến,tuyến thượng
-w0422,线下,xiànxià,11,0,"trực tiếp, ngoại tuyến",tuyến hạ
-w0423,羡慕,xiànmù,11,0,"ngưỡng mộ, ghen tị",tiện mộ
-w0424,养成,yǎngchéng,11,0,hình thành (thói quen),dưỡng thành
-w0425,一生,yìshēng,11,0,cả đời,nhất sinh
-w0426,优秀,yōuxiù,11,0,xuất sắc,ưu tú
-w0427,准时,zhǔnshí,11,0,đúng giờ,chuẩn thời
-w0428,资料,zīliào,11,0,tư liệu,tư liệu
-w0429,自学,zìxué,11,0,tự học,tự học
-w0430,做法,zuòfǎ,11,0,cách làm,tố pháp
-w0431,鼻子,bízi,12,0,mũi,tị tử
-w0432,城,chéng,12,0,"thành phố, thành",thành
-w0433,打折,dǎzhé,12,0,giảm giá,đả chiết
-w0434,待,dāi,12,0,"ở lại, lưu lại",đãi
-w0435,道歉,dàoqiàn,12,0,xin lỗi,đạo khiểm
-w0436,烦,fán,12,0,"phiền, bực",phiền
-w0437,父母,fùmǔ,12,0,bố mẹ,phụ mẫu
-w0438,父亲,fùqīn,12,0,cha,phụ thân
-w0439,父子,fùzǐ,12,0,cha con,phụ tử
-w0440,估计,gūjì,12,0,"ước tính, đoán chừng",cổ kế
-w0441,挂,guà,12,0,treo,quải
-w0442,将,jiāng,12,0,sẽ,tương
-w0443,老家,lǎojiā,12,0,quê nhà,lão gia
-w0444,冷静,lěngjìng,12,0,bình tĩnh,lãnh tĩnh
-w0445,另外,lìngwài,12,0,ngoài ra,lánh ngoại
-w0446,毛衣,máoyī,12,0,áo len,mao y
-w0447,母亲,mǔqīn,12,0,mẹ,mẫu thân
-w0448,母子,mǔzǐ,12,0,mẹ con,mẫu tử
-w0449,年底,niándǐ,12,0,cuối năm,niên để
-w0450,暖,nuǎn,12,1,ấm,noãn
-w0451,批评,pīpíng,12,0,phê bình,phê bình
-w0452,脾气,píqi,12,0,tính khí,tì khí
-w0453,期,qī,12,0,"kỳ, số (lượng từ)",kì
-w0454,强,qiáng,12,0,"mạnh, giỏi",cường
-w0455,全,quán,12,0,"toàn bộ, đầy đủ",toàn
-w0456,伤心,shāngxīn,12,0,đau lòng,thương tâm
-w0457,商量,shāngliang,12,0,bàn bạc,thương lượng
-w0458,适合,shìhé,12,0,phù hợp,thích hợp
-w0459,售货员,shòuhuòyuán,12,1,nhân viên bán hàng,thụ hóa viên
-w0460,条件,tiáojiàn,12,0,điều kiện,điều kiện
-w0461,听力,tīnglì,12,0,nghe hiểu,thính lực
-w0462,脱,tuō,12,0,cởi,thoát
-w0463,卫生,wèishēng,12,0,vệ sinh,vệ sinh
-w0464,味道,wèidào,12,0,mùi vị,vị đạo
-w0465,闻,wén,12,0,ngửi,văn
-w0466,无论,wúlùn,12,0,bất luận,vô luận
-w0467,鲜,xiān,12,0,tươi; ngon ngọt,tiên
-w0468,样子,yàngzi,12,0,dáng vẻ,dạng tử
-w0469,勇敢,yǒnggǎn,12,0,dũng cảm,dũng cảm
-w0470,允许,yǔnxǔ,12,0,cho phép,duẫn hứa
-w0471,值,zhí,12,0,đáng giá,trị
-w0472,质量,zhìliàng,12,0,chất lượng,chất lượng
-w0473,自,zì,12,0,từ (văn viết),tự
-w0474,出现,chūxiàn,13,0,xuất hiện,xuất hiện
-w0475,传统,chuántǒng,13,1,truyền thống,truyền thống
-w0476,大约,dàyuē,13,0,khoảng chừng,đại ước
-w0477,到来,dàolái,13,0,"đến, sự đến",đáo lai
-w0478,反向,fǎnxiàng,13,1,ngược chiều,phản hướng
-w0479,赶,gǎn,13,0,"vội, đuổi kịp",cản
-w0480,喊,hǎn,13,0,"hét, gọi to",hảm
-w0481,回忆,huíyì,13,0,"hồi ức, nhớ lại",hồi ức
-w0482,级,jí,13,1,"cấp, bậc",cấp
-w0483,记忆,jìyì,13,1,"trí nhớ, ký ức",kí ức
-w0484,街道,jiēdào,13,0,đường phố,nhai đạo
-w0485,节假日,jiéjiàrì,13,0,ngày lễ tết,tiết giả nhật
-w0486,景区,jǐngqū,13,0,khu thắng cảnh,cảnh khu
-w0487,剧院,jùyuàn,13,0,nhà hát,kịch viện
-w0488,开玩笑,kāi wánxiào,13,0,đùa,khai ngoạn tiếu
-w0489,烤,kǎo,13,0,nướng,khảo
-w0490,老虎,lǎohǔ,13,0,con hổ,lão hổ
-w0491,美,měi,13,0,đẹp,mĩ
-w0492,美食,měishí,13,0,món ngon,mĩ thực
-w0493,年夜饭,niányèfàn,13,1,bữa cơm tất niên,niên dạ phạn
-w0494,葡萄,pútao,13,0,nho,bồ đào
-w0495,千万,qiānwàn,13,0,"nhất định, ngàn vạn lần",thiên vạn
-w0496,巧,qiǎo,13,0,"khéo, trùng hợp",xảo
-w0497,区,qū,13,0,khu,khu
-w0498,人员,rényuán,13,0,nhân viên,nhân viên
-w0499,仍然,réngrán,13,0,"vẫn, vẫn còn",nhưng nhiên
-w0500,树林,shùlín,13,0,rừng cây,thụ lâm
-w0501,铁路,tiělù,13,1,đường sắt,thiết lộ
-w0502,童年,tóngnián,13,0,tuổi thơ,đồng niên
-w0503,团圆,tuányuán,13,1,đoàn viên,đoàn viên
-w0504,西红柿,xīhóngshì,13,0,cà chua,tây hồng thị
-w0505,香,xiāng,13,0,thơm,hương
-w0506,兄弟,xiōngdì,13,0,anh em,huynh đệ
-w0507,熊,xióng,13,0,con gấu,hùng
-w0508,演出,yǎnchū,13,0,biểu diễn,diễn xuất
-w0509,已,yǐ,13,0,đã,dĩ
-w0510,意义,yìyì,13,1,ý nghĩa,ý nghĩa
-w0511,有着,yǒuzhe,13,0,có,hữu trước
-w0512,月饼,yuèbing,13,0,bánh trung thu,nguyệt bính
-w0513,之中,zhīzhōng,13,0,trong số,chi trung
-w0514,中年,zhōngnián,13,0,trung niên,trung niên
-w0515,左右,zuǒyòu,13,0,"khoảng, chừng",tả hữu
-w0516,作为,zuòwéi,13,0,với tư cách là,tác vi
-w0517,抱歉,bàoqiàn,14,0,"xin lỗi, áy náy",bão khiểm
-w0518,本,běn,14,1,"quyển; vốn, gốc",bản
-w0519,表示,biǎoshì,14,0,"biểu thị, bày tỏ",biểu thị
-w0520,不光,bùguāng,14,0,không chỉ,bất quang
-w0521,茶叶,cháyè,14,0,lá trà,trà diệp
-w0522,超过,chāoguò,14,0,vượt quá,siêu quá
-w0523,促销,cùxiāo,14,1,khuyến mãi,xúc tiêu
-w0524,低价,dījià,14,0,giá thấp,đê giá
-w0525,对于,duìyú,14,0,đối với,đối vu
-w0526,分为,fēnwéi,14,0,chia thành,phân vi
-w0527,各位,gèwèi,14,0,các vị,các vị
-w0528,顾客,gùkè,14,0,khách hàng,cố khách
-w0529,广播,guǎngbō,14,0,phát thanh,quảng bá
-w0530,广告,guǎnggào,14,0,quảng cáo,quảng cáo
-w0531,盒子,hézi,14,0,hộp,hạp tử
-w0532,加上,jiāshàng,14,0,cộng thêm,gia thượng
-w0533,价钱,jiàqián,14,0,giá tiền,giá tiền
-w0534,假日,jiàrì,14,0,ngày nghỉ,giả nhật
-w0535,减,jiǎn,14,0,"giảm, trừ",giảm
-w0536,降价,jiàngjià,14,0,giảm giá,giáng giá
-w0537,究竟,jiūjìng,14,0,rốt cuộc,cứu cánh
-w0538,两,liǎng,14,0,lạng (50g),lạng
-w0539,满,mǎn,14,0,đầy; hài lòng,mãn
-w0540,盲盒,mánghé,14,1,hộp mù,manh hạp
-w0541,牌子,páizi,14,0,nhãn hiệu; biển,bài tử
-w0542,缺,quē,14,0,thiếu,khuyết
-w0543,商品,shāngpǐn,14,0,hàng hóa,thương phẩm
-w0544,商业,shāngyè,14,1,thương mại,thương nghiệp
-w0545,使得,shǐde,14,1,khiến cho,sử đắc
-w0546,首先,shǒuxiān,14,0,trước tiên,thủ tiên
-w0547,态度,tàidù,14,0,thái độ,thái độ
-w0548,袜子,wàzi,14,0,"tất, vớ",miệt tử
-w0549,外套,wàitào,14,0,áo khoác,ngoại sáo
-w0550,许多,xǔduō,14,0,rất nhiều,hứa đa
-w0551,样式,yàngshì,14,1,kiểu dáng,dạng thức
-w0552,友好,yǒuhǎo,14,0,"hữu nghị, thân thiện",hữu hảo
-w0553,暂时,zànshí,14,0,tạm thời,tạm thời
-w0554,者,zhě,14,0,người (hậu tố),giả
-w0555,种类,zhǒnglèi,14,1,chủng loại,chủng loại
-w0556,装,zhuāng,14,0,"đựng, lắp; giả vờ",trang
-w0557,仔细,zǐxì,14,0,"tỉ mỉ, kỹ càng",tử tế
-w0558,报名,bàomíng,15,0,đăng ký,báo danh
-w0559,笔试,bǐshì,15,0,thi viết,bút thí
-w0560,毕业生,bìyèshēng,15,0,sinh viên tốt nghiệp,tất nghiệp sinh
-w0561,不论,búlùn,15,0,bất luận,bất luận
-w0562,不如,bùrú,15,0,không bằng,bất như
-w0563,部门,bùmén,15,0,"bộ phận, phòng ban",bộ môn
-w0564,答,dá,15,0,trả lời,đáp
-w0565,答案,dá'àn,15,0,đáp án,đáp án
-w0566,单位,dānwèi,15,0,"đơn vị, cơ quan",đơn vị
-w0567,短信,duǎnxìn,15,0,tin nhắn,đoản tín
-w0568,负责人,fùzérén,15,0,người phụ trách,phụ trách nhân
-w0569,工厂,gōngchǎng,15,0,nhà máy,công xưởng
-w0570,规定,guīdìng,15,0,quy định,quy định
-w0571,激动,jīdòng,15,0,xúc động,kích động
-w0572,经历,jīnglì,15,0,trải qua; kinh nghiệm sống,kinh lịch
-w0573,镜子,jìngzi,15,0,gương,kính tử
-w0574,考虑,kǎolǜ,15,0,cân nhắc,khảo lự
-w0575,课堂,kètáng,15,0,lớp học,khóa đường
-w0576,肯定,kěndìng,15,0,"chắc chắn, khẳng định",khẳng định
-w0577,理发,lǐfà,15,0,cắt tóc,lí phát
-w0578,例如,lìrú,15,0,ví dụ như,lệ như
-w0579,面试,miànshì,15,0,phỏng vấn (xin việc),diện thí
-w0580,能够,nénggòu,15,0,có thể,năng cấu
-w0581,期中,qīzhōng,15,0,giữa kỳ,kì trung
-w0582,扔,rēng,15,0,"vứt, ném",nhưng
-w0583,实习,shíxí,15,1,thực tập,thực tập
-w0584,填写,tiánxiě,15,0,điền (vào mẫu),điền tả
-w0585,完全,wánquán,15,0,hoàn toàn,hoàn toàn
-w0586,细节,xìjié,15,1,chi tiết,tế tiết
-w0587,消息,xiāoxi,15,0,tin tức,tiêu tức
-w0588,医药,yīyào,15,1,y dược,y dược
-w0589,应聘,yìngpìn,15,0,ứng tuyển,ứng sính
-w0590,由,yóu,15,0,do (ai làm),do
-w0591,运用,yùnyòng,15,1,vận dụng,vận dụng
-w0592,招聘,zhāopìn,15,0,tuyển dụng,chiêu sính
-w0593,职业,zhíyè,15,0,nghề nghiệp,chức nghiệp
-w0594,自我,zìwǒ,15,1,"bản thân, tự mình",tự ngã
-w0595,把握,bǎwò,16,1,"nắm chắc, nắm bắt",bả ác
-w0596,本来,běnlái,16,0,"vốn dĩ, ban đầu",bản lai
-w0597,标准,biāozhǔn,16,0,tiêu chuẩn; chuẩn,tiêu chuẩn
-w0598,并且,bìngqiě,16,0,"và, đồng thời",tịnh thả
-w0599,不便,búbiàn,16,0,bất tiện,bất tiện
-w0600,不得不,bùdébù,16,0,"đành phải, buộc phải",bất đắc bất
-w0601,部,bù,16,0,bộ phận; bộ (lượng từ),bộ
-w0602,部分,bùfen,16,0,"bộ phận, phần",bộ phận
-w0603,错误,cuòwù,16,0,"sai lầm, lỗi",thác ngộ
-w0604,等到,děngdào,16,0,đợi đến khi,đẳng đáo
-w0605,赶上,gǎnshàng,16,0,"đuổi kịp, kịp",cản thượng
-w0606,关键,guānjiàn,16,0,then chốt,quan kiện
-w0607,观看,guānkàn,16,0,xem,quan khán
-w0608,逛,guàng,16,0,dạo,cuống
-w0609,忽然,hūrán,16,0,bỗng nhiên,hốt nhiên
-w0610,接受,jiēshòu,16,0,"tiếp nhận, chấp nhận",tiếp thụ
-w0611,可惜,kěxī,16,0,đáng tiếc,khả tích
-w0612,例子,lìzi,16,0,ví dụ,lệ tử
-w0613,灵活,línghuó,16,1,linh hoạt,linh hoạt
-w0614,旅行,lǚxíng,16,0,du lịch,lữ hành
-w0615,轻松,qīngsōng,16,0,"thoải mái, nhẹ nhàng",khinh tùng
-w0616,取得,qǔdé,16,0,giành được,thủ đắc
-w0617,取消,qǔxiāo,16,0,hủy bỏ,thủ tiêu
-w0618,却,què,16,0,"lại, nhưng lại",khước
-w0619,确实,quèshí,16,0,quả thực,xác thực
-w0620,失望,shīwàng,16,0,thất vọng,thất vọng
-w0621,时间表,shíjiānbiǎo,16,0,thời gian biểu,thời gian biểu
-w0622,说不定,shuōbudìng,16,0,"biết đâu, có khi",thuyết bất định
-w0623,调整,tiáozhěng,16,1,điều chỉnh,điều chỉnh
-w0624,推迟,tuīchí,16,0,hoãn lại,thôi trì
-w0625,无法,wúfǎ,16,0,không thể,vô pháp
-w0626,相反,xiāngfǎn,16,0,ngược lại,tương phản
-w0627,详细,xiángxì,16,0,"chi tiết, tỉ mỉ",tường tế
-w0628,严格,yángé,16,0,nghiêm khắc,nghiêm cách
-w0629,也许,yěxǔ,16,0,có lẽ,dã hứa
-w0630,一切,yíqiè,16,0,tất cả,nhất thiết
-w0631,有趣,yǒuqù,16,0,thú vị,hữu thú
-w0632,约,yuē,16,0,hẹn,ước
-w0633,早晨,zǎochen,16,0,buổi sáng sớm,tảo thần
-w0634,增加,zēngjiā,16,0,tăng thêm,tăng gia
-w0635,只好,zhǐhǎo,16,0,đành phải,chỉ hảo
-w0636,表扬,biǎoyáng,17,0,"khen ngợi, biểu dương",biểu dương
-w0637,饼干,bǐnggān,17,0,bánh quy,bính can
-w0638,不断,búduàn,17,0,không ngừng,bất đoạn
-w0639,操场,cāochǎng,17,0,sân vận động (trường),thao trường
-w0640,大赛,dàsài,17,0,cuộc thi lớn,đại tái
-w0641,动作,dòngzuò,17,0,động tác,động tác
-w0642,队,duì,17,0,đội,đội
-w0643,队员,duìyuán,17,0,thành viên đội,đội viên
-w0644,鼓励,gǔlì,17,0,khích lệ,cổ lệ
-w0645,果汁,guǒzhī,17,0,nước ép,quả trấp
-w0646,好处,hǎochù,17,0,lợi ích,hảo xứ
-w0647,会员,huìyuán,17,0,hội viên,hội viên
-w0648,火,huǒ,17,0,"nổi, hot; lửa",hỏa
-w0649,健身,jiànshēn,17,0,tập thể hình,kiện thân
-w0650,健身房,jiànshēnfáng,17,0,phòng gym,kiện thân phòng
-w0651,叫作,jiàozuò,17,0,gọi là,khiếu tác
-w0652,教练,jiàoliàn,17,0,huấn luyện viên,giáo luyện
-w0653,仅仅,jǐnjǐn,17,0,"chỉ, vẻn vẹn",cận cận
-w0654,进步,jìnbù,17,1,tiến bộ,tiến bộ
-w0655,科学,kēxué,17,0,khoa học,khoa học
-w0656,连,lián,17,0,ngay cả,liên
-w0657,路过,lùguò,17,0,đi ngang qua,lộ quá
-w0658,梦,mèng,17,0,giấc mơ,mộng
-w0659,梦想,mèngxiǎng,17,0,ước mơ,mộng tưởng
-w0660,乒乓球,pīngpāngqiú,17,0,bóng bàn,binh bàng cầu
-w0661,其中,qízhōng,17,0,trong đó,kì trung
-w0662,球队,qiúduì,17,0,đội bóng,cầu đội
-w0663,球迷,qiúmí,17,0,người hâm mộ bóng,cầu mê
-w0664,全身,quánshēn,17,0,toàn thân,toàn thân
-w0665,设备,shèbèi,17,1,thiết bị,thiết bị
-w0666,受伤,shòushāng,17,0,bị thương,thụ thương
-w0667,帅,shuài,17,0,đẹp trai,soái
-w0668,酸奶,suānnǎi,17,0,sữa chua,toan nãi
-w0669,趟,tàng,17,0,"chuyến, lượt",thảng
-w0670,体重,tǐzhòng,17,0,cân nặng,thể trọng
-w0671,项,xiàng,17,0,hạng mục (lượng từ),hạng
-w0672,训练,xùnliàn,17,1,huấn luyện,huấn luyện
-w0673,赢,yíng,17,0,thắng,doanh
-w0674,赢得,yíngdé,17,0,giành được,doanh đắc
-w0675,之,zhī,17,0,của (văn viết),chi
-w0676,准确,zhǔnquè,17,0,chính xác,chuẩn xác
-w0677,3D打印机,3D dǎyìnjī,18,0,máy in 3D,3D đả ấn cơ
-w0678,AI眼镜,AI yǎnjìng,18,0,kính AI,AI nhãn kính
-w0679,按,àn,18,0,"ấn, bấm; theo",án
-w0680,办事,bànshì,18,0,"làm việc, làm thủ tục",biện sự
-w0681,不必,búbì,18,0,không cần,bất tất
-w0682,猜,cāi,18,0,đoán,sai
-w0683,差点儿,chàdiǎnr,18,0,suýt nữa,sai điểm nhi
-w0684,出口,chūkǒu,18,0,lối ra; xuất khẩu,xuất khẩu
-w0685,厨师,chúshī,18,0,đầu bếp,trù sư
-w0686,大大,dàdà,18,0,"rất nhiều, đáng kể",đại đại
-w0687,到底,dàodǐ,18,0,rốt cuộc,đáo để
-w0688,点赞,diǎnzàn,18,1,"bấm thích, like",điểm tán
-w0689,对,duì,18,0,đúng; đối với,đối
-w0690,多样,duōyàng,18,0,đa dạng,đa dạng
-w0691,二维码,èrwéimǎ,18,1,mã QR,nhị duy mã
-w0692,费用,fèiyong,18,0,chi phí,phí dụng
-w0693,各地,gèdì,18,0,các nơi,các địa
-w0694,各个,gègè,18,0,"từng, các",các cá
-w0695,共享单车,gòngxiǎng dānchē,18,1,xe đạp công cộng,cộng hưởng đơn xa
-w0696,互联网,hùliánwǎng,18,0,internet,hỗ liên võng
-w0697,仅,jǐn,18,0,chỉ,cận
-w0698,拍,pāi,18,0,chụp; vỗ,phách
-w0699,亲戚,qīnqi,18,0,họ hàng,thân thích
-w0700,取,qǔ,18,0,"lấy, rút",thủ
-w0701,然而,rán'ér,18,0,tuy nhiên,nhiên nhi
-w0702,上门,shàngmén,18,0,đến tận nhà,thượng môn
-w0703,说明,shuōmíng,18,0,"giải thích, cho thấy",thuyết minh
-w0704,讨论,tǎolùn,18,0,thảo luận,thảo luận
-w0705,提出,tíchū,18,0,"đưa ra, đề xuất",đề xuất
-w0706,推,tuī,18,0,đẩy,thôi
-w0707,推出,tuīchū,18,0,"tung ra, ra mắt",thôi xuất
-w0708,现有,xiànyǒu,18,0,hiện có,hiện hữu
-w0709,小吃,xiǎochī,18,0,món ăn vặt,tiểu khiết
-w0710,小组,xiǎozǔ,18,0,nhóm,tiểu tổ
-w0711,演,yǎn,18,0,diễn,diễn
-w0712,预约,yùyuē,18,1,đặt hẹn trước,dự ước
-w0713,原因,yuányīn,18,0,nguyên nhân,nguyên nhân
-w0714,注册,zhùcè,18,1,đăng ký (tài khoản),chú sách
-w0715,著名,zhùmíng,18,0,nổi tiếng,trứ danh
-w0716,版,bǎn,19,1,"bản, phiên bản",bản
-w0717,报考,bàokǎo,19,0,đăng ký dự thi,báo khảo
-w0718,点头,diǎntóu,19,0,gật đầu,điểm đầu
-w0719,读者,dúzhě,19,0,độc giả,độc giả
-w0720,度假,dùjià,19,0,đi nghỉ dưỡng,độ giả
-w0721,歌声,gēshēng,19,0,tiếng hát,ca thanh
-w0722,歌手,gēshǒu,19,0,ca sĩ,ca thủ
-w0723,功夫,gōngfu,19,0,công phu; võ thuật,công phu
-w0724,功课,gōngkè,19,0,"bài tập, bài vở",công khóa
-w0725,鼓掌,gǔzhǎng,19,1,vỗ tay,cổ chưởng
-w0726,观众,guānzhòng,19,0,khán giả,quan chúng
-w0727,话剧,huàjù,19,0,kịch nói,thoại kịch
-w0728,获奖,huòjiǎng,19,0,đoạt giải,hoạch tưởng
-w0729,奖,jiǎng,19,0,giải thưởng,tưởng
-w0730,留下,liúxia,19,0,để lại,lưu hạ
-w0731,内心,nèixīn,19,0,nội tâm,nội tâm
-w0732,排,pái,19,0,xếp hàng; hàng,bài
-w0733,期待,qīdài,19,1,mong đợi,kì đãi
-w0734,青年,qīngnián,19,0,thanh niên,thanh niên
-w0735,庆祝,qìngzhù,19,0,"chúc mừng, ăn mừng",khánh chúc
-w0736,全部,quánbù,19,0,toàn bộ,toàn bộ
-w0737,入,rù,19,0,vào,nhập
-w0738,入口,rùkǒu,19,0,lối vào,nhập khẩu
-w0739,少年,shàonián,19,0,thiếu niên,thiếu niên
-w0740,世纪,shìjì,19,0,thế kỷ,thế kỉ
-w0741,图片,túpiàn,19,0,hình ảnh,đồ phiến
-w0742,文学,wénxué,19,1,văn học,văn học
-w0743,文章,wénzhāng,19,0,"bài văn, bài viết",văn chương
-w0744,文字,wénzì,19,0,"chữ viết, văn tự",văn tự
-w0745,演唱,yǎnchàng,19,0,biểu diễn hát,diễn xướng
-w0746,演员,yǎnyuán,19,0,diễn viên,diễn viên
-w0747,邀请,yāoqǐng,19,0,mời,yêu thỉnh
-w0748,艺术,yìshù,19,0,nghệ thuật,nghệ thuật
-w0749,整理,zhěnglǐ,19,0,"sắp xếp, chỉnh lý",chỉnh lí
-w0750,指,zhǐ,19,0,chỉ; ngón tay,chỉ
-w0751,转发,zhuǎnfā,19,0,"chia sẻ lại, chuyển tiếp",chuyển phát
-w0752,自信,zìxìn,19,0,tự tin,tự tín
-w0753,作家,zuòjiā,19,0,nhà văn,tác gia
-w0754,作品,zuòpǐn,19,0,tác phẩm,tác phẩm
-w0755,作者,zuòzhě,19,0,tác giả,tác giả
-w0756,安检,ānjiǎn,20,0,kiểm tra an ninh,an kiểm
-w0757,百分之,bǎi fēn zhī,20,0,phần trăm,bách phân chi
-w0758,车速,chēsù,20,0,tốc độ xe,xa tốc
-w0759,乘,chéng,20,0,đi (phương tiện),thừa
-w0760,窗户,chuānghu,20,0,cửa sổ,song hộ
-w0761,从中,cóngzhōng,20,0,từ trong đó,tòng trung
-w0762,大巴,dàbā,20,0,"xe buýt lớn, xe khách",đại ba
-w0763,当,dàng,20,1,"coi là, xem như",đương
-w0764,导游,dǎoyóu,20,0,hướng dẫn viên du lịch,đạo du
-w0765,道路,dàolù,20,0,đường sá,đạo lộ
-w0766,登机,dēngjī,20,0,lên máy bay,đăng cơ
-w0767,动车,dòngchē,20,0,tàu cao tốc (động xa),động xa
-w0768,堵车,dǔchē,20,0,tắc đường,đổ xa
-w0769,烦恼,fánnǎo,20,0,"phiền não, buồn phiền",phiền não
-w0770,航班,hángbān,20,0,chuyến bay,hàng ban
-w0771,红包,hóngbāo,20,0,"lì xì, bao lì xì",hồng bao
-w0772,节省,jiéshěng,20,1,tiết kiệm,tiết tỉnh
-w0773,解释,jiěshì,20,0,giải thích,giải thích
-w0774,卷,juàn,20,1,"quyển, cuộn",quyển
-w0775,靠,kào,20,1,dựa vào,kháo
-w0776,里,lǐ,20,1,dặm (500m),lí
-w0777,列,liè,20,0,"đoàn, chuyến (lượng từ tàu)",liệt
-w0778,流利,liúlì,20,0,lưu loát,lưu lợi
-w0779,旅客,lǚkè,20,0,"hành khách, du khách",lữ khách
-w0780,民族,mínzú,20,0,dân tộc,dân tộc
-w0781,难道,nándào,20,0,lẽ nào,nan đạo
-w0782,牌,pái,20,0,"biển, nhãn; thẻ",bài
-w0783,泼,pō,20,1,"tạt, hắt (nước)",bát
-w0784,少数,shǎoshù,20,0,số ít,thiểu số
-w0785,所有,suǒyǒu,20,0,tất cả,sở hữu
-w0786,特点,tèdiǎn,20,0,đặc điểm,đặc điểm
-w0787,晚餐,wǎncān,20,0,bữa tối,vãn xan
-w0788,无,wú,20,0,"không, không có",vô
-w0789,细,xì,20,0,"nhỏ, mảnh; tỉ mỉ",tế
-w0790,小说,xiǎoshuō,20,0,tiểu thuyết,tiểu thuyết
-w0791,要是,yàoshi,20,0,nếu,yếu thị
-w0792,夜,yè,20,1,đêm,dạ
-w0793,意见,yìjiàn,20,0,ý kiến,ý kiến
-w0794,值机,zhíjī,20,1,làm thủ tục lên máy bay,trị cơ
-w0795,转机,zhuǎnjī,20,0,nối chuyến bay,chuyển cơ
-w0796,总结,zǒngjié,20,0,tổng kết,tổng kết
+id,hanzi,pinyin,lessons,beyond,meaning_en,meaning_vi,hanviet
+w0001,本科,běnkē,1,0,undergraduate (bachelor's) program,đại học hệ chính quy (cử nhân),bản khoa
+w0002,表现,biǎoxiàn,1,0,"to show, perform; performance","biểu hiện, thể hiện",biểu hiện
+w0003,博士,bóshì,1,0,"PhD, doctorate",tiến sĩ,bác sĩ
+w0004,材料,cáiliào,1,0,"materials, documents; material",tài liệu; vật liệu,tài liệu
+w0005,成为,chéngwéi,1,0,to become,trở thành,thành vi
+w0006,当,dāng,1,0,"to work as, serve as; when","làm, đảm nhiệm; khi",đương
+w0007,方面,fāngmiàn,1,0,"aspect, side, respect","phương diện, mặt",phương diện
+w0008,国际,guójì,1,0,international,quốc tế,quốc tế
+w0009,活动,huódòng,1,0,"activity, event",hoạt động,hoạt động
+w0010,获得,huòdé,1,0,"to obtain, gain, win","giành được, đạt được",hoạch đắc
+w0011,加油,jiāyóu,1,0,"come on!, keep it up; to refuel",cố lên; đổ xăng,gia du
+w0012,减轻,jiǎnqīng,1,0,"to lighten, reduce",giảm nhẹ,giảm khinh
+w0013,将来,jiānglái,1,0,future,tương lai,tương lai
+w0014,奖学金,jiǎngxuéjīn,1,0,scholarship,học bổng,tưởng học kim
+w0015,交流,jiāoliú,1,0,"to exchange, communicate","giao lưu, trao đổi",giao lưu
+w0016,教师,jiàoshī,1,0,teacher,giáo viên,giáo sư
+w0017,教育,jiàoyù,1,0,education; to educate,giáo dục,giáo dục
+w0018,经济,jīngjì,1,0,economy; economics,kinh tế,kinh tế
+w0019,课程,kèchéng,1,0,"course, curriculum","chương trình học, môn học",khóa trình
+w0020,另,lìng,1,0,"other, another; separately","khác, riêng",lánh
+w0021,贸易,màoyì,1,1,trade,thương mại,mậu dịch
+w0022,签证,qiānzhèng,1,0,visa,"thị thực, visa",thiêm chứng
+w0023,任何,rènhé,1,0,any,bất kỳ,nhậm hà
+w0024,入学,rùxué,1,0,to enroll (in school),nhập học,nhập học
+w0025,申请,shēnqǐng,1,0,to apply (for),"xin, nộp đơn",thân thỉnh
+w0026,食堂,shítáng,1,0,"canteen, dining hall",nhà ăn,thực đường
+w0027,适应,shìyìng,1,0,"to adapt, get used to",thích ứng,thích ứng
+w0028,硕士,shuòshì,1,0,master's degree,thạc sĩ,thạc sĩ
+w0029,随着,suízhe,1,0,"along with, as","cùng với, theo",tùy trước
+w0030,通过,tōngguò,1,0,"to pass (an exam); through, by means of",thông qua; vượt qua (kỳ thi),thông quá
+w0031,通知,tōngzhī,1,0,to notify; notice,thông báo,thông tri
+w0032,压力,yālì,1,0,"pressure, stress",áp lực,áp lực
+w0033,研究,yánjiū,1,0,research; to study,nghiên cứu,nghiên cứu
+w0034,研究生,yánjiūshēng,1,0,postgraduate student,học viên cao học,nghiên cứu sinh
+w0035,要是,yàoshi,1,0,if,nếu,yếu thị
+w0036,证,zhèng,1,0,"certificate, card","giấy chứng nhận, thẻ",chứng
+w0037,证件,zhèngjiàn,1,0,"ID papers, credentials",giấy tờ tùy thân,chứng kiện
+w0038,知识,zhīshi,1,0,knowledge,kiến thức,tri thức
+w0039,专业,zhuānyè,1,0,"major, specialty",chuyên ngành,chuyên nghiệp
+w0040,座,zuò,1,0,"measure word (buildings, mountains)","tòa, ngọn (lượng từ)",tọa
+w0041,毕业,bìyè,2,0,to graduate,tốt nghiệp,tất nghiệp
+w0042,并,bìng,2,0,and; (before 不/没) not at all,và; (trước 不/没) hoàn toàn (không),tịnh
+w0043,不过,búguò,2,0,"but, however","nhưng, có điều",bất quá
+w0044,查看,chákàn,2,0,"to check, look over","xem xét, kiểm tra",tra khán
+w0045,查找,cházhǎo,2,0,"to search for, look up",tra tìm,tra trảo
+w0046,出租,chūzū,2,0,to rent out,cho thuê,xuất tô
+w0047,厨房,chúfáng,2,0,kitchen,nhà bếp,trù phòng
+w0048,房东,fángdōng,2,0,landlord,chủ nhà (cho thuê),phòng đông
+w0049,房租,fángzū,2,0,rent,tiền thuê nhà,phòng tô
+w0050,感,gǎn,2,0,to feel; sense,cảm thấy; cảm giác,cảm
+w0051,工资,gōngzī,2,0,"salary, wages",tiền lương,công tư
+w0052,基本上,jīběnshàng,2,0,basically,về cơ bản,cơ bản thượng
+w0053,价格,jiàgé,2,0,price,giá cả,giá cách
+w0054,建议,jiànyì,2,0,to suggest; suggestion,"đề nghị, kiến nghị",kiến nghị
+w0055,接着,jiēzhe,2,0,"next, then","tiếp theo, tiếp đó",tiếp trước
+w0056,就是,jiùshì,2;10,0,"exactly, just; even if",chính là; cho dù,tựu thị
+w0057,客厅,kètīng,2,0,living room,phòng khách,khách sảnh
+w0058,恐怕,kǒngpà,2,0,"I'm afraid, probably",e rằng,khủng phạ
+w0059,理想,lǐxiǎng,2,0,ideal; dream,lý tưởng,lí tưởng
+w0060,亮,liàng,2,0,bright,sáng,lượng
+w0061,毛巾,máojīn,2,0,towel,khăn mặt,mao cân
+w0062,嗯,ǹg,2,0,"uh-huh, mm","ừ, ừm",ân
+w0063,平常,píngcháng,2,0,usually; ordinary,"bình thường, thường ngày",bình thường
+w0064,热闹,rènao,2,0,"lively, bustling",náo nhiệt,nhiệt náo
+w0065,日记,rìjì,2,0,diary,nhật ký,nhật kí
+w0066,入住,rùzhù,2,0,to move in; check in,"nhận phòng, dọn vào ở",nhập trú
+w0067,收拾,shōushi,2,0,to tidy up,dọn dẹp,thu thập
+w0068,顺利,shùnlì,2,0,"smooth, successful",thuận lợi,thuận lợi
+w0069,台,tái,2,0,measure word (machines),"chiếc, cái (lượng từ máy)",đài
+w0070,同时,tóngshí,2,0,at the same time,đồng thời,đồng thời
+w0071,位置,wèizhi,2,1,"location, position",vị trí,vị trí
+w0072,信息,xìnxī,2,0,information,thông tin,tín tức
+w0073,由于,yóuyú,2,0,"due to, because of","do, bởi vì",do vu
+w0074,整个,zhěnggè,2,0,"whole, entire","toàn bộ, cả",chỉnh cá
+w0075,种,zhòng,2,0,"to plant, grow",trồng,chủng
+w0076,周围,zhōuwéi,2,0,surroundings; around,xung quanh,chu vi
+w0077,租,zū,2,0,to rent,thuê,tô
+w0078,保护,bǎohù,3,0,to protect,bảo vệ,bảo hộ
+w0079,保证,bǎozhèng,3,0,"to guarantee, ensure","bảo đảm, cam đoan",bảo chứng
+w0080,不仅,bùjǐn,3,0,not only,không những,bất cận
+w0081,等,děng,3;5,0,to wait; until; etc.,đợi; đợi đến khi; vân vân,đẳng
+w0082,订,dìng,3,0,"to book, order","đặt (vé, phòng)",đính
+w0083,法律,fǎlǜ,3,0,law,pháp luật,pháp luật
+w0084,改变,gǎibiàn,3,0,to change,thay đổi,cải biến
+w0085,个人,gèrén,3,1,"individual, personal",cá nhân,cá nhân
+w0086,购物,gòuwù,3,0,to shop,mua sắm,cấu vật
+w0087,管,guǎn,3,0,"to manage, mind; tube","quản, lo; ống",quản
+w0088,货,huò,3,0,goods,hàng hóa,hóa
+w0089,技术,jìshù,3,0,"technology, skill","kỹ thuật, công nghệ",kĩ thuật
+w0090,寄,jì,3,0,"to mail, send",gửi (bưu kiện),kí
+w0091,结账,jiézhàng,3,0,"to pay the bill, check out",thanh toán (hóa đơn),kết trướng
+w0092,进行,jìnxíng,3,0,"to carry out, conduct",tiến hành,tiến hành
+w0093,快递,kuàidì,3,0,express delivery,chuyển phát nhanh,khoái đệ
+w0094,乱,luàn,3,0,"messy, chaotic","lộn xộn, bừa bãi",loạn
+w0095,密码,mìmǎ,3,0,"password, PIN",mật khẩu,mật mã
+w0096,目的地,mùdìdì,3,0,destination,điểm đến,mục đích địa
+w0097,能否,néngfǒu,3,0,whether or not (can),có thể hay không,năng phủ
+w0098,软件,ruǎnjiàn,3,1,software,phần mềm,nhuyễn kiện
+w0099,扫码,sǎomǎ,3,0,to scan a code,quét mã,tảo mã
+w0100,身份证,shēnfènzhèng,3,0,ID card,"chứng minh thư, CCCD",thân phận chứng
+w0101,甚至,shènzhì,3,0,even,thậm chí,thậm chí
+w0102,十字路口,shízì lùkǒu,3,0,"crossroads, intersection",ngã tư,thập tự lộ khẩu
+w0103,手段,shǒuduàn,3,1,"means, method","thủ đoạn, biện pháp",thủ đoạn
+w0104,手指,shǒuzhǐ,3,1,finger,ngón tay,thủ chỉ
+w0105,熟悉,shúxi,3,0,familiar; to know well,quen thuộc,thục tất
+w0106,随便,suíbiàn,3,0,casual; as you like,"tùy tiện, tùy ý",tùy tiện
+w0107,提供,tígōng,3,0,to provide,cung cấp,đề cung
+w0108,网购,wǎnggòu,3,0,online shopping,mua sắm trên mạng,võng cấu
+w0109,网络,wǎngluò,3,1,"network, internet",mạng internet,võng lạc
+w0110,下载,xiàzài,3,1,to download,tải xuống,hạ tải
+w0111,现金,xiànjīn,3,0,cash,tiền mặt,hiện kim
+w0112,于是,yúshì,3,0,"so, thereupon",thế là,vu thị
+w0113,正,zhèng,3,1,"in the middle of; right, correct",đang; đúng,chính
+w0114,正好,zhènghǎo,3,0,"just right, happen to","vừa đúng, vừa khéo",chính hảo
+w0115,支付,zhīfù,3,0,to pay,"chi trả, thanh toán",chi phó
+w0116,直接,zhíjiē,3,0,"direct, directly",trực tiếp,trực tiếp
+w0117,转,zhuǎn,3,0,to turn; transfer,chuyển; rẽ,chuyển
+w0118,啊,a,4,0,"sentence particle (ah, oh)","thán từ cuối câu (à, nhé, nhỉ)",a
+w0119,乘客,chéngkè,4,0,passenger,hành khách,thừa khách
+w0120,充电,chōngdiàn,4,1,to charge (a battery),sạc điện,sung điện
+w0121,出行,chūxíng,4,0,"to go out, travel","đi lại, ra ngoài đi",xuất hành
+w0122,袋子,dàizi,4,0,bag,túi,đại tử
+w0123,电动车,diàndòngchē,4,0,"e-bike, electric vehicle",xe điện,điện động xa
+w0124,方式,fāngshì,4,0,"way, manner","phương thức, cách",phương thức
+w0125,费,fèi,4,0,"fee, cost",phí,phí
+w0126,感谢,gǎnxiè,4,0,to thank,"cảm ơn, cảm tạ",cảm tạ
+w0127,更加,gèngjiā,4,0,even more,càng thêm,cánh gia
+w0128,购买,gòumǎi,4,0,to purchase,mua,cấu mãi
+w0129,互相,hùxiāng,4,0,"each other, mutually",lẫn nhau,hỗ tương
+w0130,既,jì,4,0,both… (and…),vừa… (vừa…),kí
+w0131,交,jiāo,4,0,to hand in; to make (friends),"nộp, giao; kết (bạn)",giao
+w0132,距离,jùlí,4,0,distance; to be away from,khoảng cách; cách,cự li
+w0133,客气,kèqi,4,0,polite; to stand on ceremony,khách sáo,khách khí
+w0134,来不及,láibují,4,0,"too late, not enough time",không kịp,lai bất cập
+w0135,来得及,láidejí,4,0,"in time, there's still time",kịp,lai đắc cập
+w0136,力气,lìqi,4,0,physical strength,sức lực,lực khí
+w0137,联系,liánxì,4,0,to contact; connection,liên hệ,liên hệ
+w0138,流行,liúxíng,4,0,"popular, trendy",thịnh hành,lưu hành
+w0139,免费,miǎnfèi,4,0,free (of charge),miễn phí,miễn phí
+w0140,省,shěng,4,1,to save; province,tiết kiệm; tỉnh,tỉnh
+w0141,剩,shèng,4,0,to be left over,"thừa, còn lại",thặng
+w0142,食物,shíwù,4,0,food,thức ăn,thực vật
+w0143,顺便,shùnbiàn,4,0,"on the way, conveniently",tiện thể,thuận tiện
+w0144,速度,sùdù,4,0,speed,tốc độ,tốc độ
+w0145,算,suàn,4,0,"to count, consider","tính, coi là",toán
+w0146,提,tí,4,0,to carry; to mention,xách; nêu ra,đề
+w0147,停,tíng,4,0,to stop; to park,dừng; đỗ (xe),đình
+w0148,往往,wǎngwǎng,4,0,"often, usually",thường thường,vãng vãng
+w0149,鲜花,xiānhuā,4,0,fresh flowers,hoa tươi,tiên hoa
+w0150,心情,xīnqíng,4,0,mood,tâm trạng,tâm tình
+w0151,辛苦,xīnkǔ,4,0,"hard, toilsome",vất vả,tân khổ
+w0152,信号,xìnhào,4,0,signal,tín hiệu,tín hiệu
+w0153,愉快,yúkuài,4,0,"happy, pleasant",vui vẻ,du khoái
+w0154,再说,zàishuō,4,0,"besides, moreover","hơn nữa, vả lại",tái thuyết
+w0155,早餐,zǎocān,4,0,breakfast,bữa sáng,tảo xan
+w0156,之间,zhījiān,4,0,"between, among",giữa,chi gian
+w0157,重,zhòng,4,0,heavy,nặng,trọng
+w0158,安排,ānpái,5,0,to arrange; arrangement,"sắp xếp, bố trí",an bài
+w0159,按照,ànzhào,5,0,according to,"theo, dựa theo",án chiếu
+w0160,不够,búgòu,5,0,not enough,không đủ,bất cấu
+w0161,达到,dádào,5,0,"to reach, achieve","đạt được, đạt tới",đạt đáo
+w0162,倒,dào,5,0,to pour,"rót, đổ",đảo
+w0163,道,dào,5,0,"measure word (dishes, questions)","món (lượng từ món ăn, câu hỏi)",đạo
+w0164,肚子,dùzi,5,0,"belly, stomach",bụng,đỗ tử
+w0165,付,fù,5,0,to pay,trả (tiền),phó
+w0166,敢,gǎn,5,0,to dare,dám,cảm
+w0167,各,gè,5,0,"each, every","các, mỗi",các
+w0168,够,gòu,5,0,"enough; quite, really","đủ; khá, rất",cấu
+w0169,聚,jù,5,0,to gather,tụ tập,tụ
+w0170,聚餐,jùcān,5,0,"to dine together, get-together meal","liên hoan, ăn chung",tụ xan
+w0171,辣,là,5,0,"spicy, hot",cay,lạt
+w0172,辣椒,làjiāo,5,1,chili pepper,ớt,lạt tiêu
+w0173,凉,liáng,5,0,"cool, cold","mát, lạnh",lương
+w0174,面对,miànduì,5,0,to face,đối mặt,diện đối
+w0175,年龄,niánlíng,5,0,age,tuổi tác,niên linh
+w0176,普通,pǔtōng,5,0,"ordinary, common","phổ thông, bình thường",phổ thông
+w0177,熟,shú/shóu,5,0,"cooked, ripe; familiar",chín; quen,thục
+w0178,顺序,shùnxù,5,0,"order, sequence",thứ tự,thuận tự
+w0179,酸,suān,5,0,sour,chua,toan
+w0180,随意,suíyì,5,1,as one pleases,tùy ý,tùy ý
+w0181,汤,tāng,5,0,soup,"canh, súp",thang
+w0182,午餐,wǔcān,5,0,lunch,bữa trưa,ngọ xan
+w0183,咸,xián,5,0,salty,mặn,hàm
+w0184,相同,xiāngtóng,5,0,"the same, identical",giống nhau,tương đồng
+w0185,油,yóu,5,0,"oil, grease","dầu, mỡ",du
+w0186,正式,zhèngshì,5,0,"formal, official",chính thức,chính thức
+w0187,至少,zhìshǎo,5,0,at least,ít nhất,chí thiểu
+w0188,中餐,zhōngcān,5,0,Chinese food; lunch,món Trung; bữa trưa,trung xan
+w0189,重视,zhòngshì,5,0,"to value, take seriously",coi trọng,trọng thị
+w0190,主人,zhǔrén,5,1,"host, owner","chủ nhà, chủ nhân",chủ nhân
+w0191,煮,zhǔ,5,1,"to boil, cook","nấu, luộc",chử
+w0192,专门,zhuānmén,5,0,specially; specialized,"chuyên, đặc biệt",chuyên môn
+w0193,尊重,zūnzhòng,5,0,to respect,tôn trọng,tôn trọng
+w0194,座位,zuòwèi,5,0,seat,chỗ ngồi,tọa vị
+w0195,按时,ànshí,6,0,on time,"đúng giờ, đúng hạn",án thời
+w0196,表,biǎo,6,0,"watch; form, table","đồng hồ đeo tay; bảng, biểu mẫu",biểu
+w0197,步,bù,6,0,step,bước,bộ
+w0198,部,bù,6,0,"measure word (films, phones)","bộ (lượng từ phim, điện thoại…)",bộ
+w0199,打针,dǎzhēn,6,0,to get/give an injection,tiêm,đả châm
+w0200,大厅,dàtīng,6,0,"hall, lobby",đại sảnh,đại sảnh
+w0201,低,dī,6,0,low,thấp,đê
+w0202,地址,dìzhǐ,6,0,address,địa chỉ,địa chỉ
+w0203,翻译,fānyì,6,0,to translate; translator,phiên dịch,phiên dịch
+w0204,赶快,gǎnkuài,6,0,"quickly, hurry up","mau chóng, nhanh lên",cản khoái
+w0205,感觉,gǎnjué,6,0,to feel; feeling,"cảm giác, cảm thấy",cảm giác
+w0206,挂号,guàhào,6,1,to register (at a hospital),đăng ký khám bệnh,quải hiệu
+w0207,光,guāng,6;10,0,light; used up; only,"ánh sáng; hết sạch, chỉ",quang
+w0208,国籍,guójí,6,0,nationality,quốc tịch,quốc tịch
+w0209,过程,guòchéng,6,0,process,quá trình,quá trình
+w0210,汗,hàn,6,0,sweat,mồ hôi,hãn
+w0211,好,hǎo,6,0,easy to; so that,dễ (làm); để,hảo
+w0212,护士,hùshi,6,0,nurse,y tá,hộ sĩ
+w0213,家庭,jiātíng,6,0,"family, household",gia đình,gia đình
+w0214,降,jiàng,6,0,"to fall, drop","hạ, giảm",giáng
+w0215,结果,jiéguǒ,6,0,result; as a result,kết quả; kết cục là,kết quả
+w0216,咳,ké,6,0,to cough,ho,khái
+w0217,咳嗽,késou,6,0,to cough,ho,khái thấu
+w0218,厉害,lìhai,6,0,"severe, intense; awesome","lợi hại, dữ dội",lệ hại
+w0219,难受,nánshòu,6,0,"unwell, uncomfortable",khó chịu,nan thụ
+w0220,偶尔,ǒu'ěr,6,0,occasionally,thỉnh thoảng,ngẫu nhĩ
+w0221,排队,páiduì,6,0,to line up,xếp hàng,bài đội
+w0222,陪,péi,6,0,to accompany,"đi cùng, ở bên",bồi
+w0223,情况,qíngkuàng,6,0,"situation, condition",tình hình,tình huống
+w0224,身,shēn,6,0,body; measure word (outfits),"thân, người; bộ (quần áo)",thân
+w0225,收费,shōufèi,6,0,to charge a fee,thu phí,thu phí
+w0226,体温,tǐwēn,6,0,body temperature,thân nhiệt,thể ôn
+w0227,通,tōng,6,0,to go through; open,"thông, thông suốt",thông
+w0228,醒,xǐng,6,0,to wake up,"tỉnh, thức dậy",tỉnh
+w0229,性,xìng,6,0,"nature; sex, gender",tính; giới tính,tính
+w0230,性别,xìngbié,6,0,gender,giới tính,tính biệt
+w0231,严重,yánzhòng,6,0,"serious, severe",nghiêm trọng,nghiêm trọng
+w0232,有效,yǒuxiào,6,0,"effective, valid","có hiệu lực, hiệu quả",hữu hiệu
+w0233,治疗,zhìliáo,6,1,to treat (medically),điều trị,trị liệu
+w0234,笔,bǐ,7,1,pen; measure word (sums of money),bút; khoản (lượng từ tiền),bút
+w0235,便于,biànyú,7,0,"easy to, convenient for","tiện cho, dễ cho",tiện vu
+w0236,采访,cǎifǎng,7,1,to interview (press),phỏng vấn (báo chí),thái phỏng
+w0237,产品,chǎnpǐn,7,1,product,sản phẩm,sản phẩm
+w0238,出差,chūchāi,7,0,to go on a business trip,đi công tác,xuất sai
+w0239,打扰,dǎrǎo,7,0,to disturb,làm phiền,đả nhiễu
+w0240,点,diǎn,7,0,to order (food); point,gọi (món); điểm,điểm
+w0241,调查,diàochá,7,0,"to investigate, survey","điều tra, khảo sát",điều tra
+w0242,份,fèn,7,0,"measure word (portions, copies)","phần, bản (lượng từ)",phần
+w0243,改,gǎi,7,0,"to change, correct","sửa, đổi",cải
+w0244,管理,guǎnlǐ,7,0,to manage; management,quản lý,quản lí
+w0245,积累,jīlěi,7,0,to accumulate,tích lũy,tích lũy
+w0246,基础,jīchǔ,7,0,"foundation, basis","nền tảng, cơ sở",cơ sở
+w0247,及时,jíshí,7,0,"timely, in time",kịp thời,cập thời
+w0248,计划,jìhuà,7,0,plan,kế hoạch,kế hoạch
+w0249,既然,jìrán,7,0,"since, now that",đã… thì,kí nhiên
+w0250,今后,jīnhòu,7,0,from now on,"sau này, từ nay về sau",kim hậu
+w0251,进入,jìnrù,7,0,to enter,"đi vào, bước vào",tiến nhập
+w0252,经验,jīngyàn,7,0,experience,kinh nghiệm,kinh nghiệm
+w0253,看法,kànfǎ,7,0,"view, opinion","cách nhìn, quan điểm",khán pháp
+w0254,客户,kèhù,7,1,"client, customer",khách hàng,khách hộ
+w0255,困难,kùnnan,7,0,difficulty; difficult,khó khăn,khốn nạn
+w0256,内容,nèiróng,7,0,content,nội dung,nội dung
+w0257,能力,nénglì,7,0,ability,năng lực,năng lực
+w0258,缺点,quēdiǎn,7,0,"shortcoming, weakness",khuyết điểm,khuyết điểm
+w0259,任务,rènwù,7,0,"task, mission",nhiệm vụ,nhiệm vụ
+w0260,社会,shèhuì,7,0,society,xã hội,xã hội
+w0261,生意,shēngyi,7,0,business,việc buôn bán,sinh ý
+w0262,实际,shíjì,7,0,"actual, practical",thực tế,thực tế
+w0263,使,shǐ,7,0,"to make, cause","khiến, làm cho",sử
+w0264,市场,shìchǎng,7,0,market,"thị trường, chợ",thị trường
+w0265,谈,tán,7,0,"to talk, discuss","bàn, nói chuyện",đàm
+w0266,提前,tíqián,7,0,"in advance, ahead of time",trước thời hạn,đề tiền
+w0267,细心,xìxīn,7,0,"careful, attentive","cẩn thận, tỉ mỉ",tế tâm
+w0268,想法,xiǎngfǎ,7,0,"idea, thought","suy nghĩ, ý tưởng",tưởng pháp
+w0269,效果,xiàoguǒ,7,0,"effect, result",hiệu quả,hiệu quả
+w0270,一下,yíxià,7,0,"a bit, once","một chút, một lát",nhất hạ
+w0271,优点,yōudiǎn,7,0,"strength, merit",ưu điểm,ưu điểm
+w0272,真正,zhēnzhèng,7,0,"real, genuine",thật sự,chân chính
+w0273,熬夜,áoyè,8,1,to stay up late,thức khuya,ngao dạ
+w0274,不管,bùguǎn,8,0,"no matter, regardless","bất kể, cho dù",bất quản
+w0275,参观,cānguān,8,0,to visit (a place),tham quan,tham quan
+w0276,乘坐,chéngzuò,8,0,"to ride, take (transport)","đi (tàu, xe, máy bay)",thừa tọa
+w0277,大自然,dàzìrán,8,0,nature,thiên nhiên,đại tự nhiên
+w0278,戴,dài,8,0,"to wear (hat, glasses)","đeo, đội",đái
+w0279,放松,fàngsōng,8,0,to relax,thư giãn,phóng tùng
+w0280,风景,fēngjǐng,8,0,scenery,phong cảnh,phong cảnh
+w0281,否则,fǒuzé,8,0,otherwise,nếu không thì,phủ tắc
+w0282,加班,jiābān,8,0,to work overtime,tăng ca,gia ban
+w0283,交通,jiāotōng,8,0,"traffic, transportation",giao thông,giao thông
+w0284,郊区,jiāoqū,8,0,"suburbs, outskirts",ngoại ô,giao khu
+w0285,紧张,jǐnzhāng,8,0,"nervous, tense",căng thẳng,khẩn trương
+w0286,景点,jǐngdiǎn,8,0,"scenic spot, attraction",điểm tham quan,cảnh điểm
+w0287,景色,jǐngsè,8,0,"scenery, view",cảnh sắc,cảnh sắc
+w0288,帽子,màozi,8,0,hat,mũ,mạo tử
+w0289,美景,měijǐng,8,0,beautiful scenery,cảnh đẹp,mĩ cảnh
+w0290,美丽,měilì,8,0,beautiful,xinh đẹp,mĩ lệ
+w0291,失去,shīqù,8,0,to lose,mất đi,thất khứ
+w0292,十分,shífēn,8,0,"very, extremely","rất, vô cùng",thập phân
+w0293,实际上,shíjìshàng,8,0,"in fact, actually",thực ra,thực tế thượng
+w0294,市区,shìqū,8,0,"city center, urban area",nội thành,thị khu
+w0295,首都,shǒudū,8,0,capital (city),thủ đô,thủ đô
+w0296,提醒,tíxǐng,8,0,to remind,nhắc nhở,đề tỉnh
+w0297,外出,wàichū,8,0,to go out,ra ngoài,ngoại xuất
+w0298,下降,xiàjiàng,8,0,"to decline, fall",giảm xuống,hạ giáng
+w0299,相比,xiāngbǐ,8,0,to compare (with),so với,tương tỉ
+w0300,项目,xiàngmù,8,1,"project, item","dự án, hạng mục",hạng mục
+w0301,效率,xiàolǜ,8,1,efficiency,hiệu suất,hiệu suất
+w0302,呀,yā,8,0,"particle (ah, oh)","à, nhé (trợ từ)",nha
+w0303,眼前,yǎnqián,8,0,before one's eyes; at present,trước mắt,nhãn tiền
+w0304,因此,yīncǐ,8,0,therefore,vì vậy,nhân thử
+w0305,游玩,yóuwán,8,0,"to have fun, sightsee",vui chơi,du ngoạn
+w0306,与,yǔ,8,0,"and, with","và, với",dữ
+w0307,暂停,zàntíng,8,0,to pause,tạm dừng,tạm đình
+w0308,之后,zhīhòu,8,0,after,sau khi,chi hậu
+w0309,值得,zhídé,8,0,to be worth,đáng,trị đắc
+w0310,主意,zhǔyi,8,0,"idea, plan","ý kiến, chủ ý",chủ ý
+w0311,爱情,àiqíng,9,0,romantic love,tình yêu (đôi lứa),ái tình
+w0312,产生,chǎnshēng,9,0,"to produce, arise","nảy sinh, sinh ra",sản sinh
+w0313,此,cǐ,9,0,this,"này, đây",thử
+w0314,从此,cóngcǐ,9,0,from then on,"từ đó, từ nay",tòng thử
+w0315,从来,cónglái,9,0,always; (with 不/没) never,từ trước đến nay,tòng lai
+w0316,错过,cuòguò,9,0,to miss (a chance),bỏ lỡ,thác quá
+w0317,当时,dāngshí,9,0,at that time,lúc đó,đương thời
+w0318,对方,duìfāng,9,0,the other party,"đối phương, bên kia",đối phương
+w0319,负责,fùzé,9,0,to be responsible for,"phụ trách, có trách nhiệm",phụ trách
+w0320,感动,gǎndòng,9,0,"to be moved, touched",cảm động,cảm động
+w0321,感情,gǎnqíng,9,0,"feelings, emotion",tình cảm,cảm tình
+w0322,感受,gǎnshòu,9,0,to feel; experience,cảm nhận,cảm thụ
+w0323,共同,gòngtóng,9,0,"common, together","cùng nhau, chung",cộng đồng
+w0324,积极,jījí,9,0,"active, positive",tích cực,tích cực
+w0325,间,jiān,9,0,measure word (rooms),gian (lượng từ phòng),gian
+w0326,尽管,jǐnguǎn,9,0,"although, even though",mặc dù,tẫn quản
+w0327,经营,jīngyíng,9,1,to run (a business),kinh doanh,kinh doanh
+w0328,精彩,jīngcǎi,9,0,"wonderful, brilliant","đặc sắc, hấp dẫn",tinh thải
+w0329,浪漫,làngmàn,9,0,romantic,lãng mạn,lãng mạn
+w0330,理解,lǐjiě,9,0,to understand,"hiểu, thấu hiểu",lí giải
+w0331,美好,měihǎo,9,0,"fine, wonderful",tốt đẹp,mĩ hảo
+w0332,耐心,nàixīn,9,0,patience; patient,kiên nhẫn,nại tâm
+w0333,巧克力,qiǎokèlì,9,0,chocolate,sô-cô-la,xảo khắc lực
+w0334,人生,rénshēng,9,0,life,cuộc đời,nhân sinh
+w0335,日子,rìzi,9,0,"days, life","ngày tháng, cuộc sống",nhật tử
+w0336,深,shēn,9,0,deep,"sâu, đậm",thâm
+w0337,实在,shízài,9,0,"really, honestly","thật sự, quả thật",thực tại
+w0338,吸引,xīyǐn,9,0,to attract,thu hút,hấp dẫn
+w0339,相互,xiānghù,9,0,"mutual, each other",lẫn nhau,tương hỗ
+w0340,幸福,xìngfú,9,0,happiness; happy,hạnh phúc,hạnh phúc
+w0341,幸运,xìngyùn,9,1,lucky,may mắn,hạnh vận
+w0342,性格,xìnggé,9,0,personality,tính cách,tính cách
+w0343,阳光,yángguāng,9,0,sunshine,ánh nắng,dương quang
+w0344,印象,yìnxiàng,9,0,impression,ấn tượng,ấn tượng
+w0345,幽默,yōumò,9,0,humorous,hài hước,u mặc
+w0346,尤其,yóuqí,9,0,especially,đặc biệt là,vưu kì
+w0347,友情,yǒuqíng,9,0,friendship,tình bạn,hữu tình
+w0348,责任,zérèn,9,0,responsibility,trách nhiệm,trách nhiệm
+w0349,支持,zhīchí,9,0,to support,ủng hộ,chi trì
+w0350,祝,zhù,9,0,to wish,chúc,chúc
+w0351,差别,chābié,10,1,difference,sự khác biệt,sai biệt
+w0352,此外,cǐwài,10,0,"besides, in addition",ngoài ra,thử ngoại
+w0353,低于,dīyú,10,0,lower than,thấp hơn,đê vu
+w0354,冻,dòng,10,1,to freeze,"đông cứng, rét cóng",đống
+w0355,度,dù,10,1,degree,độ (nhiệt độ),độ
+w0356,而,ér,10,0,"and, while, but","mà, còn, nhưng",nhi
+w0357,方言,fāngyán,10,1,dialect,phương ngữ,phương ngôn
+w0358,分类,fēnlèi,10,1,"to classify, sort",phân loại,phân loại
+w0359,各种,gèzhǒng,10,0,all kinds of,các loại,các chủng
+w0360,公里,gōnglǐ,10,0,kilometer,ki-lô-mét,công lí
+w0361,寒假,hánjià,10,0,winter vacation,kỳ nghỉ đông,hàn giả
+w0362,后悔,hòuhuǐ,10,0,to regret,hối hận,hậu hối
+w0363,厚,hòu,10,0,thick,dày,hậu
+w0364,环保,huánbǎo,10,0,environmental protection,bảo vệ môi trường,hoàn bảo
+w0365,较,jiào,10,0,"relatively, rather","tương đối, khá",giác
+w0366,节约,jiéyuē,10,0,"to save, economize",tiết kiệm,tiết ước
+w0367,举办,jǔbàn,10,0,to hold (an event),tổ chức (sự kiện),cử biện
+w0368,拒绝,jùjué,10,0,to refuse,từ chối,cự tuyệt
+w0369,开展,kāizhǎn,10,1,"to launch, carry out",triển khai,khai triển
+w0370,垃圾,lājī,10,0,"garbage, trash",rác,lạp ngập
+w0371,浪费,làngfèi,10,0,to waste,lãng phí,lãng phí
+w0372,零下,líng xià,10,0,below zero,dưới 0 độ,linh hạ
+w0373,绿色,lǜsè,10,0,green; eco-friendly,màu xanh lá; xanh (môi trường),lục sắc
+w0374,暖和,nuǎnhuo,10,0,warm,ấm áp,noãn hòa
+w0375,普通话,pǔtōnghuà,10,0,Mandarin (Putonghua),tiếng phổ thông,phổ thông thoại
+w0376,气候,qìhòu,10,0,climate,khí hậu,khí hậu
+w0377,气温,qìwēn,10,0,air temperature,nhiệt độ không khí,khí ôn
+w0378,亲爱,qīn'ài,10,1,"dear, beloved",thân yêu,thân ái
+w0379,日常,rìcháng,10,0,"daily, everyday",thường ngày,nhật thường
+w0380,摄氏度,shèshìdù,10,0,degrees Celsius,độ C,nhiếp thị độ
+w0381,使用,shǐyòng,10,0,to use,sử dụng,sử dụng
+w0382,受不了,shòubuliǎo,10,0,can't stand,không chịu nổi,thụ bất liễu
+w0383,温度,wēndù,10,0,temperature,nhiệt độ,ôn độ
+w0384,误会,wùhuì,10,0,misunderstanding; to misunderstand,hiểu lầm,ngộ hội
+w0385,小伙子,xiǎohuǒzi,10,0,young man,chàng trai trẻ,tiểu hỏa tử
+w0386,引起,yǐnqǐ,10,0,"to cause, give rise to",gây ra,dẫn khởi
+w0387,再次,zàicì,10,0,once again,lần nữa,tái thứ
+w0388,植物,zhíwù,10,0,plant,thực vật,thực vật
+w0389,资源,zīyuán,10,1,resources,tài nguyên,tư nguyên
+w0390,棒,bàng,11,0,"great, excellent","giỏi, tuyệt",bổng
+w0391,成功,chénggōng,11,0,success; to succeed,thành công,thành công
+w0392,重新,chóngxīn,11,0,"again, anew","lại lần nữa, làm lại",trùng tân
+w0393,打招呼,dǎ zhāohu,11,0,"to greet, say hello",chào hỏi,đả chiêu hô
+w0394,点名,diǎnmíng,11,0,to take attendance,điểm danh,điểm danh
+w0395,分数,fēnshù,11,0,"score, grade",điểm số,phân số
+w0396,丰富,fēngfù,11,0,"rich, abundant",phong phú,phong phú
+w0397,钢琴,gāngqín,11,0,piano,đàn piano,cương cầm
+w0398,活,huó,11,0,to live,sống,hoạt
+w0399,获取,huòqǔ,11,0,"to obtain, acquire","thu được, lấy được",hoạch thủ
+w0400,即使,jíshǐ,11,0,even if,cho dù,tức sử
+w0401,记录,jìlù,11,1,to record; record,"ghi chép, kỷ lục",kí lục
+w0402,继续,jìxù,11,0,to continue,tiếp tục,kế tục
+w0403,家长,jiāzhǎng,11,0,parent,phụ huynh,gia trưởng
+w0404,教授,jiàoshòu,11,0,professor,giáo sư,giáo thụ
+w0405,科技,kējì,11,0,science and technology,khoa học công nghệ,khoa kĩ
+w0406,口语,kǒuyǔ,11,0,"spoken language, speaking","khẩu ngữ, nói",khẩu ngữ
+w0407,快速,kuàisù,11,0,"fast, rapid",nhanh chóng,khoái tốc
+w0408,老年,lǎonián,11,0,old age,tuổi già,lão niên
+w0409,礼貌,lǐmào,11,0,polite; manners,"lễ phép, lịch sự",lễ mạo
+w0410,留,liú,11,0,"to leave (behind), keep","để lại, giữ lại",lưu
+w0411,律师,lǜshī,11,0,lawyer,luật sư,luật sư
+w0412,目的,mùdì,11,0,"purpose, aim",mục đích,mục đích
+w0413,仍,réng,11,0,still,vẫn,nhưng
+w0414,散步,sànbù,11,0,to take a walk,đi dạo,tản bộ
+w0415,视频,shìpín,11,0,video,video,thị tần
+w0416,数字,shùzì,11,0,number; digital,"chữ số, kỹ thuật số",số tự
+w0417,弹,tán,11,0,to play (an instrument),đánh (đàn),đàn
+w0418,网页,wǎngyè,11,0,web page,trang web,võng hiệt
+w0419,网友,wǎngyǒu,11,0,"netizen, online friend","bạn trên mạng, cư dân mạng",võng hữu
+w0420,无聊,wúliáo,11,0,"bored, boring",buồn chán,vô liêu
+w0421,线上,xiànshàng,11,0,online,trực tuyến,tuyến thượng
+w0422,线下,xiànxià,11,0,"offline, in person","trực tiếp, ngoại tuyến",tuyến hạ
+w0423,羡慕,xiànmù,11,0,"to envy, admire","ngưỡng mộ, ghen tị",tiện mộ
+w0424,养成,yǎngchéng,11,0,to form (a habit),hình thành (thói quen),dưỡng thành
+w0425,一生,yìshēng,11,0,lifetime,cả đời,nhất sinh
+w0426,优秀,yōuxiù,11,0,"excellent, outstanding",xuất sắc,ưu tú
+w0427,准时,zhǔnshí,11,0,"punctual, on time",đúng giờ,chuẩn thời
+w0428,资料,zīliào,11,0,"materials, data",tư liệu,tư liệu
+w0429,自学,zìxué,11,0,to self-study,tự học,tự học
+w0430,做法,zuòfǎ,11,0,"way of doing, practice",cách làm,tố pháp
+w0431,鼻子,bízi,12,0,nose,mũi,tị tử
+w0432,城,chéng,12,0,"city, town","thành phố, thành",thành
+w0433,打折,dǎzhé,12,0,to give a discount,giảm giá,đả chiết
+w0434,待,dāi,12,0,to stay,"ở lại, lưu lại",đãi
+w0435,道歉,dàoqiàn,12,0,to apologize,xin lỗi,đạo khiểm
+w0436,烦,fán,12,0,"annoyed, irritated","phiền, bực",phiền
+w0437,父母,fùmǔ,12,0,parents,bố mẹ,phụ mẫu
+w0438,父亲,fùqīn,12,0,father,cha,phụ thân
+w0439,父子,fùzǐ,12,0,father and son,cha con,phụ tử
+w0440,估计,gūjì,12,0,"to estimate, reckon","ước tính, đoán chừng",cổ kế
+w0441,挂,guà,12,0,to hang,treo,quải
+w0442,将,jiāng,12,0,"will, shall",sẽ,tương
+w0443,老家,lǎojiā,12,0,hometown,quê nhà,lão gia
+w0444,冷静,lěngjìng,12,0,calm,bình tĩnh,lãnh tĩnh
+w0445,另外,lìngwài,12,0,"in addition, besides",ngoài ra,lánh ngoại
+w0446,毛衣,máoyī,12,0,sweater,áo len,mao y
+w0447,母亲,mǔqīn,12,0,mother,mẹ,mẫu thân
+w0448,母子,mǔzǐ,12,0,mother and son,mẹ con,mẫu tử
+w0449,年底,niándǐ,12,0,end of the year,cuối năm,niên để
+w0450,暖,nuǎn,12,1,warm,ấm,noãn
+w0451,批评,pīpíng,12,0,to criticize,phê bình,phê bình
+w0452,脾气,píqi,12,0,temper,tính khí,tì khí
+w0453,期,qī,12,0,"issue, term (measure word)","kỳ, số (lượng từ)",kì
+w0454,强,qiáng,12,0,strong,"mạnh, giỏi",cường
+w0455,全,quán,12,0,"whole, complete","toàn bộ, đầy đủ",toàn
+w0456,伤心,shāngxīn,12,0,"sad, heartbroken",đau lòng,thương tâm
+w0457,商量,shāngliang,12,0,"to discuss, consult",bàn bạc,thương lượng
+w0458,适合,shìhé,12,0,"to suit, be suitable",phù hợp,thích hợp
+w0459,售货员,shòuhuòyuán,12,1,shop assistant,nhân viên bán hàng,thụ hóa viên
+w0460,条件,tiáojiàn,12,0,"condition, requirement",điều kiện,điều kiện
+w0461,听力,tīnglì,12,0,listening (comprehension),nghe hiểu,thính lực
+w0462,脱,tuō,12,0,to take off (clothes),cởi,thoát
+w0463,卫生,wèishēng,12,0,"hygiene, sanitation",vệ sinh,vệ sinh
+w0464,味道,wèidào,12,0,"taste, flavor",mùi vị,vị đạo
+w0465,闻,wén,12,0,to smell,ngửi,văn
+w0466,无论,wúlùn,12,0,no matter,bất luận,vô luận
+w0467,鲜,xiān,12,0,fresh; tasty,tươi; ngon ngọt,tiên
+w0468,样子,yàngzi,12,0,"appearance, look",dáng vẻ,dạng tử
+w0469,勇敢,yǒnggǎn,12,0,brave,dũng cảm,dũng cảm
+w0470,允许,yǔnxǔ,12,0,to allow,cho phép,duẫn hứa
+w0471,值,zhí,12,0,to be worth,đáng giá,trị
+w0472,质量,zhìliàng,12,0,quality,chất lượng,chất lượng
+w0473,自,zì,12,0,from (written),từ (văn viết),tự
+w0474,出现,chūxiàn,13,0,to appear,xuất hiện,xuất hiện
+w0475,传统,chuántǒng,13,1,tradition; traditional,truyền thống,truyền thống
+w0476,大约,dàyuē,13,0,"about, approximately",khoảng chừng,đại ước
+w0477,到来,dàolái,13,0,arrival; to arrive,"đến, sự đến",đáo lai
+w0478,反向,fǎnxiàng,13,1,reverse direction,ngược chiều,phản hướng
+w0479,赶,gǎn,13,0,to hurry; catch up with,"vội, đuổi kịp",cản
+w0480,喊,hǎn,13,0,"to shout, call out","hét, gọi to",hảm
+w0481,回忆,huíyì,13,0,to recall; memory,"hồi ức, nhớ lại",hồi ức
+w0482,级,jí,13,1,"level, grade","cấp, bậc",cấp
+w0483,记忆,jìyì,13,1,memory,"trí nhớ, ký ức",kí ức
+w0484,街道,jiēdào,13,0,street,đường phố,nhai đạo
+w0485,节假日,jiéjiàrì,13,0,holidays and festivals,ngày lễ tết,tiết giả nhật
+w0486,景区,jǐngqū,13,0,scenic area,khu thắng cảnh,cảnh khu
+w0487,剧院,jùyuàn,13,0,theater,nhà hát,kịch viện
+w0488,开玩笑,kāi wánxiào,13,0,to joke,đùa,khai ngoạn tiếu
+w0489,烤,kǎo,13,0,"to roast, bake, grill",nướng,khảo
+w0490,老虎,lǎohǔ,13,0,tiger,con hổ,lão hổ
+w0491,美,měi,13,0,beautiful,đẹp,mĩ
+w0492,美食,měishí,13,0,delicious food,món ngon,mĩ thực
+w0493,年夜饭,niányèfàn,13,1,New Year's Eve dinner,bữa cơm tất niên,niên dạ phạn
+w0494,葡萄,pútao,13,0,grape,nho,bồ đào
+w0495,千万,qiānwàn,13,0,"must, by all means","nhất định, ngàn vạn lần",thiên vạn
+w0496,巧,qiǎo,13,0,coincidental; skillful,"khéo, trùng hợp",xảo
+w0497,区,qū,13,0,"district, area",khu,khu
+w0498,人员,rényuán,13,0,"staff, personnel",nhân viên,nhân viên
+w0499,仍然,réngrán,13,0,still,"vẫn, vẫn còn",nhưng nhiên
+w0500,树林,shùlín,13,0,"woods, grove",rừng cây,thụ lâm
+w0501,铁路,tiělù,13,1,railway,đường sắt,thiết lộ
+w0502,童年,tóngnián,13,0,childhood,tuổi thơ,đồng niên
+w0503,团圆,tuányuán,13,1,reunion,đoàn viên,đoàn viên
+w0504,西红柿,xīhóngshì,13,0,tomato,cà chua,tây hồng thị
+w0505,香,xiāng,13,0,fragrant,thơm,hương
+w0506,兄弟,xiōngdì,13,0,brothers,anh em,huynh đệ
+w0507,熊,xióng,13,0,bear,con gấu,hùng
+w0508,演出,yǎnchū,13,0,performance; to perform,biểu diễn,diễn xuất
+w0509,已,yǐ,13,0,already,đã,dĩ
+w0510,意义,yìyì,13,1,"meaning, significance",ý nghĩa,ý nghĩa
+w0511,有着,yǒuzhe,13,0,"to have, possess",có,hữu trước
+w0512,月饼,yuèbing,13,0,mooncake,bánh trung thu,nguyệt bính
+w0513,之中,zhīzhōng,13,0,"among, in the middle of",trong số,chi trung
+w0514,中年,zhōngnián,13,0,middle age,trung niên,trung niên
+w0515,左右,zuǒyòu,13,0,"about, around","khoảng, chừng",tả hữu
+w0516,作为,zuòwéi,13,0,as (in the capacity of),với tư cách là,tác vi
+w0517,抱歉,bàoqiàn,14,0,sorry,"xin lỗi, áy náy",bão khiểm
+w0518,本,běn,14,1,measure word (books); originally,"quyển; vốn, gốc",bản
+w0519,表示,biǎoshì,14,0,"to express, indicate","biểu thị, bày tỏ",biểu thị
+w0520,不光,bùguāng,14,0,not only,không chỉ,bất quang
+w0521,茶叶,cháyè,14,0,tea leaves,lá trà,trà diệp
+w0522,超过,chāoguò,14,0,to exceed,vượt quá,siêu quá
+w0523,促销,cùxiāo,14,1,sales promotion,khuyến mãi,xúc tiêu
+w0524,低价,dījià,14,0,low price,giá thấp,đê giá
+w0525,对于,duìyú,14,0,"regarding, for",đối với,đối vu
+w0526,分为,fēnwéi,14,0,to divide into,chia thành,phân vi
+w0527,各位,gèwèi,14,0,everyone (polite),các vị,các vị
+w0528,顾客,gùkè,14,0,customer,khách hàng,cố khách
+w0529,广播,guǎngbō,14,0,broadcast,phát thanh,quảng bá
+w0530,广告,guǎnggào,14,0,advertisement,quảng cáo,quảng cáo
+w0531,盒子,hézi,14,0,box,hộp,hạp tử
+w0532,加上,jiāshàng,14,0,"plus, in addition",cộng thêm,gia thượng
+w0533,价钱,jiàqián,14,0,price,giá tiền,giá tiền
+w0534,假日,jiàrì,14,0,"holiday, day off",ngày nghỉ,giả nhật
+w0535,减,jiǎn,14,0,"to reduce, subtract","giảm, trừ",giảm
+w0536,降价,jiàngjià,14,0,to cut prices,giảm giá,giáng giá
+w0537,究竟,jiūjìng,14,0,"after all, exactly",rốt cuộc,cứu cánh
+w0538,两,liǎng,14,0,liang (50 g),lạng (50g),lạng
+w0539,满,mǎn,14,0,full; satisfied,đầy; hài lòng,mãn
+w0540,盲盒,mánghé,14,1,blind box,hộp mù,manh hạp
+w0541,牌子,páizi,14,0,brand; sign,nhãn hiệu; biển,bài tử
+w0542,缺,quē,14,0,to lack,thiếu,khuyết
+w0543,商品,shāngpǐn,14,0,"goods, merchandise",hàng hóa,thương phẩm
+w0544,商业,shāngyè,14,1,"commerce, business",thương mại,thương nghiệp
+w0545,使得,shǐde,14,1,"to make, cause",khiến cho,sử đắc
+w0546,首先,shǒuxiān,14,0,first of all,trước tiên,thủ tiên
+w0547,态度,tàidù,14,0,attitude,thái độ,thái độ
+w0548,袜子,wàzi,14,0,socks,"tất, vớ",miệt tử
+w0549,外套,wàitào,14,0,"coat, jacket",áo khoác,ngoại sáo
+w0550,许多,xǔduō,14,0,many,rất nhiều,hứa đa
+w0551,样式,yàngshì,14,1,"style, design",kiểu dáng,dạng thức
+w0552,友好,yǒuhǎo,14,0,friendly,"hữu nghị, thân thiện",hữu hảo
+w0553,暂时,zànshí,14,0,temporarily,tạm thời,tạm thời
+w0554,者,zhě,14,0,"-er, person who",người (hậu tố),giả
+w0555,种类,zhǒnglèi,14,1,"kind, type",chủng loại,chủng loại
+w0556,装,zhuāng,14,0,"to put in, install; to pretend","đựng, lắp; giả vờ",trang
+w0557,仔细,zǐxì,14,0,"careful, thorough","tỉ mỉ, kỹ càng",tử tế
+w0558,报名,bàomíng,15,0,to sign up,đăng ký,báo danh
+w0559,笔试,bǐshì,15,0,written exam,thi viết,bút thí
+w0560,毕业生,bìyèshēng,15,0,graduate,sinh viên tốt nghiệp,tất nghiệp sinh
+w0561,不论,búlùn,15,0,no matter,bất luận,bất luận
+w0562,不如,bùrú,15,0,not as good as,không bằng,bất như
+w0563,部门,bùmén,15,0,department,"bộ phận, phòng ban",bộ môn
+w0564,答,dá,15,0,to answer,trả lời,đáp
+w0565,答案,dá'àn,15,0,answer,đáp án,đáp án
+w0566,单位,dānwèi,15,0,"work unit, organization","đơn vị, cơ quan",đơn vị
+w0567,短信,duǎnxìn,15,0,text message,tin nhắn,đoản tín
+w0568,负责人,fùzérén,15,0,person in charge,người phụ trách,phụ trách nhân
+w0569,工厂,gōngchǎng,15,0,factory,nhà máy,công xưởng
+w0570,规定,guīdìng,15,0,rule; to stipulate,quy định,quy định
+w0571,激动,jīdòng,15,0,"excited, emotional",xúc động,kích động
+w0572,经历,jīnglì,15,0,to experience; experience,trải qua; kinh nghiệm sống,kinh lịch
+w0573,镜子,jìngzi,15,0,mirror,gương,kính tử
+w0574,考虑,kǎolǜ,15,0,to consider,cân nhắc,khảo lự
+w0575,课堂,kètáng,15,0,classroom,lớp học,khóa đường
+w0576,肯定,kěndìng,15,0,certainly; to affirm,"chắc chắn, khẳng định",khẳng định
+w0577,理发,lǐfà,15,0,to get a haircut,cắt tóc,lí phát
+w0578,例如,lìrú,15,0,for example,ví dụ như,lệ như
+w0579,面试,miànshì,15,0,job interview,phỏng vấn (xin việc),diện thí
+w0580,能够,nénggòu,15,0,to be able to,có thể,năng cấu
+w0581,期中,qīzhōng,15,0,midterm,giữa kỳ,kì trung
+w0582,扔,rēng,15,0,to throw (away),"vứt, ném",nhưng
+w0583,实习,shíxí,15,1,internship; to intern,thực tập,thực tập
+w0584,填写,tiánxiě,15,0,to fill in (a form),điền (vào mẫu),điền tả
+w0585,完全,wánquán,15,0,completely,hoàn toàn,hoàn toàn
+w0586,细节,xìjié,15,1,detail,chi tiết,tế tiết
+w0587,消息,xiāoxi,15,0,"news, message",tin tức,tiêu tức
+w0588,医药,yīyào,15,1,"medicine, pharmaceuticals",y dược,y dược
+w0589,应聘,yìngpìn,15,0,to apply for a job,ứng tuyển,ứng sính
+w0590,由,yóu,15,0,by (someone),do (ai làm),do
+w0591,运用,yùnyòng,15,1,"to apply, use",vận dụng,vận dụng
+w0592,招聘,zhāopìn,15,0,to recruit,tuyển dụng,chiêu sính
+w0593,职业,zhíyè,15,0,"occupation, career",nghề nghiệp,chức nghiệp
+w0594,自我,zìwǒ,15,1,self,"bản thân, tự mình",tự ngã
+w0595,把握,bǎwò,16,1,to grasp; certainty,"nắm chắc, nắm bắt",bả ác
+w0596,本来,běnlái,16,0,originally,"vốn dĩ, ban đầu",bản lai
+w0597,标准,biāozhǔn,16,0,standard,tiêu chuẩn; chuẩn,tiêu chuẩn
+w0598,并且,bìngqiě,16,0,"and, moreover","và, đồng thời",tịnh thả
+w0599,不便,búbiàn,16,0,inconvenient,bất tiện,bất tiện
+w0600,不得不,bùdébù,16,0,to have to,"đành phải, buộc phải",bất đắc bất
+w0601,部,bù,16,0,department; measure word,bộ phận; bộ (lượng từ),bộ
+w0602,部分,bùfen,16,0,"part, section","bộ phận, phần",bộ phận
+w0603,错误,cuòwù,16,0,"mistake, error","sai lầm, lỗi",thác ngộ
+w0604,等到,děngdào,16,0,"by the time, when",đợi đến khi,đẳng đáo
+w0605,赶上,gǎnshàng,16,0,to catch up with; catch (a train),"đuổi kịp, kịp",cản thượng
+w0606,关键,guānjiàn,16,0,"key, crucial",then chốt,quan kiện
+w0607,观看,guānkàn,16,0,to watch,xem,quan khán
+w0608,逛,guàng,16,0,"to stroll, browse (shops)",dạo,cuống
+w0609,忽然,hūrán,16,0,suddenly,bỗng nhiên,hốt nhiên
+w0610,接受,jiēshòu,16,0,to accept,"tiếp nhận, chấp nhận",tiếp thụ
+w0611,可惜,kěxī,16,0,it's a pity,đáng tiếc,khả tích
+w0612,例子,lìzi,16,0,example,ví dụ,lệ tử
+w0613,灵活,línghuó,16,1,flexible,linh hoạt,linh hoạt
+w0614,旅行,lǚxíng,16,0,to travel; trip,du lịch,lữ hành
+w0615,轻松,qīngsōng,16,0,"relaxed, easy","thoải mái, nhẹ nhàng",khinh tùng
+w0616,取得,qǔdé,16,0,"to achieve, gain",giành được,thủ đắc
+w0617,取消,qǔxiāo,16,0,to cancel,hủy bỏ,thủ tiêu
+w0618,却,què,16,0,"but, yet","lại, nhưng lại",khước
+w0619,确实,quèshí,16,0,"indeed, really",quả thực,xác thực
+w0620,失望,shīwàng,16,0,disappointed,thất vọng,thất vọng
+w0621,时间表,shíjiānbiǎo,16,0,"schedule, timetable",thời gian biểu,thời gian biểu
+w0622,说不定,shuōbudìng,16,0,"maybe, perhaps","biết đâu, có khi",thuyết bất định
+w0623,调整,tiáozhěng,16,1,to adjust,điều chỉnh,điều chỉnh
+w0624,推迟,tuīchí,16,0,to postpone,hoãn lại,thôi trì
+w0625,无法,wúfǎ,16,0,unable to,không thể,vô pháp
+w0626,相反,xiāngfǎn,16,0,"opposite, on the contrary",ngược lại,tương phản
+w0627,详细,xiángxì,16,0,detailed,"chi tiết, tỉ mỉ",tường tế
+w0628,严格,yángé,16,0,strict,nghiêm khắc,nghiêm cách
+w0629,也许,yěxǔ,16,0,perhaps,có lẽ,dã hứa
+w0630,一切,yíqiè,16,0,everything,tất cả,nhất thiết
+w0631,有趣,yǒuqù,16,0,interesting,thú vị,hữu thú
+w0632,约,yuē,16,0,to make an appointment,hẹn,ước
+w0633,早晨,zǎochen,16,0,early morning,buổi sáng sớm,tảo thần
+w0634,增加,zēngjiā,16,0,to increase,tăng thêm,tăng gia
+w0635,只好,zhǐhǎo,16,0,to have no choice but to,đành phải,chỉ hảo
+w0636,表扬,biǎoyáng,17,0,to praise,"khen ngợi, biểu dương",biểu dương
+w0637,饼干,bǐnggān,17,0,"cookie, biscuit",bánh quy,bính can
+w0638,不断,búduàn,17,0,continuously,không ngừng,bất đoạn
+w0639,操场,cāochǎng,17,0,"sports ground, playground",sân vận động (trường),thao trường
+w0640,大赛,dàsài,17,0,"competition, contest",cuộc thi lớn,đại tái
+w0641,动作,dòngzuò,17,0,"movement, action",động tác,động tác
+w0642,队,duì,17,0,team,đội,đội
+w0643,队员,duìyuán,17,0,team member,thành viên đội,đội viên
+w0644,鼓励,gǔlì,17,0,to encourage,khích lệ,cổ lệ
+w0645,果汁,guǒzhī,17,0,fruit juice,nước ép,quả trấp
+w0646,好处,hǎochù,17,0,"benefit, advantage",lợi ích,hảo xứ
+w0647,会员,huìyuán,17,0,member,hội viên,hội viên
+w0648,火,huǒ,17,0,"popular, hot; fire","nổi, hot; lửa",hỏa
+w0649,健身,jiànshēn,17,0,to work out,tập thể hình,kiện thân
+w0650,健身房,jiànshēnfáng,17,0,gym,phòng gym,kiện thân phòng
+w0651,叫作,jiàozuò,17,0,to be called,gọi là,khiếu tác
+w0652,教练,jiàoliàn,17,0,coach,huấn luyện viên,giáo luyện
+w0653,仅仅,jǐnjǐn,17,0,"only, merely","chỉ, vẻn vẹn",cận cận
+w0654,进步,jìnbù,17,1,progress; to improve,tiến bộ,tiến bộ
+w0655,科学,kēxué,17,0,science; scientific,khoa học,khoa học
+w0656,连,lián,17,0,even,ngay cả,liên
+w0657,路过,lùguò,17,0,to pass by,đi ngang qua,lộ quá
+w0658,梦,mèng,17,0,dream,giấc mơ,mộng
+w0659,梦想,mèngxiǎng,17,0,"dream, aspiration",ước mơ,mộng tưởng
+w0660,乒乓球,pīngpāngqiú,17,0,table tennis,bóng bàn,binh bàng cầu
+w0661,其中,qízhōng,17,0,among them,trong đó,kì trung
+w0662,球队,qiúduì,17,0,(ball) team,đội bóng,cầu đội
+w0663,球迷,qiúmí,17,0,(ball game) fan,người hâm mộ bóng,cầu mê
+w0664,全身,quánshēn,17,0,whole body,toàn thân,toàn thân
+w0665,设备,shèbèi,17,1,equipment,thiết bị,thiết bị
+w0666,受伤,shòushāng,17,0,to be injured,bị thương,thụ thương
+w0667,帅,shuài,17,0,handsome,đẹp trai,soái
+w0668,酸奶,suānnǎi,17,0,yogurt,sữa chua,toan nãi
+w0669,趟,tàng,17,0,measure word (trips),"chuyến, lượt",thảng
+w0670,体重,tǐzhòng,17,0,body weight,cân nặng,thể trọng
+w0671,项,xiàng,17,0,measure word (items),hạng mục (lượng từ),hạng
+w0672,训练,xùnliàn,17,1,to train; training,huấn luyện,huấn luyện
+w0673,赢,yíng,17,0,to win,thắng,doanh
+w0674,赢得,yíngdé,17,0,"to win, gain",giành được,doanh đắc
+w0675,之,zhī,17,0,of (written),của (văn viết),chi
+w0676,准确,zhǔnquè,17,0,accurate,chính xác,chuẩn xác
+w0677,3D打印机,3D dǎyìnjī,18,0,3D printer,máy in 3D,3D đả ấn cơ
+w0678,AI眼镜,AI yǎnjìng,18,0,AI glasses,kính AI,AI nhãn kính
+w0679,按,àn,18,0,to press; according to,"ấn, bấm; theo",án
+w0680,办事,bànshì,18,0,"to handle affairs, run errands","làm việc, làm thủ tục",biện sự
+w0681,不必,búbì,18,0,need not,không cần,bất tất
+w0682,猜,cāi,18,0,to guess,đoán,sai
+w0683,差点儿,chàdiǎnr,18,0,"almost, nearly",suýt nữa,sai điểm nhi
+w0684,出口,chūkǒu,18,0,exit; export,lối ra; xuất khẩu,xuất khẩu
+w0685,厨师,chúshī,18,0,"chef, cook",đầu bếp,trù sư
+w0686,大大,dàdà,18,0,greatly,"rất nhiều, đáng kể",đại đại
+w0687,到底,dàodǐ,18,0,after all; on earth (in questions),rốt cuộc,đáo để
+w0688,点赞,diǎnzàn,18,1,to like (online),"bấm thích, like",điểm tán
+w0689,对,duì,18,0,"correct; towards, to",đúng; đối với,đối
+w0690,多样,duōyàng,18,0,diverse,đa dạng,đa dạng
+w0691,二维码,èrwéimǎ,18,1,QR code,mã QR,nhị duy mã
+w0692,费用,fèiyong,18,0,"cost, expense",chi phí,phí dụng
+w0693,各地,gèdì,18,0,various places,các nơi,các địa
+w0694,各个,gègè,18,0,"each, every","từng, các",các cá
+w0695,共享单车,gòngxiǎng dānchē,18,1,shared bike,xe đạp công cộng,cộng hưởng đơn xa
+w0696,互联网,hùliánwǎng,18,0,internet,internet,hỗ liên võng
+w0697,仅,jǐn,18,0,only,chỉ,cận
+w0698,拍,pāi,18,0,to take (photos); to pat,chụp; vỗ,phách
+w0699,亲戚,qīnqi,18,0,relative,họ hàng,thân thích
+w0700,取,qǔ,18,0,"to take, fetch, withdraw","lấy, rút",thủ
+w0701,然而,rán'ér,18,0,however,tuy nhiên,nhiên nhi
+w0702,上门,shàngmén,18,0,"to come to the door, home service",đến tận nhà,thượng môn
+w0703,说明,shuōmíng,18,0,to explain; to show,"giải thích, cho thấy",thuyết minh
+w0704,讨论,tǎolùn,18,0,to discuss,thảo luận,thảo luận
+w0705,提出,tíchū,18,0,"to put forward, raise","đưa ra, đề xuất",đề xuất
+w0706,推,tuī,18,0,to push,đẩy,thôi
+w0707,推出,tuīchū,18,0,"to launch, release","tung ra, ra mắt",thôi xuất
+w0708,现有,xiànyǒu,18,0,existing,hiện có,hiện hữu
+w0709,小吃,xiǎochī,18,0,snack,món ăn vặt,tiểu khiết
+w0710,小组,xiǎozǔ,18,0,group,nhóm,tiểu tổ
+w0711,演,yǎn,18,0,"to act, perform",diễn,diễn
+w0712,预约,yùyuē,18,1,to make a reservation,đặt hẹn trước,dự ước
+w0713,原因,yuányīn,18,0,reason,nguyên nhân,nguyên nhân
+w0714,注册,zhùcè,18,1,to register (an account),đăng ký (tài khoản),chú sách
+w0715,著名,zhùmíng,18,0,famous,nổi tiếng,trứ danh
+w0716,版,bǎn,19,1,"edition, version","bản, phiên bản",bản
+w0717,报考,bàokǎo,19,0,to register for an exam,đăng ký dự thi,báo khảo
+w0718,点头,diǎntóu,19,0,to nod,gật đầu,điểm đầu
+w0719,读者,dúzhě,19,0,reader,độc giả,độc giả
+w0720,度假,dùjià,19,0,to go on vacation,đi nghỉ dưỡng,độ giả
+w0721,歌声,gēshēng,19,0,singing,tiếng hát,ca thanh
+w0722,歌手,gēshǒu,19,0,singer,ca sĩ,ca thủ
+w0723,功夫,gōngfu,19,0,kung fu; effort,công phu; võ thuật,công phu
+w0724,功课,gōngkè,19,0,"homework, schoolwork","bài tập, bài vở",công khóa
+w0725,鼓掌,gǔzhǎng,19,1,to applaud,vỗ tay,cổ chưởng
+w0726,观众,guānzhòng,19,0,audience,khán giả,quan chúng
+w0727,话剧,huàjù,19,0,"stage play, drama",kịch nói,thoại kịch
+w0728,获奖,huòjiǎng,19,0,to win a prize,đoạt giải,hoạch tưởng
+w0729,奖,jiǎng,19,0,"prize, award",giải thưởng,tưởng
+w0730,留下,liúxia,19,0,to leave behind,để lại,lưu hạ
+w0731,内心,nèixīn,19,0,"heart, inner self",nội tâm,nội tâm
+w0732,排,pái,19,0,to line up; row,xếp hàng; hàng,bài
+w0733,期待,qīdài,19,1,to look forward to,mong đợi,kì đãi
+w0734,青年,qīngnián,19,0,"youth, young people",thanh niên,thanh niên
+w0735,庆祝,qìngzhù,19,0,to celebrate,"chúc mừng, ăn mừng",khánh chúc
+w0736,全部,quánbù,19,0,"all, whole",toàn bộ,toàn bộ
+w0737,入,rù,19,0,to enter,vào,nhập
+w0738,入口,rùkǒu,19,0,entrance,lối vào,nhập khẩu
+w0739,少年,shàonián,19,0,"teenager, youth",thiếu niên,thiếu niên
+w0740,世纪,shìjì,19,0,century,thế kỷ,thế kỉ
+w0741,图片,túpiàn,19,0,"picture, image",hình ảnh,đồ phiến
+w0742,文学,wénxué,19,1,literature,văn học,văn học
+w0743,文章,wénzhāng,19,0,"article, essay","bài văn, bài viết",văn chương
+w0744,文字,wénzì,19,0,"writing, text","chữ viết, văn tự",văn tự
+w0745,演唱,yǎnchàng,19,0,to sing (on stage),biểu diễn hát,diễn xướng
+w0746,演员,yǎnyuán,19,0,"actor, actress",diễn viên,diễn viên
+w0747,邀请,yāoqǐng,19,0,to invite,mời,yêu thỉnh
+w0748,艺术,yìshù,19,0,art,nghệ thuật,nghệ thuật
+w0749,整理,zhěnglǐ,19,0,"to sort out, organize","sắp xếp, chỉnh lý",chỉnh lí
+w0750,指,zhǐ,19,0,to point to; finger,chỉ; ngón tay,chỉ
+w0751,转发,zhuǎnfā,19,0,"to share, forward","chia sẻ lại, chuyển tiếp",chuyển phát
+w0752,自信,zìxìn,19,0,confident,tự tin,tự tín
+w0753,作家,zuòjiā,19,0,writer,nhà văn,tác gia
+w0754,作品,zuòpǐn,19,0,work (of art/literature),tác phẩm,tác phẩm
+w0755,作者,zuòzhě,19,0,author,tác giả,tác giả
+w0756,安检,ānjiǎn,20,0,security check,kiểm tra an ninh,an kiểm
+w0757,百分之,bǎi fēn zhī,20,0,percent,phần trăm,bách phân chi
+w0758,车速,chēsù,20,0,vehicle speed,tốc độ xe,xa tốc
+w0759,乘,chéng,20,0,"to ride, take (transport)",đi (phương tiện),thừa
+w0760,窗户,chuānghu,20,0,window,cửa sổ,song hộ
+w0761,从中,cóngzhōng,20,0,"from it, therein",từ trong đó,tòng trung
+w0762,大巴,dàbā,20,0,"coach, large bus","xe buýt lớn, xe khách",đại ba
+w0763,当,dàng,20,1,"to regard as, treat as","coi là, xem như",đương
+w0764,导游,dǎoyóu,20,0,tour guide,hướng dẫn viên du lịch,đạo du
+w0765,道路,dàolù,20,0,road,đường sá,đạo lộ
+w0766,登机,dēngjī,20,0,to board a plane,lên máy bay,đăng cơ
+w0767,动车,dòngchē,20,0,bullet train (EMU),tàu cao tốc (động xa),động xa
+w0768,堵车,dǔchē,20,0,traffic jam,tắc đường,đổ xa
+w0769,烦恼,fánnǎo,20,0,"worry, trouble","phiền não, buồn phiền",phiền não
+w0770,航班,hángbān,20,0,flight,chuyến bay,hàng ban
+w0771,红包,hóngbāo,20,0,red envelope (money gift),"lì xì, bao lì xì",hồng bao
+w0772,节省,jiéshěng,20,1,"to save, economize",tiết kiệm,tiết tỉnh
+w0773,解释,jiěshì,20,0,to explain,giải thích,giải thích
+w0774,卷,juàn,20,1,"volume, roll","quyển, cuộn",quyển
+w0775,靠,kào,20,1,to rely on; lean on,dựa vào,kháo
+w0776,里,lǐ,20,1,"li (Chinese mile, 500 m)",dặm (500m),lí
+w0777,列,liè,20,0,measure word (trains),"đoàn, chuyến (lượng từ tàu)",liệt
+w0778,流利,liúlì,20,0,fluent,lưu loát,lưu lợi
+w0779,旅客,lǚkè,20,0,"traveler, passenger","hành khách, du khách",lữ khách
+w0780,民族,mínzú,20,0,"ethnic group, nation",dân tộc,dân tộc
+w0781,难道,nándào,20,0,could it be that…?,lẽ nào,nan đạo
+w0782,牌,pái,20,0,"sign, plate; card","biển, nhãn; thẻ",bài
+w0783,泼,pō,20,1,to splash,"tạt, hắt (nước)",bát
+w0784,少数,shǎoshù,20,0,"minority, small number",số ít,thiểu số
+w0785,所有,suǒyǒu,20,0,all,tất cả,sở hữu
+w0786,特点,tèdiǎn,20,0,"characteristic, feature",đặc điểm,đặc điểm
+w0787,晚餐,wǎncān,20,0,dinner,bữa tối,vãn xan
+w0788,无,wú,20,0,"no, without","không, không có",vô
+w0789,细,xì,20,0,"thin, fine; detailed","nhỏ, mảnh; tỉ mỉ",tế
+w0790,小说,xiǎoshuō,20,0,novel,tiểu thuyết,tiểu thuyết
+w0791,要是,yàoshi,20,0,if,nếu,yếu thị
+w0792,夜,yè,20,1,night,đêm,dạ
+w0793,意见,yìjiàn,20,0,"opinion, suggestion",ý kiến,ý kiến
+w0794,值机,zhíjī,20,1,to check in (for a flight),làm thủ tục lên máy bay,trị cơ
+w0795,转机,zhuǎnjī,20,0,to transfer flights,nối chuyến bay,chuyển cơ
+w0796,总结,zǒngjié,20,0,to summarize; summary,tổng kết,tổng kết

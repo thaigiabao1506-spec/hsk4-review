@@ -14,7 +14,8 @@ function renderNav() {
   $('#nav').innerHTML = ROUTES.map(([k, ic, t]) => `<a href="#${k}" class="${k === r ? 'active' : ''}"><span class="ic">${ic}</span>${t}${k === 'flash' && dueN ? `<span class="badge">${dueN}</span>` : ''}${k === 'mistakes' && misN ? `<span class="badge" style="background:var(--red)">${misN}</span>` : ''}</a>`).join('');
   $('#mobNav').innerHTML = ROUTES.filter(x => ['home', 'flash', 'write', 'read', 'mistakes'].includes(x[0])).map(([k, ic, t]) => `<a href="#${k}" class="${k === r ? 'active' : ''}"><span class="ic">${ic}</span>${t}</a>`).join('');
   const v = selVocab();
-  $('#selSummary').innerHTML = `<span class="lbl">Đang ôn:</span><span class="pill">${selLabel()}</span><span class="pill green">${v.length} từ</span>`;
+  $('#selSummary').innerHTML = `<span class="lbl">Đang ôn:</span><span class="pill">${selLabel()}</span><span class="pill green">${v.length} từ</span><button class="pill" id="langBtn" title="Đổi ngôn ngữ nghĩa" style="border:0;cursor:pointer;background:var(--green-100);color:var(--green-700)">Nghĩa: ${S.opt.lang === 'both' ? 'EN+VI' : S.opt.lang.toUpperCase()}</button>`;
+  $('#langBtn').onclick = () => { S.opt.lang = { en: 'both', both: 'vi', vi: 'en' }[S.opt.lang] || 'en'; save(); refresh(); toast('Nghĩa: ' + LANG_LABEL[S.opt.lang]); };
 }
 function route() {
   renderNav();
@@ -38,7 +39,7 @@ function openPicker() {
       <div class="body">
         ${['上', '下'].map(b => `<div class="book-h"><h3 style="margin:0">Quyển ${b} · Bài ${b === '上' ? '1–10' : '11–20'}</h3><button class="btn sm ghost" data-book="${b}">Chọn cả quyển</button></div><div class="lgrid">${book(b).map(btn).join('')}</div>`).join('')}
         <div class="row" style="margin-bottom:16px"><button class="btn sm" data-q="1-5">Bài 1–5</button><button class="btn sm" data-q="6-10">6–10</button><button class="btn sm" data-q="11-15">11–15</button><button class="btn sm" data-q="16-20">16–20</button><button class="btn sm" data-q="clear">Bỏ chọn</button></div>
-        <div class="lesson-list">${D.lessons.filter(l => tmp.includes(l.lesson)).map(l => `<div class="li"><b>Bài ${l.lesson}</b><div><span class="zh">${esc(l.title_zh)}</span><br><span class="muted">${esc(l.topic_vi)}</span></div></div>`).join('')}</div>
+        <div class="lesson-list">${D.lessons.filter(l => tmp.includes(l.lesson)).map(l => `<div class="li"><b>Bài ${l.lesson}</b><div><span class="zh">${esc(l.title_zh)}</span><br><span class="muted">${esc(tr(l, 'topic'))}</span></div></div>`).join('')}</div>
       </div>
       <footer><span class="muted">${tmp.length} bài · ${cnt} từ</span><span class="spacer"></span><button class="btn" data-x>Huỷ</button><button class="btn primary" data-ok ${tmp.length ? '' : 'disabled'}>Áp dụng</button></footer>`;
   };
