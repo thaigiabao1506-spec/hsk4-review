@@ -12,7 +12,7 @@ VIEWS.home = () => {
   const tile = l => { const ws = D.vocab.filter(w => w.lessons.includes(l.lesson)); const p = Math.round(100 * ws.filter(w => srsOf(w.id)).length / ws.length); return `<div class="ltile" style="${S.sel.includes(l.lesson) ? 'border-color:var(--blue-500)' : ''}" title="${esc(l.title_zh)}"><b>${l.lesson}</b>${p}%<div class="bar"><i style="width:${p}%"></i></div></div>`; };
   $('#view').innerHTML = `
   <div class="card hero" style="margin-bottom:18px">
-    <h1>你好，Terry！</h1>
+    <h1>你好，嘉宝！</h1>
     <p>${selLabel()} · ${v.length} từ — ${due} thẻ đến hạn, ${fresh} từ chưa học.</p>
     <div class="row"><a class="btn white" href="#flash">Ôn flashcard ngay</a><a class="btn" style="color:#fff" href="#write">Luyện viết</a><a class="btn" style="color:#fff" href="#read">Luyện đọc</a></div>
   </div>
